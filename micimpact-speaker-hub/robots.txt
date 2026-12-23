@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://handongheon-debug.github.io/micimpact-speaker-hub/sitemap.xml
