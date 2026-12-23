@@ -135,6 +135,22 @@
   .tilde{padding-bottom:13px;color:#B2ADA6;font-size:15px;font-weight:600;}
   .hint{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);}
   .hint.is-error{color:var(--err);font-weight:600;}
+  .opt{font-weight:400;color:#B2ADA6;}
+
+  /* ---------- Purpose chips ---------- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    min-height:44px;padding:9px 15px;
+    border:1.5px solid var(--line);border-radius:999px;
+    background:#fff;color:var(--ink);
+    font:inherit;font-size:14.5px;font-weight:650;letter-spacing:-.01em;line-height:1.2;
+    cursor:pointer;white-space:nowrap;
+    transition:border-color .15s ease,background .15s ease,color .15s ease,transform .1s ease;
+  }
+  .chip:active{transform:scale(.97);}
+  .chip[aria-checked="true"]{border-color:var(--ink);background:var(--ink);color:#fff;}
+  .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .chips.is-error .chip{border-color:var(--err);}
 
   /* ---------- People ---------- */
   .people-row{display:flex;align-items:center;gap:10px;}
@@ -436,6 +452,23 @@
           <span class="step">STEP 3 / 3</span>
         </div>
 
+        <span class="field-label" id="purpose-label">이용 용도</span>
+        <div class="chips" role="radiogroup" aria-labelledby="purpose-label" id="purpose-group">
+          <button type="button" class="chip" role="radio" aria-checked="false" data-purpose="모임·커뮤니티">모임·커뮤니티</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-purpose="세미나·강연">세미나·강연</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-purpose="촬영·콘텐츠">촬영·콘텐츠</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-purpose="워크숍·회의">워크숍·회의</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-purpose="북토크·전시">북토크·전시</button>
+          <button type="button" class="chip" role="radio" aria-checked="false" data-purpose="기타">기타</button>
+        </div>
+
+        <label class="field" style="display:block;margin-top:16px;">
+          <span class="field-label">주최자 / 단체명 <span class="opt">(선택)</span></span>
+          <input type="text" id="host" name="host" placeholder="예: 개인, 회사명, 동아리명">
+        </label>
+
+        <hr class="divider">
+
         <div class="field-grid">
           <label class="field">
             <span class="field-label">성함</span>
@@ -517,6 +550,7 @@
 
   var state = {
     space: null,
+    purpose: null,
     pay: '현장 카드 결제'
   };
 
@@ -528,6 +562,8 @@
   var startInput = $('start');
   var endInput = $('end');
   var peopleInput = $('people');
+  var purposeGroup = $('purpose-group');
+  var hostInput = $('host');
   var nameInput = $('name');
   var phoneInput = $('phone');
   var memoInput = $('memo');
@@ -663,6 +699,15 @@
     hideError();
   }
 
+  function selectPurpose(btn) {
+    var buttons = document.querySelectorAll('#purpose-group .chip');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-checked', buttons[i] === btn ? 'true' : 'false');
+    }
+    state.purpose = btn.getAttribute('data-purpose');
+    hideError();
+  }
+
   function selectPay(btn) {
     var buttons = document.querySelectorAll('#pay-group .seg');
     for (var i = 0; i < buttons.length; i++) {
@@ -692,6 +737,7 @@
     var q = computeQuote();
     var name = nameInput.value.trim();
     var phone = phoneInput.value.trim();
+    var host = hostInput.value.trim();
     var memo = memoInput.value.trim();
     var lines = [];
     lines.push('[블루스프링하우스 대관 예약 신청]');
@@ -700,6 +746,8 @@
     lines.push('■ 날짜: ' + dateKor(dateInput.value));
     lines.push('■ 시간: ' + startInput.value + ' ~ ' + endInput.value + ' (' + q.hoursText + ')');
     lines.push('■ 인원: ' + q.people + '명');
+    lines.push('■ 이용 용도: ' + state.purpose);
+    lines.push('■ 주최자 / 단체명: ' + (host || '—'));
     lines.push('■ 결제 방식: ' + state.pay);
     lines.push('');
     lines.push('[예상 금액]');
@@ -738,12 +786,15 @@
     var q = computeQuote();
     var name = nameInput.value.trim();
     var phone = phoneInput.value.trim();
+    var host = hostInput.value.trim();
     var memo = memoInput.value.trim();
     var html = '';
     html += row('공간', esc(state.space));
     html += row('날짜', esc(dateKor(dateInput.value)));
     html += row('시간', esc(startInput.value + ' ~ ' + endInput.value + ' · ' + q.hoursText));
     html += row('인원', esc(q.people + '명'));
+    html += row('이용 용도', esc(state.purpose));
+    html += row('주최자 / 단체명', esc(host || '—'));
     html += row('결제 방식', esc(state.pay));
     html += row('예약자', esc(name + ' · ' + phone));
     if (memo) html += '<div class="srow"><span>메모</span><span class="memo">' + esc(memo) + '</span></div>';
@@ -787,6 +838,7 @@
     formError.textContent = '';
     formError.classList.remove('show');
     agreeWrap.classList.remove('is-error');
+    purposeGroup.classList.remove('is-error');
   }
 
   function validate() {
@@ -807,6 +859,11 @@
     var q = computeQuote();
     if (!q.timeOk) {
       showError('종료 시간은 시작 시간보다 늦어야 합니다.', endInput);
+      return false;
+    }
+    if (!state.purpose) {
+      purposeGroup.classList.add('is-error');
+      showError('이용 용도를 선택해 주세요.', document.querySelector('#purpose-group .chip'));
       return false;
     }
     if (!nameInput.value.trim()) {
@@ -862,6 +919,10 @@
     btn.addEventListener('click', function () { selectSpace(btn); });
   });
 
+  document.querySelectorAll('#purpose-group .chip').forEach(function (btn) {
+    btn.addEventListener('click', function () { selectPurpose(btn); });
+  });
+
   document.querySelectorAll('#pay-group .seg').forEach(function (btn) {
     btn.addEventListener('click', function () { selectPay(btn); });
   });
@@ -892,6 +953,7 @@
     el.addEventListener('change', function () { renderQuote(); hideError(); });
   });
   peopleInput.addEventListener('input', hideError);
+  hostInput.addEventListener('input', hideError);
   nameInput.addEventListener('input', hideError);
   phoneInput.addEventListener('input', hideError);
   agreeInput.addEventListener('change', function () { if (agreeInput.checked) { agreeWrap.classList.remove('is-error'); if (formError.classList.contains('show')) hideError(); } });
