@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>블루스프링하우스 대관 예약 · 자동 견적</title>
+<meta name="description" content="블루스프링하우스 대관 상세 예약 — 공간 · 날짜 · 시간 · 인원을 고르면 예상 금액과 예약금이 자동 계산됩니다.">
+<meta name="theme-color" content="#FAF9F7">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg:#FAF9F7;
+    --surface:#FFFFFF;
+    --ink:#111111;
+    --ink-2:#3A3834;
+    --sub:#77726B;
+    --muted:#8B8680;
+    --line:#E7E3DC;
+    --line-soft:#EFECE6;
+    --accent:#0071E3;
+    --accent-soft:#EAF3FD;
+    --ok:#1B7F3A;
+    --ok-soft:#E8F5EC;
+    --err:#C0392B;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(17,17,17,.03);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px 56px;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:44px 2px 22px;}
+  .eyebrow{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--accent);}
+  h1{margin:0 0 12px;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.03em;}
+  h1 .thin{font-weight:600;color:#5C5852;}
+  .lede{margin:0;font-size:15.5px;line-height:1.6;color:#55524D;}
+  .lede strong{color:var(--ink);font-weight:700;}
+
+  /* ---------- Card ---------- */
+  .card{
+    background:var(--surface);
+    border:1px solid #ECE8E1;
+    border-radius:var(--radius);
+    padding:22px 20px;
+    margin-top:14px;
+    box-shadow:var(--shadow);
+  }
+  .card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;}
+  .card-head h2{margin:0;font-size:18px;font-weight:750;letter-spacing:-.02em;}
+  .step{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--accent);}
+  .badge{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:999px;white-space:nowrap;}
+  .divider{height:1px;background:var(--line-soft);margin:20px 0 16px;border:0;}
+
+  /* ---------- Space grid ---------- */
+  .space-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .space{
+    position:relative;
+    display:flex;flex-direction:column;gap:3px;
+    text-align:left;
+    padding:14px 14px 13px;
+    border-radius:14px;
+    border:1.5px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    font:inherit;
+    cursor:pointer;
+    transition:border-color .15s ease,background .15s ease,color .15s ease,transform .1s ease;
+  }
+  .space:active{transform:scale(.985);}
+  .space .floor{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);}
+  .space .name{font-size:16px;font-weight:750;letter-spacing:-.02em;line-height:1.3;}
+  .space .desc{font-size:12px;color:var(--sub);line-height:1.4;}
+  .space::after{
+    content:"✓";
+    position:absolute;top:11px;right:12px;
+    font-size:12px;font-weight:800;color:var(--accent);
+    opacity:0;transform:scale(.6);transition:opacity .15s ease,transform .15s ease;
+  }
+  .space[aria-checked="true"]{border-color:var(--ink);background:var(--ink);color:#fff;}
+  .space[aria-checked="true"] .floor{color:#8FC5FF;}
+  .space[aria-checked="true"] .desc{color:#B9B5AF;}
+  .space[aria-checked="true"]::after{opacity:1;transform:scale(1);}
+  .space:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+  /* ---------- Fields ---------- */
+  .field-label{display:block;margin-bottom:6px;font-size:12.5px;font-weight:650;color:var(--sub);}
+  input[type="date"],select,input[type="text"],input[type="tel"],textarea{
+    width:100%;
+    font:inherit;
+    font-size:16px;
+    color:var(--ink);
+    background:#fff;
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    outline:none;
+    -webkit-appearance:none;
+    appearance:none;
+    transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  input[type="date"]{min-height:48px;text-align:center;}
+  select{
+    min-height:48px;
+    padding:12px 32px 12px 10px;
+    text-align:center;
+    text-align-last:center;
+    font-weight:650;
+    font-variant-numeric:tabular-nums;
+    cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238B8680' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;
+    background-position:right 11px center;
+    background-size:11px 7px;
+  }
+  input::placeholder,textarea::placeholder{color:#B2ADA6;}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,113,227,.12);}
+  textarea{resize:vertical;min-height:66px;line-height:1.5;}
+  .field-grid{display:grid;grid-template-columns:1fr;gap:14px;}
+  .time-row{display:flex;align-items:flex-end;gap:8px;}
+  .time-box{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+  .time-box span{font-size:11.5px;color:var(--muted);font-weight:600;padding-left:2px;}
+  .tilde{padding-bottom:13px;color:#B2ADA6;font-size:15px;font-weight:600;}
+  .hint{margin:10px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted);}
+  .hint.is-error{color:var(--err);font-weight:600;}
+
+  /* ---------- People ---------- */
+  .people-row{display:flex;align-items:center;gap:10px;}
+  .stepper{
+    width:46px;height:46px;flex:none;
+    border-radius:50%;
+    border:1.5px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    font-size:22px;line-height:1;font-weight:500;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .15s ease,background .15s ease;
+  }
+  .stepper:hover{border-color:#B9B5AF;}
+  .stepper:active{background:#F4F1EC;}
+  .stepper:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  #people{
+    width:78px;flex:none;text-align:center;
+    font-size:20px;font-weight:750;padding:10px 4px;
+    -moz-appearance:textfield;
+  }
+  #people::-webkit-outer-spin-button,#people::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .unit{font-size:16px;font-weight:600;color:var(--ink-2);margin-left:-4px;}
+
+  /* ---------- Quote ---------- */
+  .lines{margin:0;}
+  .line{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;}
+  .line dt{margin:0;font-size:15px;color:var(--ink-2);line-height:1.4;}
+  .line .sub{display:block;margin-top:2px;font-size:12px;color:var(--muted);font-weight:400;}
+  .line dd{margin:0;font-size:15px;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .total-block{background:var(--ink);color:#fff;border-radius:16px;padding:18px 18px 16px;margin-top:12px;}
+  .total-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+  .total-top span{font-size:14px;color:#B8B4AE;font-weight:600;}
+  .total-top strong{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;}
+  .split{display:flex;gap:12px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.15);}
+  .split > div{flex:1;min-width:0;}
+  .split span{display:block;font-size:12px;color:#9A9691;line-height:1.4;}
+  .split span small{font-size:10.5px;color:#7F7B76;}
+  .split b{display:block;margin-top:3px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .split .balance b{color:#8CC8FF;}
+
+  /* ---------- Segmented ---------- */
+  .segmented{display:flex;gap:4px;background:#F1EEE8;border-radius:12px;padding:4px;margin-top:16px;}
+  .seg{
+    flex:1;min-height:44px;padding:10px 8px;
+    border:0;border-radius:9px;background:transparent;
+    font:inherit;font-size:14.5px;font-weight:650;color:#6B6760;
+    cursor:pointer;white-space:nowrap;
+    transition:background .15s ease,color .15s ease,box-shadow .15s ease;
+  }
+  .seg.is-active{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.09);}
+  .seg:focus-visible{outline:2px solid var(--accent);outline-offset:1px;}
+
+  /* ---------- Guest form ---------- */
+  .agree{
+    display:flex;gap:10px;align-items:flex-start;
+    margin-top:14px;padding:14px;
+    border:1.5px solid var(--line);border-radius:12px;
+    background:#FFFDF9;
+    font-size:13.5px;line-height:1.55;color:var(--ink-2);
+    cursor:pointer;
+  }
+  .agree input[type="checkbox"]{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--accent);cursor:pointer;}
+  .agree.is-error{border-color:var(--err);background:#FEF6F5;}
+  .agree strong{color:var(--ink);font-weight:700;}
+  .form-error{display:none;margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--err);line-height:1.5;}
+  .form-error.show{display:block;}
+
+  .btn-primary{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:56px;margin-top:14px;padding:15px 18px;
+    border:0;border-radius:14px;
+    background:var(--accent);color:#fff;
+    font:inherit;font-size:16.5px;font-weight:750;letter-spacing:-.01em;
+    cursor:pointer;
+    transition:background .15s ease,transform .1s ease;
+  }
+  .btn-primary:hover{background:#0062C4;}
+  .btn-primary:active{transform:scale(.99);}
+  .btn-primary:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}
+  .btn-dark{
+    display:flex;align-items:center;justify-content:center;
+    width:100%;min-height:54px;padding:15px 18px;
+    border:0;border-radius:14px;
+    background:var(--ink);color:#fff;
+    font:inherit;font-size:15.5px;font-weight:700;
+    text-decoration:none;cursor:pointer;
+    transition:background .15s ease;
+  }
+  .btn-dark:hover{background:#2A2825;}
+  .btn-ghost{
+    flex:none;
+    padding:10px 13px;min-height:42px;
+    border:1.5px solid var(--accent);border-radius:10px;
+    background:#fff;color:var(--accent);
+    font:inherit;font-size:13.5px;font-weight:700;
+    white-space:nowrap;cursor:pointer;
+  }
+  .btn-ghost:active{background:var(--accent-soft);}
+  .btn-text{
+    margin-top:6px;padding:10px 0 0;
+    border:0;background:none;
+    font:inherit;font-size:13.5px;color:#6B6760;
+    text-decoration:underline;text-underline-offset:2px;cursor:pointer;
+  }
+
+  /* ---------- Confirmation ---------- */
+  .confirm-card{padding-bottom:26px;}
+  .pill-ok{display:inline-block;margin-bottom:12px;padding:5px 11px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-size:12px;font-weight:750;letter-spacing:.02em;}
+  .confirm-card h2{margin:0 0 8px;font-size:24px;font-weight:800;letter-spacing:-.025em;line-height:1.25;}
+  .reassure{margin:0;font-size:15px;color:#55524D;line-height:1.55;}
+  .reassure strong{color:var(--ink);}
+  .summary{margin:18px 0 0;border-top:1px solid var(--line-soft);}
+  .srow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:14.5px;}
+  .srow > span:first-child{color:var(--sub);flex:none;}
+  .srow > span:last-child{font-weight:650;text-align:right;font-variant-numeric:tabular-nums;}
+  .srow.strong > span:last-child{font-size:18px;font-weight:800;}
+  .srow.accent > span:last-child{color:var(--accent);font-weight:800;font-size:17px;}
+  .srow .memo{font-weight:500!important;color:var(--ink-2);white-space:pre-wrap;}
+  .account-box{
+    display:flex;flex-direction:column;align-items:stretch;gap:12px;
+    margin-top:14px;padding:14px 15px;
+    border-radius:14px;background:#F3F7FC;border:1px solid #D6E6F8;
+  }
+  .account-box .btn-ghost{width:100%;min-height:44px;}
+  .account-box .label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#5B7A9E;margin-bottom:2px;}
+  .account-box .acct{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;}
+  .account-box .holder{font-size:12.5px;color:#5B6B7D;margin-top:2px;}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
+  .note-entry{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#F7F5F1;font-size:13px;line-height:1.6;color:#55524D;}
+
+  /* ---------- Footer / toast ---------- */
+  footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted);line-height:1.7;}
+  footer b{color:var(--ink-2);font-weight:650;}
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,12px);
+    background:var(--ink);color:#fff;
+    padding:11px 18px;border-radius:999px;
+    font-size:13.5px;font-weight:600;
+    opacity:0;pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease;
+    z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.18);
+    white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  [hidden]{display:none!important;}
+
+  /* ---------- Desktop ---------- */
+  @media (min-width:720px){
+    .wrap{padding:0 28px 72px;}
+    .hero{padding:64px 2px 28px;}
+    h1{font-size:42px;}
+    .lede{font-size:17px;}
+    .card{padding:28px 28px;border-radius:22px;margin-top:16px;}
+    .field-grid{grid-template-columns:1fr 1fr;align-items:end;}
+    .space-grid{grid-template-columns:repeat(4,1fr);}
+    .space{padding:16px 15px 15px;}
+    .space .name{font-size:15.5px;}
+    .actions{flex-direction:row;}
+    .actions .btn-primary,.actions .btn-dark{flex:1;}
+    .account-box{flex-direction:row;align-items:center;justify-content:space-between;}
+    .account-box .btn-ghost{width:auto;}
+    .total-top strong{font-size:34px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">BLUESPRING HAUS · 홍대입구</p>
+    <h1>대관 예약 <span class="thin">&amp; 견적</span></h1>
+    <p class="lede">공간 · 날짜 · 시간 · 인원을 선택하면 <strong>예상 금액과 예약금</strong>이 자동으로 계산됩니다. 예약금 50,000원 입금 확인 시 최종 확정됩니다.</p>
+  </header>
+
+  <main>
+    <form id="booking-form" novalidate autocomplete="on">
+
+      <!-- 1. 예약 정보 -->
+      <section class="card" id="sec-booking" aria-labelledby="h-booking">
+        <div class="card-head">
+          <h2 id="h-booking">예약 정보</h2>
+          <span class="step">STEP 1 / 3</span>
+        </div>
+
+        <span class="field-label" id="space-label">공간 선택</span>
+        <div class="space-grid" role="radiogroup" aria-labelledby="space-label" id="space-grid">
+          <button type="button" class="space" role="radio" aria-checked="false" data-space="1층 카페">
+            <span class="floor">1F</span>
+            <span class="name">1층 카페</span>
+            <span class="desc">통유리 단독 카페 공간</span>
+          </button>
+          <button type="button" class="space" role="radio" aria-checked="false" data-space="2층 북카페(라운지)">
+            <span class="floor">2F</span>
+            <span class="name">2층 북카페(라운지)</span>
+            <span class="desc">북카페 라운지 · 10~20명</span>
+          </button>
+          <button type="button" class="space" role="radio" aria-checked="false" data-space="5층 스퀘어">
+            <span class="floor">5F</span>
+            <span class="name">5층 스퀘어</span>
+            <span class="desc">50석 세미나 · 행사</span>
+          </button>
+          <button type="button" class="space" role="radio" aria-checked="false" data-space="6층 살롱">
+            <span class="floor">6F</span>
+            <span class="name">6층 살롱</span>
+            <span class="desc">살롱형 모임 공간 · 10~20명</span>
+          </button>
+        </div>
+
+        <hr class="divider">
+
+        <div class="field-grid">
+          <label class="field">
+            <span class="field-label">날짜</span>
+            <input type="date" id="date" name="date" required>
+          </label>
+          <div class="field">
+            <span class="field-label">시간</span>
+            <div class="time-row">
+              <label class="time-box">
+                <span>시작</span>
+                <select id="start" name="start" required aria-label="시작 시간"></select>
+              </label>
+              <span class="tilde">~</span>
+              <label class="time-box">
+                <span>종료</span>
+                <select id="end" name="end" required aria-label="종료 시간"></select>
+              </label>
+            </div>
+          </div>
+        </div>
+        <p class="hint" id="duration-hint" aria-live="polite">이용 시간 3시간 · 최소 1시간, 30분 단위 계산</p>
+
+        <hr class="divider">
+
+        <span class="field-label" id="people-label">인원</span>
+        <div class="people-row">
+          <button type="button" class="stepper" id="minus" aria-label="인원 줄이기">−</button>
+          <input type="number" id="people" name="people" inputmode="numeric" min="1" max="50" step="1" value="8" aria-labelledby="people-label">
+          <span class="unit">명</span>
+          <button type="button" class="stepper" id="plus" aria-label="인원 늘리기">+</button>
+        </div>
+        <p class="hint">10명까지 추가 요금 없음 · 11명부터 <strong>1인당 5,000원</strong></p>
+      </section>
+
+      <!-- 2. 예상 금액 -->
+      <section class="card" id="sec-quote" aria-labelledby="h-quote">
+        <div class="card-head">
+          <h2 id="h-quote">예상 금액</h2>
+          <span class="badge">자동 계산</span>
+        </div>
+
+        <dl class="lines">
+          <div class="line">
+            <dt>대관료 <span class="sub" id="rental-sub">3시간 × 30,000원</span></dt>
+            <dd id="line-rental">90,000원</dd>
+          </div>
+          <div class="line">
+            <dt>청소비 <span class="sub">1회 고정</span></dt>
+            <dd id="line-clean">30,000원</dd>
+          </div>
+          <div class="line">
+            <dt>10명 초과 인원 추가 <span class="sub" id="extra-sub">(10명 이하 무료)</span></dt>
+            <dd id="line-extra">0원</dd>
+          </div>
+        </dl>
+
+        <div class="total-block" aria-live="polite">
+          <div class="total-top">
+            <span>총 예상 금액</span>
+            <strong id="total-amount">120,000원</strong>
+          </div>
+          <div class="split">
+            <div>
+              <span>예약금 (선입금)</span>
+              <b id="deposit-amount">50,000원</b>
+            </div>
+            <div class="balance">
+              <span>현장 잔금 <small>(총액 − 예약금)</small></span>
+              <b id="balance-amount">70,000원</b>
+            </div>
+          </div>
+        </div>
+
+        <span class="field-label" id="pay-label" style="margin-top:16px;">결제 방식</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="pay-label" id="pay-group">
+          <button type="button" class="seg is-active" role="radio" aria-checked="true" data-pay="현장 카드 결제">현장 카드 결제</button>
+          <button type="button" class="seg" role="radio" aria-checked="false" data-pay="계좌이체(입금)">계좌이체(입금)</button>
+        </div>
+        <p class="hint" id="pay-hint">이용 당일 현장에서 잔금을 카드로 결제해 주세요.</p>
+      </section>
+
+      <!-- 3. 예약자 정보 -->
+      <section class="card" id="sec-guest" aria-labelledby="h-guest">
+        <div class="card-head">
+          <h2 id="h-guest">예약자 정보</h2>
+          <span class="step">STEP 3 / 3</span>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span class="field-label">성함</span>
+            <input type="text" id="name" name="name" placeholder="예: 홍길동" autocomplete="name" required>
+          </label>
+          <label class="field">
+            <span class="field-label">전화번호</span>
+            <input type="tel" id="phone" name="phone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" required>
+          </label>
+        </div>
+        <label class="field" style="display:block;margin-top:14px;">
+          <span class="field-label">메모 · 행사 목적 <span style="font-weight:400;color:#B2ADA6;">(선택)</span></span>
+          <textarea id="memo" name="memo" rows="2" placeholder="예: 북토크 20명, 생일카페 준비, 빔프로젝터 사용 등"></textarea>
+        </label>
+
+        <label class="agree" id="agree-wrap">
+          <input type="checkbox" id="agree" name="agree" required>
+          <span><strong>이용일 기준 한 달(30일) 이내 취소 시 예약금(50,000원) 환불 불가에 동의합니다.</strong></span>
+        </label>
+
+        <p class="form-error" id="form-error" role="alert"></p>
+
+        <button type="submit" class="btn-primary" id="submit-btn">예약 신청서 생성 · 복사</button>
+        <p class="hint">예약금 50,000원은 총 예상 금액에서 차감됩니다. 버튼을 누르면 확인 카드와 입금 계좌·복사 버튼이 나타납니다.</p>
+      </section>
+    </form>
+
+    <!-- 확인 카드 -->
+    <section class="card confirm-card" id="confirm-card" hidden aria-labelledby="h-confirm">
+      <span class="pill-ok">예약 신청서 준비 완료</span>
+      <h2 id="h-confirm">아래 내용을 확인해 주세요</h2>
+      <p class="reassure"><strong>예약금 50,000원 입금 확인 시 최종 예약 확정됩니다.</strong></p>
+
+      <div class="summary" id="confirm-summary"></div>
+
+      <div class="account-box">
+        <div>
+          <span class="label">예약금 입금 계좌 · 50,000원</span>
+          <div class="acct" id="acct-display">농협 352-2223-3350-83</div>
+          <div class="holder">예금주 한동헌</div>
+        </div>
+        <button type="button" class="btn-ghost" id="copy-account">계좌번호 복사</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="copy-all" style="margin-top:0;">예약 내역 전체 복사</button>
+        <a class="btn-dark" id="mail-link" href="mailto:bluespring.seoul@gmail.com">메일로 바로 접수하기</a>
+      </div>
+      <p class="hint">복사한 내용을 네이버 톡톡 · 문자 · 카카오톡으로 보내주셔도 좋아요.</p>
+
+      <p class="note-entry" id="entry-note">입장 방법 · 와이파이 · 분리수거 및 퇴실 안내는 이용일 전날(또는 입장 시) 별도로 안내드립니다.</p>
+
+      <button type="button" class="btn-text" id="edit-btn">← 내용 수정하기</button>
+    </section>
+  </main>
+
+  <footer>
+    <b>블루스프링하우스</b> · 문의 010-5130-0530 · bluespring.seoul@gmail.com<br>
+    요금 안내: 대관료 30,000원/시간 · 청소비 30,000원(1회) · 10명 초과 시 1인당 5,000원 · 예약금 50,000원(총액에서 차감)
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var HOURLY = 30000;
+  var CLEANING = 30000;
+  var EXTRA_PER_PERSON = 5000;
+  var FREE_PEOPLE = 10;
+  var DEPOSIT = 50000;
+  var ACCOUNT_BANK = '농협';
+  var ACCOUNT_NUMBER = '352-2223-3350-83';
+  var ACCOUNT_HOLDER = '한동헌';
+  var CONTACT_EMAIL = 'bluespring.seoul@gmail.com';
+  var CONTACT_PHONE = '010-5130-0530';
+
+  var state = {
+    space: null,
+    pay: '현장 카드 결제'
+  };
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var form = $('booking-form');
+  var confirmCard = $('confirm-card');
+  var dateInput = $('date');
+  var startInput = $('start');
+  var endInput = $('end');
+  var peopleInput = $('people');
+  var nameInput = $('name');
+  var phoneInput = $('phone');
+  var memoInput = $('memo');
+  var agreeInput = $('agree');
+  var agreeWrap = $('agree-wrap');
+  var formError = $('form-error');
+  var toast = $('toast');
+  var toastTimer = null;
+
+  /* ----- helpers ----- */
+  function won(n) { return Number(n).toLocaleString('ko-KR') + '원'; }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function parseISODate(iso) {
+    if (!iso) return null;
+    var p = iso.split('-');
+    if (p.length !== 3) return null;
+    return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  }
+
+  function dateKor(iso) {
+    var d = parseISODate(iso);
+    if (!d) return '—';
+    var wd = '일월화수목금토'.charAt(d.getDay());
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + wd + ')';
+  }
+
+  function toMinutes(hhmm) {
+    if (!hhmm || hhmm.indexOf(':') === -1) return null;
+    var p = hhmm.split(':');
+    var h = Number(p[0]), m = Number(p[1]);
+    if (isNaN(h) || isNaN(m)) return null;
+    return h * 60 + m;
+  }
+
+  function hoursLabel(minutes) {
+    var h = Math.floor(minutes / 60);
+    var m = minutes % 60;
+    if (m === 0) return h + '시간';
+    return (h > 0 ? h + '시간 ' : '') + m + '분';
+  }
+
+  function getPeople() {
+    var v = parseInt(peopleInput.value, 10);
+    if (isNaN(v) || v < 1) v = 1;
+    if (v > 50) v = 50;
+    return v;
+  }
+
+  /* ----- quote calculation ----- */
+  function computeQuote() {
+    var s = toMinutes(startInput.value);
+    var e = toMinutes(endInput.value);
+    var timeOk = s !== null && e !== null && e > s;
+    var rawMinutes = timeOk ? (e - s) : 0;
+    /* minimum 1 hour, billed in 30-minute steps */
+    var billedMinutes = timeOk ? Math.max(60, Math.ceil(rawMinutes / 30) * 30) : 0;
+    var hours = billedMinutes / 60;
+    var rental = hours * HOURLY;
+    var people = getPeople();
+    var extraPeople = Math.max(0, people - FREE_PEOPLE);
+    var extra = extraPeople * EXTRA_PER_PERSON;
+    var total = rental + CLEANING + extra;
+    var balance = total - DEPOSIT;
+
+    return {
+      timeOk: timeOk,
+      rawMinutes: rawMinutes,
+      billedMinutes: billedMinutes,
+      hours: hours,
+      hoursText: hoursLabel(billedMinutes),
+      rental: rental,
+      people: people,
+      extraPeople: extraPeople,
+      extra: extra,
+      cleaning: CLEANING,
+      total: total,
+      deposit: DEPOSIT,
+      balance: balance
+    };
+  }
+
+  function renderQuote() {
+    var q = computeQuote();
+    var dash = '—';
+
+    if (!q.timeOk) {
+      $('line-rental').textContent = dash;
+      $('rental-sub').textContent = '종료 시간을 시작 시간보다 늦게 선택해 주세요';
+      $('total-amount').textContent = dash;
+      $('deposit-amount').textContent = won(DEPOSIT);
+      $('balance-amount').textContent = dash;
+      $('duration-hint').textContent = '종료 시간은 시작 시간보다 늦어야 합니다.';
+      $('duration-hint').classList.add('is-error');
+    } else {
+      $('line-rental').textContent = won(q.rental);
+      if (q.rawMinutes < 60) {
+        $('rental-sub').textContent = '최소 1시간 기준 × 30,000원';
+        $('duration-hint').textContent = dateKor(dateInput.value) + ' · 이용 시간 ' + q.hoursText + ' · 최소 1시간 적용 · 30분 단위 계산';
+      } else {
+        $('rental-sub').textContent = q.hoursText + ' × 30,000원';
+        $('duration-hint').textContent = dateKor(dateInput.value) + ' · 이용 시간 ' + q.hoursText + ' · 최소 1시간, 30분 단위 계산';
+      }
+      $('duration-hint').classList.remove('is-error');
+      $('total-amount').textContent = won(q.total);
+      $('deposit-amount').textContent = won(q.deposit);
+      $('balance-amount').textContent = won(q.balance);
+    }
+
+    $('line-clean').textContent = won(CLEANING);
+    $('line-extra').textContent = won(q.extra);
+    if (q.extraPeople > 0) {
+      $('extra-sub').textContent = '(초과 ' + q.extraPeople + '명 × 5,000원)';
+    } else {
+      $('extra-sub').textContent = '(10명 이하 무료)';
+    }
+    return q;
+  }
+
+  /* ----- selection UI ----- */
+  function selectSpace(btn) {
+    var buttons = document.querySelectorAll('#space-grid .space');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute('aria-checked', buttons[i] === btn ? 'true' : 'false');
+    }
+    state.space = btn.getAttribute('data-space');
+    hideError();
+  }
+
+  function selectPay(btn) {
+    var buttons = document.querySelectorAll('#pay-group .seg');
+    for (var i = 0; i < buttons.length; i++) {
+      var on = buttons[i] === btn;
+      buttons[i].classList.toggle('is-active', on);
+      buttons[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    state.pay = btn.getAttribute('data-pay');
+    $('pay-hint').textContent = state.pay === '현장 카드 결제'
+      ? '이용 당일 현장에서 잔금을 카드로 결제해 주세요.'
+      : '이용일 전까지 잔금을 농협 ' + ACCOUNT_NUMBER + ' 계좌로 입금해 주세요.';
+  }
+
+  /* ----- text builders ----- */
+  function rentalDetailText(q) {
+    if (q.rawMinutes < 60) return '최소 1시간 × 30,000원';
+    return q.hoursText + ' × 30,000원';
+  }
+
+  function extraDetailText(q) {
+    return q.extraPeople > 0
+      ? '10명 초과 인원 추가 (초과 ' + q.extraPeople + '명 × 5,000원)'
+      : '10명 초과 인원 추가 (10명 이하 무료)';
+  }
+
+  function buildSummaryText() {
+    var q = computeQuote();
+    var name = nameInput.value.trim();
+    var phone = phoneInput.value.trim();
+    var memo = memoInput.value.trim();
+    var lines = [];
+    lines.push('[블루스프링하우스 대관 예약 신청]');
+    lines.push('');
+    lines.push('■ 공간: ' + state.space);
+    lines.push('■ 날짜: ' + dateKor(dateInput.value));
+    lines.push('■ 시간: ' + startInput.value + ' ~ ' + endInput.value + ' (' + q.hoursText + ')');
+    lines.push('■ 인원: ' + q.people + '명');
+    lines.push('■ 결제 방식: ' + state.pay);
+    lines.push('');
+    lines.push('[예상 금액]');
+    lines.push('· 대관료: ' + won(q.rental) + ' (' + rentalDetailText(q) + ')');
+    lines.push('· 청소비: ' + won(q.cleaning));
+    lines.push('· ' + extraDetailText(q) + ': ' + won(q.extra));
+    lines.push('· 총 예상 금액: ' + won(q.total));
+    lines.push('· 예약금(선입금): ' + won(q.deposit));
+    lines.push('· 현장 잔금: ' + won(q.balance));
+    lines.push('');
+    lines.push('[예약금 입금 계좌]');
+    lines.push(ACCOUNT_BANK + ' ' + ACCOUNT_NUMBER + ' (예금주: ' + ACCOUNT_HOLDER + ')');
+    lines.push('');
+    lines.push('[예약자 정보]');
+    lines.push('· 성함: ' + name);
+    lines.push('· 전화번호: ' + phone);
+    if (memo) lines.push('· 메모: ' + memo);
+    lines.push('');
+    lines.push('· 취소 규정: 이용일 기준 한 달(30일) 이내 취소 시 예약금(50,000원) 환불 불가에 동의함');
+    lines.push('· 예약금 50,000원 입금 확인 시 최종 예약 확정됩니다.');
+    lines.push('· 입장 방법·와이파이·분리수거 및 퇴실 안내는 이용일 전날(또는 입장 시) 별도로 안내드립니다.');
+    return lines.join('\n');
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function row(label, value, cls) {
+    return '<div class="srow' + (cls ? ' ' + cls : '') + '"><span>' + esc(label) + '</span><span>' + value + '</span></div>';
+  }
+
+  function renderConfirm() {
+    var q = computeQuote();
+    var name = nameInput.value.trim();
+    var phone = phoneInput.value.trim();
+    var memo = memoInput.value.trim();
+    var html = '';
+    html += row('공간', esc(state.space));
+    html += row('날짜', esc(dateKor(dateInput.value)));
+    html += row('시간', esc(startInput.value + ' ~ ' + endInput.value + ' · ' + q.hoursText));
+    html += row('인원', esc(q.people + '명'));
+    html += row('결제 방식', esc(state.pay));
+    html += row('예약자', esc(name + ' · ' + phone));
+    if (memo) html += '<div class="srow"><span>메모</span><span class="memo">' + esc(memo) + '</span></div>';
+    html += row('대관료', esc(won(q.rental) + ' (' + rentalDetailText(q) + ')'));
+    html += row('청소비', esc(won(q.cleaning) + ' (1회 고정)'));
+    html += row('10명 초과 인원 추가', esc(won(q.extra) + (q.extraPeople > 0 ? ' (초과 ' + q.extraPeople + '명 × 5,000원)' : ' (10명 이하 무료)')));
+    html += row('총 예상 금액', esc(won(q.total)), 'strong');
+    html += row('예약금 (선입금)', esc(won(q.deposit)));
+    html += row('현장 잔금', esc(won(q.balance)), 'accent');
+    $('confirm-summary').innerHTML = html;
+
+    $('acct-display').textContent = ACCOUNT_BANK + ' ' + ACCOUNT_NUMBER;
+    document.querySelector('.account-box .label').textContent = '예약금 입금 계좌 · ' + won(q.deposit);
+    document.querySelector('.account-box .holder').textContent = '예금주 ' + ACCOUNT_HOLDER;
+
+    var text = buildSummaryText();
+    var subject = '[대관 예약 신청] ' + state.space + ' | ' + dateKor(dateInput.value) + ' ' + startInput.value + '~' + endInput.value + ' | ' + name + ' (' + q.people + '명)';
+    $('mail-link').href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+
+    var payNote = state.pay === '현장 카드 결제'
+      ? '결제 방식: 현장 카드 결제 — 잔금 ' + won(q.balance) + '은 이용 당일 현장에서 카드로 결제해 주세요.'
+      : '결제 방식: 계좌이체(입금) — 잔금 ' + won(q.balance) + '은 이용일 전까지 농협 ' + ACCOUNT_NUMBER + ' 계좌로 입금해 주세요.';
+    var entryNote = '입장 방법 · 와이파이 · 분리수거 및 퇴실 안내는 이용일 전날(또는 입장 시) 별도로 안내드립니다.';
+    $('entry-note').textContent = payNote + '\n' + entryNote;
+    $('entry-note').style.whiteSpace = 'pre-line';
+  }
+
+  /* ----- errors ----- */
+  function showError(msg, focusEl) {
+    formError.textContent = msg;
+    formError.classList.add('show');
+    if (focusEl && typeof focusEl.focus === 'function') {
+      try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); }
+      if (typeof focusEl.scrollIntoView === 'function') {
+        focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  function hideError() {
+    formError.textContent = '';
+    formError.classList.remove('show');
+    agreeWrap.classList.remove('is-error');
+  }
+
+  function validate() {
+    hideError();
+    var spaceBtn = document.querySelector('#space-grid .space[aria-checked="true"]');
+    if (!state.space) {
+      showError('공간을 선택해 주세요.', spaceBtn || document.querySelector('#space-grid .space'));
+      return false;
+    }
+    if (!dateInput.value) {
+      showError('날짜를 선택해 주세요.', dateInput);
+      return false;
+    }
+    if (dateInput.value < todayISO()) {
+      showError('오늘 이후 날짜로 선택해 주세요.', dateInput);
+      return false;
+    }
+    var q = computeQuote();
+    if (!q.timeOk) {
+      showError('종료 시간은 시작 시간보다 늦어야 합니다.', endInput);
+      return false;
+    }
+    if (!nameInput.value.trim()) {
+      showError('성함을 입력해 주세요.', nameInput);
+      return false;
+    }
+    var digits = phoneInput.value.replace(/[^0-9]/g, '');
+    if (digits.length < 9 || digits.length > 11) {
+      showError('전화번호를 정확히 입력해 주세요. (예: 010-1234-5678)', phoneInput);
+      return false;
+    }
+    if (!agreeInput.checked) {
+      agreeWrap.classList.add('is-error');
+      showError('이용일 기준 한 달(30일) 이내 취소 시 예약금(50,000원) 환불 불가에 동의해 주세요.', agreeInput);
+      return false;
+    }
+    return true;
+  }
+
+  /* ----- clipboard & toast ----- */
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  /* ----- events ----- */
+  document.querySelectorAll('#space-grid .space').forEach(function (btn) {
+    btn.addEventListener('click', function () { selectSpace(btn); });
+  });
+
+  document.querySelectorAll('#pay-group .seg').forEach(function (btn) {
+    btn.addEventListener('click', function () { selectPay(btn); });
+  });
+
+  $('minus').addEventListener('click', function () {
+    peopleInput.value = Math.max(1, getPeople() - 1);
+    renderQuote();
+  });
+  $('plus').addEventListener('click', function () {
+    peopleInput.value = Math.min(50, getPeople() + 1);
+    renderQuote();
+  });
+
+  peopleInput.addEventListener('input', function () {
+    /* allow empty while typing; clamp on blur */
+    if (peopleInput.value === '') return;
+    var v = parseInt(peopleInput.value, 10);
+    if (!isNaN(v) && v > 50) peopleInput.value = '50';
+    renderQuote();
+  });
+  peopleInput.addEventListener('blur', function () {
+    peopleInput.value = getPeople();
+    renderQuote();
+  });
+
+  [dateInput, startInput, endInput].forEach(function (el) {
+    el.addEventListener('input', renderQuote);
+    el.addEventListener('change', function () { renderQuote(); hideError(); });
+  });
+  peopleInput.addEventListener('input', hideError);
+  nameInput.addEventListener('input', hideError);
+  phoneInput.addEventListener('input', hideError);
+  agreeInput.addEventListener('change', function () { if (agreeInput.checked) { agreeWrap.classList.remove('is-error'); if (formError.classList.contains('show')) hideError(); } });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    renderQuote();
+    renderConfirm();
+    form.hidden = true;
+    confirmCard.hidden = false;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+
+  $('copy-account').addEventListener('click', function () {
+    var acctText = ACCOUNT_BANK + ' ' + ACCOUNT_NUMBER + ' (예금주: ' + ACCOUNT_HOLDER + ')';
+    copyText(acctText).then(function (ok) {
+      showToast(ok ? '계좌번호가 복사되었습니다' : '복사에 실패했습니다. 계좌번호를 길게 눌러 복사해 주세요.');
+    });
+  });
+
+  $('copy-all').addEventListener('click', function () {
+    var text = buildSummaryText();
+    copyText(text).then(function (ok) {
+      showToast(ok ? '예약 내역 전체가 복사되었습니다' : '복사에 실패했습니다. 내용을 길게 눌러 복사해 주세요.');
+    });
+  });
+
+  $('edit-btn').addEventListener('click', function () {
+    confirmCard.hidden = true;
+    form.hidden = false;
+    renderQuote();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    var focusTarget = document.querySelector('#space-grid .space[aria-checked="true"]') || document.querySelector('#space-grid .space');
+    if (focusTarget) focusTarget.focus();
+  });
+
+  /* ----- init ----- */
+  dateInput.min = todayISO();
+  dateInput.value = todayISO();
+
+  (function fillTimeOptions() {
+    var opts = '';
+    for (var m = 6 * 60; m <= 24 * 60; m += 30) {
+      var hh = Math.floor(m / 60);
+      var mm = m % 60;
+      var label = pad2(hh) + ':' + pad2(mm);
+      opts += '<option value="' + label + '">' + label + '</option>';
+    }
+    startInput.innerHTML = opts;
+    endInput.innerHTML = opts;
+    startInput.value = '10:00';
+    endInput.value = '13:00';
+  })();
+
+  renderQuote();
+})();
+</script>
+</body>
+</html>
