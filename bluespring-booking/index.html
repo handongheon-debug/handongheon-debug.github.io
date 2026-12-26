@@ -283,6 +283,12 @@
   .actions{display:flex;flex-direction:column;gap:10px;margin-top:14px;}
   .note-entry{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#F7F5F1;font-size:13px;line-height:1.6;color:#55524D;}
 
+  /* ---------- Waste notice ---------- */
+  .waste-card{background:#F3F7F1;border:1px solid #D9E5D4;border-left:5px solid #2E7D32;border-radius:16px;padding:18px 18px 16px;margin-top:14px;}
+  .waste-card .waste-title{margin:0 0 10px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--ink);}
+  .waste-card .waste-item{margin:0;font-size:16px;line-height:1.65;color:var(--ink-2);font-weight:550;word-break:keep-all;}
+  .waste-card .waste-item + .waste-item{margin-top:6px;}
+
   /* ---------- Footer / toast ---------- */
   footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--muted);line-height:1.7;}
   footer b{color:var(--ink-2);font-weight:650;}
@@ -329,6 +335,13 @@
   </header>
 
   <main>
+    <!-- 폐기물 배출 안내 -->
+    <section class="waste-card" id="waste-notice" aria-labelledby="h-waste">
+      <h2 class="waste-title" id="h-waste">[폐기물 배출 안내]</h2>
+      <p class="waste-item">- 일반 쓰레기 · 음식물 쓰레기: 건물 왼쪽 편의점에서 종량제 봉투를 구매하신 뒤, 건물 앞 가로수에 배출해 주세요.</p>
+      <p class="waste-item">- 재활용 쓰레기: 종류별로 분리수거하여 건물 앞 가로수에 배출해 주세요.</p>
+    </section>
+
     <form id="booking-form" novalidate autocomplete="on">
 
       <!-- 1. 예약 정보 -->
@@ -519,7 +532,7 @@
       </div>
       <p class="hint">복사한 내용을 네이버 톡톡 · 문자 · 카카오톡으로 보내주셔도 좋아요.</p>
 
-      <p class="note-entry" id="entry-note">입장 방법 · 와이파이 · 분리수거 및 퇴실 안내는 이용일 전날(또는 입장 시) 별도로 안내드립니다.</p>
+      <p class="note-entry" id="entry-note">입장 방법 · 와이파이 · 퇴실 안내는 이용일 전날(또는 입장 시) 별도로 안내드립니다.<br><br>[폐기물 배출 안내]<br>- 일반 쓰레기 · 음식물 쓰레기: 건물 왼쪽 편의점에서 종량제 봉투를 구매하신 뒤, 건물 앞 가로수에 배출해 주세요.<br>- 재활용 쓰레기: 종류별로 분리수거하여 건물 앞 가로수에 배출해 주세요.</p>
 
       <button type="button" class="btn-text" id="edit-btn">← 내용 수정하기</button>
     </section>
@@ -547,6 +560,7 @@
   var ACCOUNT_HOLDER = '한동헌';
   var CONTACT_EMAIL = 'bluespring.seoul@gmail.com';
   var CONTACT_PHONE = '010-5130-0530';
+  var WASTE_NOTICE = '[폐기물 배출 안내]\n- 일반 쓰레기 · 음식물 쓰레기: 건물 왼쪽 편의점에서 종량제 봉투를 구매하신 뒤, 건물 앞 가로수에 배출해 주세요.\n- 재활용 쓰레기: 종류별로 분리수거하여 건물 앞 가로수에 배출해 주세요.';
 
   var state = {
     space: null,
@@ -768,7 +782,9 @@
     lines.push('');
     lines.push('· 취소 규정: 이용일 기준 한 달(30일) 이내 취소 시 예약금(50,000원) 환불 불가에 동의함');
     lines.push('· 예약금 50,000원 입금 확인 시 최종 예약 확정됩니다.');
-    lines.push('· 입장 방법·와이파이·분리수거 및 퇴실 안내는 이용일 전날(또는 입장 시) 별도로 안내드립니다.');
+    lines.push('· 입장 방법·와이파이·퇴실 안내는 이용일 전날(또는 입장 시) 별도로 안내드립니다.');
+    lines.push('');
+    lines.push(WASTE_NOTICE);
     return lines.join('\n');
   }
 
@@ -817,7 +833,7 @@
     var payNote = state.pay === '현장 카드 결제'
       ? '결제 방식: 현장 카드 결제 — 잔금 ' + won(q.balance) + '은 이용 당일 현장에서 카드로 결제해 주세요.'
       : '결제 방식: 계좌이체(입금) — 잔금 ' + won(q.balance) + '은 이용일 전까지 농협 ' + ACCOUNT_NUMBER + ' 계좌로 입금해 주세요.';
-    var entryNote = '입장 방법 · 와이파이 · 분리수거 및 퇴실 안내는 이용일 전날(또는 입장 시) 별도로 안내드립니다.';
+    var entryNote = '입장 방법 · 와이파이 · 퇴실 안내는 이용일 전날(또는 입장 시) 별도로 안내드립니다.\n\n' + WASTE_NOTICE;
     $('entry-note').textContent = payNote + '\n' + entryNote;
     $('entry-note').style.whiteSpace = 'pre-line';
   }
