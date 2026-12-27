@@ -9,7 +9,7 @@ var $ = function(id){ return document.getElementById(id); };
 var QBASE = 'https://handongheon-debug.github.io/onepiece/quiz/';
 
 /* ==================== 교체 훅 (1줄) ==================== */
-var CHECKOUT_URL = "";            // PG 연동 후 결제 URL 1줄 교체 (예: "https://...")
+var CHECKOUT_URL = "https://gmc.liveklass.com/classes/329275";   // 라이브클래스 결제 URL (2026-12-28 연결)
 var META_PIXEL_ID = "";           // 메타 픽셀 ID — 비어 있으면 로드 안 함
 var REF_COUNT_ENDPOINT = "";      // 바이럴 카운트 백엔드 연결 시 1줄 교체 (예: "https://api.../ref-count")
 
@@ -1037,7 +1037,7 @@ function renderResult(R){
           + '<p class="why1">'+esc(i===0 ? '1순위 — 가장 많은 렌즈가 같은 곳을 가리켰어요.' : (i===1 ? '2순위 — 첫 번째와 다른 색으로 같은 힘을 써요.' : '3순위 — 이 사람의 두 번째 재능이 숨은 자리.'))+'</p>'
           + '<ul class="ev">' + c.ev.map(function(e){ return '<li>'+esc(e)+'</li>'; }).join('') + '</ul>'
           + '<div class="locked"><div class="lockbody"><b>왜 이 일이 맞는지 — 상세 근거</b>'+esc(c.why)+'<ol><li>'+esc(c.road[0])+'</li><li>'+esc(c.road[1])+'</li><li>'+esc(c.road[2])+'</li></ol></div>'
-          + '<button class="lockover" type="button" data-cta data-tier="full"><span class="ic">🔒</span><b>상세 근거 · 로드맵 잠금</b><span>9,900원 풀 리포트에서 열려요</span></button></div>'
+          + '<button class="lockover" type="button" data-goto="paywall"><span class="ic">🔒</span><b>상세 근거 · 로드맵 잠금</b><span>아래 잠금 해제 카드에서 열려요</span></button></div>'
           + '</article>';
       }).join('')
     + '</div></div></section>';
@@ -1090,11 +1090,12 @@ function renderResult(R){
   // ⑦ viral bar
   html += '<section class="rsec dark" id="viralSec"><div class="wrap"><div class="viral" id="viralBar">' + viralInner() + '</div></div></section>';
 
-  // ⑧ paywall
+  // ⑧ paywall — 잠금 해제 카드 (결제 CHECKOUT_URL 버튼은 여기서만)
   html += '<section class="pay" id="paywall"><div class="wrap">'
+    + '<div class="unlockcard">'
     + '<p class="kick lime">UNLOCK — 잠금 해제</p>'
     + '<h2 class="h2" style="color:#fff">선착순 100명<br><em>얼리버드 9,900원</em></h2>'
-    + '<ul class="ladder"><li class="now">선착순 100명 9,900원</li><li class="arrow">→</li><li>이후 19,900원</li><li class="arrow">→</li><li>정가 29,000원</li></ul>'
+    + '<p class="usub">여기까지가 무료 미리보기였어요. 이제 <b>65쪽 풀 리포트</b>와 <b>2027 만다라트 64칸</b>이 열립니다.</p>'
     + '<p class="pprice"><b>9,900원</b><s>19,900원</s><s>정가 29,000원</s></p>'
     + '<ul class="incl">'
     + '<li><b>✓</b><span>A4 <strong>65쪽 풀 리포트</strong> — 10축 통합 진단 · 커리어 TOP 5 상세 근거 · 절대 피할 환경 · ONE PIECE · STOP 3</span></li>'
@@ -1102,7 +1103,9 @@ function renderResult(R){
     + '<li><b>✓</b><span>12개월 캘린더 · 11주 트래커 · 오늘 밤 10분 · 내일 아침 첫 1시간 · 멘토의 진심 편지</span></li>'
     + '</ul>'
     + '<button class="btn btn-lime btn-big btn-block" type="button" data-cta data-tier="full">9,900원으로 65쪽 풀 리포트 + 64칸 만다라트 잠금 해제</button>'
-    + '<p class="fine dark">선착순 100명 한정 · 이후 19,900원 → 정가 29,000원 · 지금은 결제 연동 전이라 예약만 받아요. 내 진단 요약(?result=)이 예약 문구에 함께 복사돼요.</p>'
+    + '<p class="step2"><b>Step 2 (선택)</b> 풀 리포트 수령 후, 내 상황에 맞춘 추가 AI 심층 질문 5회 — 추후 오픈</p>'
+    + '<p class="fine dark">선착순 100명 한정 · 이후 19,900원 → 정가 29,000원 · 결제는 라이브클래스 결제 페이지로 이동합니다.</p>'
+    + '</div>'
     + '</div></section>';
 
   // footer
@@ -1138,7 +1141,7 @@ function viralInner(){
   var c = getRefCount();
   var pct = Math.round(c/10*100);
   var ms = [
-    { n:3,  t:'커리어 TOP 5 상세 근거 or 9,900원 얼리버드 할인 해금', s:'블러로 잠긴 근거·로드맵이 열려요' },
+    { n:3,  t:'커리어 TOP 5 상세 근거 해금', s:'블러로 잠긴 근거·로드맵이 열려요' },
     { n:5,  t:'AI 코치 추가 질문 3회 무료', s:'또는 인스타 스토리에 2027 만다라트 업로드' },
     { n:10, t:'65쪽 풀 리포트 무료 해금', s:'친구 10명과 함께 완성하는 나의 인생 나침반' }
   ];
@@ -1209,9 +1212,13 @@ function bindResult(){
     if(navigator.share){ navigator.share({ title:'Find Your One Piece — 3분 무료 10축 진단', text:shareText(), url:resultLink() }).catch(function(){}); return; }
     copyText(txt).then(function(ok){ toast(ok ? '공유 링크를 복사했어요 — 친구에게 붙여넣어 보내요' : '복사에 실패했어요'); });
   });
-  // 잠금 카드 클릭 → 예약 모달
-  document.querySelectorAll('#resultBody [data-cta]').forEach(function(b){
-    if(b.classList.contains('lockover')) b.addEventListener('click', function(){ openReserve(b.getAttribute('data-tier')); });
+  // 잠금 안내 클릭 → 하단 잠금 해제 카드로 이동 (결제 버튼은 잠금 해제 카드에서만)
+  document.querySelectorAll('#resultBody [data-goto]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = document.getElementById(b.getAttribute('data-goto'));
+      if(t && t.scrollIntoView) t.scrollIntoView({ behavior:'smooth', block:'start' });
+      try { if(window.fbq) fbq('track','InitiateCheckout',{ content_name:'quiz_unlock_scroll' }); } catch(e){}
+    });
   });
 }
 
@@ -1229,7 +1236,6 @@ function openReserve(tier){
   if(CHECKOUT_URL){
     try {
       var u = CHECKOUT_URL + (CHECKOUT_URL.indexOf('?')>=0?'&':'?') + 'tier=' + encodeURIComponent(curTier);
-      if(R && R.summary) u += '&result=' + encSummary(R.summary);
       window.location.href = u; return;
     } catch(e){}
   }
