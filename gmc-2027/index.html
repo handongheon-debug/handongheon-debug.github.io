@@ -3,318 +3,244 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>그랜드마스터클래스(GMC) 2027 「근본의 귀환」 — 2027. 3. 5(금)~7(일) · 서울</title>
-<meta name="description" content="2027년 3월 5일(금)부터 7일(일)까지 사흘간 서울에서 열리는 그랜드마스터클래스(GMC) 2027 「근본의 귀환」. 대한민국 최고 지성 25인의 마스터가 한 자리에 모입니다. 온라인 라이브 69,000원 · 1일권 79,000원 · 2일권 139,000원 · 3일권 179,000원.">
+<title>그랜드마스터클래스(GMC) 2027 「근본의 귀환」 — AI 시대, 어떻게 살아야 할까요 | 2027. 3. 5(금)–7(일)</title>
+<meta name="description" content="아시아 최대 생각축제 그랜드마스터클래스 2027 「근본의 귀환」. 2027년 3월 5일(금)–7일(일), 29명의 마스터가 3월의 사흘, 한 무대에 섭니다. 얼리버드 3일권 179,000원 · 양일권 139,000원 · 원데이프리 79,000원 · 온라인라이브 69,000원.">
 <meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#0b0716">
+<meta name="theme-color" content="#141414">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GRAND MASTER CLASS 2027">
-<meta property="og:title" content="그랜드마스터클래스(GMC) 2027 「근본의 귀환」">
-<meta property="og:description" content="2027. 3. 5(금) — 7(일) · 서울. 대한민국 최고 지성 25인이 한 자리에 모입니다.">
+<meta property="og:title" content="AI 시대, 어떻게 살아야 할까요 — 그랜드마스터클래스 2027 「근본의 귀환」">
+<meta property="og:description" content="2027. 3. 5(금) – 7(일) · 서울. 29명의 마스터가 3월의 사흘, 한 무대에 섭니다.">
 <meta property="og:image" content="https://handongheon-debug.github.io/gmc-2027/assets/og.jpg">
 <meta property="og:url" content="https://handongheon-debug.github.io/gmc-2027/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preload" as="image" href="assets/hero-kv.webp" fetchpriority="high">
-<link rel="preload" as="font" type="font/woff2" href="assets/fonts/gmc-serif-900.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/poster.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/gmc-sans-800.woff2" crossorigin>
 <link rel="preconnect" href="https://connect.facebook.net" crossorigin>
 <style>
-@font-face{font-family:'GMC Serif';src:url('assets/fonts/gmc-serif-900.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
 @font-face{font-family:'GMC Sans';src:url('assets/fonts/gmc-sans-500.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:'GMC Sans';src:url('assets/fonts/gmc-sans-800.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:'GMC Serif';src:url('assets/fonts/gmc-serif-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'GMC Display';src:url('assets/fonts/gmc-display-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'GMC Script';src:url('assets/fonts/gmc-script-600.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
 
 :root{
-  --obsidian:#0b0716; --obsidian-deep:#090512; --story-bg:#080808;
-  --paper:#f5efe2; --paper-hi:#fbf7ee;
-  --ink:#14110e; --ink-2:#4d4437; --ink-3:#6a5f4e; --ink-4:#9a8f7c;
-  --ivory:#f4ecdc; --ivory-hi:#fff6e6; --lav:#b9aad9; --lav-dim:#8f82b2;
-  --gold:#e2b772; --gold-2:#c49e62;
-  --purple:#a166d2; --purple-hi:#c9a2f0; --purple-ink:#7a3cbb; --pink:#f0a8e8;
-  --crimson:#c9341f; --crimson-2:#a72414;
-  --hair-gold:rgba(226,183,114,.2);
+  --bg:#141414; --fg:#fff; --muted:#a3a3a5; --muted-2:#8a8a8d;
+  --line:rgba(255,255,255,.22); --line-hi:rgba(255,255,255,.62);
+  --mag:#d264d3; --mag-ink:#a81cb0;
+  --light:#f1eef1; --ink:#141414; --ink-2:#4c4c4e;
   --sans:'GMC Sans',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
   --serif:'GMC Serif','AppleMyungjo','Noto Serif KR','Nanum Myeongjo',serif;
-  --wrap:680px;
+  --display:'GMC Display','Playfair Display',Georgia,'Times New Roman',serif;
+  --script:'GMC Script','Dancing Script','Snell Roundhand','Segoe Script',cursive;
+  --pad:20px;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--obsidian);color:var(--ivory);font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.6;letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:500;font-size:16px;line-height:1.62;letter-spacing:-.012em;word-break:keep-all;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
-button{font:inherit}
-h1,h2,h3,p,dl,dd,dt,ul,ol,figure,figcaption{margin:0;padding:0}
+h1,h2,h3,p,dl,dd,dt,ul,ol,li,figure,blockquote,hr{margin:0;padding:0}
 ul,ol{list-style:none}
+hr{border:0}
+::selection{background:var(--mag);color:#141414}
+:focus-visible{outline:2px solid var(--mag);outline-offset:3px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 var(--pad)}
 
-.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 22px}
-.kicker{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.24em;line-height:1.4;color:var(--gold)}
-.kicker.purple{color:var(--purple-hi)}
-
-/* ── Buttons ─────────────────────────────────────────────── */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:56px;padding:0 26px;border:0;border-radius:2px;text-decoration:none;font-weight:800;font-size:19px;line-height:1;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,color .15s ease,transform .12s ease,box-shadow .15s ease}
+/* ── Buttons ─────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 26px;border:0;border-radius:0;text-decoration:none;font-family:inherit;font-weight:800;font-size:17px;line-height:1.2;letter-spacing:-.015em;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;transition:filter .15s ease,background-color .15s ease}
 .btn:active{transform:translateY(1px)}
-.btn .arw{display:inline-block;font-weight:800;transition:transform .15s ease}
-.btn:hover .arw{transform:translateX(3px)}
-.btn-primary{background:var(--ivory);color:var(--ink);box-shadow:0 14px 38px rgba(0,0,0,.5),0 0 0 1px rgba(226,183,114,.45)}
-.btn-primary:hover{background:#fffaf0}
-.btn-gold{background:linear-gradient(180deg,#eac380,#c99c58);color:#1c1206;box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.btn-gold:hover{filter:brightness(1.05)}
-.btn-ink{background:var(--ink);color:var(--ivory)}
-.btn-ink:hover{background:#2a241c}
-.btn-block{display:flex;width:100%}
+.btn-mag{background:var(--mag);color:#1d1520}
+.btn-mag:hover{filter:brightness(1.06)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{background:#2b2b2d}
+.btn-block{display:flex;width:100%;max-width:420px}
 
-/* ── 1. HERO (공식 키비주얼 풀블리드) ─────────────────────── */
-.hero{position:relative;overflow:hidden;background:radial-gradient(110% 46% at 50% 16%,rgba(118,58,210,.5) 0%,rgba(60,30,114,0) 62%),linear-gradient(180deg,#120a28 0%,var(--obsidian) 64%,var(--obsidian-deep) 100%)}
-.hero-inner{max-width:var(--wrap);margin:0 auto}
-.hero-kv-wrap{position:relative}
-.hero-kv{width:100%;height:auto;aspect-ratio:740/562}
-.hero-kv-wrap::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:58px;background:linear-gradient(180deg,rgba(11,7,22,0) 0%,var(--obsidian) 100%);pointer-events:none}
-.hero-copy{padding:0 22px 30px;text-align:center;position:relative}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.26em;color:var(--gold);line-height:1.4}
-.hero-eyebrow i{display:inline-block;padding:3px 7px 2px;border:1px solid rgba(226,183,114,.55);font-style:normal;font-size:9px;letter-spacing:.2em;color:var(--ivory)}
-.hero-title{margin-top:10px;font-family:var(--serif);font-weight:900;font-size:clamp(54px,15.4vw,84px);line-height:1.04;letter-spacing:-.03em;color:var(--ivory-hi);text-shadow:0 0 52px rgba(170,100,255,.42),0 2px 0 rgba(0,0,0,.25);animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.hero-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:13px auto 0;max-width:240px}
-.hero-orn::before,.hero-orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(226,183,114,0),rgba(226,183,114,.75))}
-.hero-orn::after{transform:scaleX(-1)}
-.hero-orn i{display:block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
-.hero-date{font-size:16.5px;font-weight:800;letter-spacing:.02em;color:var(--ivory)}
-.hero-hook{margin:10px auto 0;max-width:24em;font-size:15px;line-height:1.62;color:#cfc3ea}
-.hero-hook b{font-weight:800;color:var(--ivory-hi)}
-.hero-copy .btn{margin-top:20px;width:100%;max-width:350px}
-.hero-note{margin-top:11px;font-size:12px;color:#a395c4;letter-spacing:.01em}
-.hero-note b{font-weight:800;color:#d9cff0}
+/* ── 1. HERO ─────────────────────────────────────────── */
+.hero{padding:0 0 44px}
+.hero-grid{max-width:1284px;margin:0 auto;display:flex;flex-direction:column;align-items:center;padding:0 var(--pad)}
+.hero-poster{margin:8px 0 0;width:66%;max-width:300px}
+.hero-poster img{width:100%;height:auto}
+.hero-copy{width:100%;margin-top:26px}
+.hero-eyebrow{font-weight:800;font-size:14px;letter-spacing:.01em;color:var(--mag)}
+.hero h1{margin-top:10px;font-weight:800;font-size:clamp(36px,9.6vw,68px);line-height:1.14;letter-spacing:-.04em;color:#fff}
+.hero h1 span{display:block}
+.hero h1 em{display:block;font-style:normal;color:var(--mag)}
+.hero-lead{margin-top:16px;font-size:15.5px;line-height:1.78;color:#d2d2d5;letter-spacing:-.012em}
+.hero-lead+.hero-lead{margin-top:12px}
+.hero-meta{margin-top:22px;border-top:1px solid var(--line-hi)}
+.hero-meta div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.hero-meta dt{color:#a3a3a5;font-size:14.5px}
+.hero-meta dd{font-weight:800;font-size:16px;color:#fff}
+.hero .btn{margin-top:22px}
 
-/* ── 2. WHY (아이보리 에디토리얼) ────────────────────────── */
-.why{background:var(--paper);color:var(--ink);padding:30px 0 0;position:relative}
-.why-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--ink-3);padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
-.compare{display:grid;grid-template-columns:1fr 1fr;position:relative;margin-top:16px}
-.compare::before{content:"";position:absolute;left:50%;top:8px;bottom:6px;width:1px;background:rgba(20,17,14,.24)}
-.cmp{padding-right:12px;min-width:0}
-.cmp+.cmp{padding-left:16px;padding-right:0}
-.cmp-k{display:block;font-size:13.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-4);line-height:1.3}
-.cmp+.cmp .cmp-k{color:var(--crimson)}
-.cmp-big{display:block;margin:2px 0 4px;font-family:var(--serif);font-weight:900;font-size:clamp(56px,18.6vw,108px);line-height:1.02;letter-spacing:-.035em;color:#bdb2a0}
-.cmp+.cmp .cmp-big{color:var(--ink);text-shadow:none}
-.cmp-cap{display:block;font-size:13px;line-height:1.45;color:var(--ink-3)}
-.cmp+.cmp .cmp-cap{color:var(--ink)}
-.cmp-en{display:block;margin-top:4px;font-size:9.5px;font-weight:800;letter-spacing:.2em;color:var(--ink-4)}
-.why-rule{height:1.5px;background:var(--ink);margin:18px 0 16px}
-.why h2{font-family:var(--serif);font-weight:900;font-size:clamp(23px,6.4vw,39px);line-height:1.34;letter-spacing:-.025em;text-wrap:balance}
-.why-lead{margin-top:10px;font-family:var(--serif);font-weight:900;font-size:clamp(17px,4.5vw,23px);line-height:1.48;letter-spacing:-.015em;color:var(--crimson)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;padding-top:15px;border-top:1px solid rgba(20,17,14,.28)}
-.stats b{display:block;font-family:var(--serif);font-weight:900;font-size:clamp(25px,6.6vw,36px);line-height:1.08;letter-spacing:-.03em}
-.stats span{display:block;margin-top:4px;font-size:11.5px;line-height:1.42;color:var(--ink-3)}
-.why-body{padding-bottom:26px}
-.why-photo{position:relative;margin:0}
-.why-photo img{width:100%}
-.why-photo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:72px;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.58));pointer-events:none}
-.why-photo figcaption{position:absolute;left:22px;bottom:14px;z-index:1;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.75)}
+/* ── 2. VOICES (참가자 후기 + 질문) ───────────────────── */
+.voices{padding:50px 0 8px}
+.bigquote{font-family:var(--serif);font-weight:600;font-size:clamp(25px,6.6vw,46px);line-height:1.44;letter-spacing:-.025em;color:#fff}
+.bigquote-attr{margin-top:14px;font-size:13px;color:#9a9a9c}
+.qquotes{margin-top:26px}
+.qquotes li{border-top:1px solid var(--line);padding:15px 0}
+.qquotes li:last-child{border-bottom:1px solid var(--line)}
+.qquotes blockquote{font-weight:800;font-size:16px;line-height:1.55;letter-spacing:-.015em;color:#fff}
+.qquotes cite{display:block;margin-top:8px;font-style:normal;font-size:12.5px;color:#9a9a9c}
+.vnote{margin-top:12px;font-size:12.5px;color:#8d8d90}
+.qrows{margin-top:24px}
+.qrows li{border-top:1px solid var(--line);padding:14px 0;font-weight:800;font-size:17px;line-height:1.45;letter-spacing:-.015em;color:#fff}
+.qrows li:last-child{border-bottom:1px solid var(--line)}
+.vstrong{margin-top:20px;font-weight:800;font-size:19px;line-height:1.45;letter-spacing:-.02em}
+.vbody{margin-top:12px;font-size:15.5px;line-height:1.78;color:#d2d2d5}
+.vbody em{font-style:normal;font-weight:800;color:var(--mag)}
+.vbody+.vbody{margin-top:12px}
+.voices .btn{margin-top:24px}
 
-/* ── 3. OFFICIAL STORY (공식 상세 이미지) ────────────────── */
-.story-sec{background:var(--obsidian);color:var(--ivory);padding:44px 0 0}
-.story-head{padding-bottom:22px}
-.story-sec .sec-title{color:var(--ivory-hi)}
-.story-sec .sec-sub{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--lav)}
-.story{background:var(--story-bg)}
-.story img{display:block;width:100%;height:auto;max-width:760px;margin:0 auto}
-.statement{background:var(--obsidian);padding:38px 22px 44px;text-align:center}
-.statement-k{font-size:11.5px;font-weight:800;letter-spacing:.3em;color:var(--gold)}
-.statement-big{margin-top:12px;font-family:var(--serif);font-weight:900;font-size:clamp(22px,5.7vw,34px);line-height:1.44;letter-spacing:-.02em;color:var(--ivory-hi)}
-.statement-sub{margin-top:10px;font-size:13px;color:var(--lav)}
-.statement .btn{margin-top:22px;width:100%;max-width:340px}
+/* ── 3. DAYS ─────────────────────────────────────────── */
+.days{padding:8px 0 0}
+.day{padding-top:56px}
+.day-rule{border-top:1px solid var(--line-hi)}
+.day-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-top:24px}
+.day-num{font-family:var(--display);font-weight:700;font-size:clamp(62px,17.4vw,128px);line-height:.82;letter-spacing:-.02em;color:var(--mag)}
+.day-dow{font-family:var(--script);font-weight:600;font-size:clamp(26px,7vw,42px);line-height:1;color:#fff;padding-bottom:4px}
+.day h2{margin-top:12px;font-weight:800;font-size:clamp(24px,6.4vw,45px);line-height:1.26;letter-spacing:-.04em;color:#fff}
+.lineup{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}
+.sp{display:flex;flex-direction:column;min-width:0}
+.sp-field{font-family:var(--script);font-weight:600;font-size:clamp(18px,4.9vw,26px);line-height:1;text-align:center;color:#fff;margin-bottom:6px;padding-right:.25em}
+.sp-photo{position:relative;width:100%;aspect-ratio:180/115;overflow:hidden;background:#18181b}
+.sp-photo img{width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.4) 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 66%,rgba(0,0,0,.4) 90%,transparent 100%)}
+.sp-name{position:absolute;right:0;bottom:1px;font-weight:800;font-size:clamp(22px,6.2vw,38px);line-height:1;letter-spacing:-.03em;color:#fff;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.sp-line{display:block;height:1px;background:var(--line-hi)}
+.sp-desc{margin-top:8px;font-size:clamp(12px,3.1vw,14px);line-height:1.5;color:#d0d0d3;text-align:center;letter-spacing:-.012em}
+.qblock{margin-top:44px}
+.qhead{font-weight:800;font-size:clamp(19px,5.2vw,24px);letter-spacing:-.025em;color:#fff}
+.qtable{margin-top:14px}
+.qtable li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;row-gap:2px;align-items:baseline;border-top:1px solid var(--line);padding:12px 0}
+.qtable li:last-child{border-bottom:1px solid var(--line)}
+.qn{color:var(--mag);font-weight:800;font-size:14px;line-height:1.45}
+.qq{color:#fff;font-weight:800;font-size:16.5px;line-height:1.42;letter-spacing:-.015em}
+.qc{grid-column:2;color:#98989b;font-size:12.5px;line-height:1.4}
+.day .btn{margin-top:24px}
+.daynote{margin-top:40px;font-size:12.5px;line-height:1.65;color:#8f8f92}
 
-/* ── 4. GMC REVIEW (공식 보라) ───────────────────────────── */
-.review{background:linear-gradient(180deg,#8a47c4 0%,#a166d2 46%,#8a47c4 100%);color:#fff;padding:40px 0 44px;text-align:center}
-.review-title{font-family:var(--sans);font-weight:800;font-size:clamp(40px,11.5vw,58px);letter-spacing:-.035em;line-height:1.04;color:#fff}
-.review-sub{margin-top:6px;font-size:14px;font-weight:800;color:rgba(255,255,255,.92);letter-spacing:.01em}
-.quotes{margin-top:22px;display:grid;gap:12px}
-.quote-card{background:#fff;color:var(--ink);padding:20px 18px 17px;box-shadow:0 10px 24px rgba(40,14,80,.22)}
-.quote-card .q{font-size:18.5px;font-weight:800;line-height:1.5;letter-spacing:-.02em}
-.quote-card .who{margin-top:8px;font-size:12px;color:var(--ink-3);font-weight:500}
+/* ── 4. WHEN (하루만 온다면) ─────────────────────────── */
+.when{background:var(--light);color:var(--ink);padding:52px 0 60px;margin-top:52px}
+.when h2{font-weight:800;font-size:clamp(28px,8vw,54px);line-height:1.2;letter-spacing:-.045em}
+.when-rows{margin-top:22px;border-top:1px solid var(--ink)}
+.wrow{display:grid;grid-template-columns:1fr;gap:6px;padding:16px 0;border-bottom:1px solid var(--ink)}
+.wq{font-weight:800;font-size:17.5px;line-height:1.4;letter-spacing:-.025em}
+.wa p{font-size:15.5px;line-height:1.62;color:#1d1d1f}
+.wa b{color:var(--mag-ink);font-weight:800;margin-right:8px}
+.when .btn{margin-top:28px}
 
-/* ── 5. VISION (성운 무한대) ─────────────────────────────── */
-.vision{background:var(--obsidian);padding:40px 0 0;text-align:center;overflow:hidden}
-.vision-line{font-family:var(--serif);font-weight:900;font-size:clamp(24px,6.7vw,40px);line-height:1.36;letter-spacing:-.02em;color:#fff}
-.vision-sub{margin-top:8px;font-family:var(--serif);font-weight:900;font-size:clamp(21px,6vw,36px);letter-spacing:-.02em;color:var(--pink)}
-.vision-img{display:block;width:100%;max-width:900px;margin:14px auto 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 84%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 12%,#000 84%,transparent 100%)}
+/* ── 5. LEGACY (객석 + 150명) ───────────────────────── */
+.aud{display:block}
+.aud img{width:100%;height:auto}
+.legacy-copy{padding-top:48px}
+.legacy-copy h2{font-weight:800;font-size:clamp(26px,7vw,48px);line-height:1.24;letter-spacing:-.04em}
+.legacy-lead{margin-top:16px;font-size:15.5px;line-height:1.78;color:#d2d2d5}
+.legacy-quote{margin-top:34px;font-family:var(--serif);font-weight:600;font-size:clamp(22px,6vw,42px);line-height:1.36;letter-spacing:-.025em;color:#fff}
+.legacy-attr{margin-top:12px;font-size:12.5px;color:#9a9a9c}
+.legacy-rule{margin-top:26px;border-top:1px solid var(--line)}
+.legacy-two{margin-top:20px;display:grid;grid-template-columns:1fr;gap:16px}
+.legacy-two p{font-weight:800;font-size:15.5px;line-height:1.5;letter-spacing:-.015em;color:#fff}
+.legacy-two span{display:block;margin-top:6px;font-weight:500;font-size:12.5px;color:#9a9a9c}
+.legacy .btn{margin-top:26px}
 
-/* ── 6. LINEUP (옵시디언 + 골드 · 공식 실사 초상) ────────── */
-.lineup{background:radial-gradient(100% 42% at 50% 0%,rgba(122,60,214,.46) 0%,rgba(11,7,22,0) 72%),var(--obsidian);color:var(--ivory);padding:40px 0 40px}
-.lineup .kicker{color:var(--purple-hi)}
-.sec-title{margin-top:6px;font-family:var(--serif);font-weight:900;font-size:clamp(28px,7.4vw,44px);line-height:1.22;letter-spacing:-.025em}
-.lineup .sec-sub{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--lav)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid rgba(226,183,114,.42);border-bottom:1px solid rgba(226,183,114,.42)}
-.tab{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:var(--lav-dim);padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;transition:color .15s ease}
-.tab .t-date{font-family:var(--serif);font-weight:900;font-size:clamp(24px,6.3vw,33px);line-height:1.05;letter-spacing:-.01em}
-.tab .t-dow{font-size:10.5px;font-weight:800;letter-spacing:.22em}
-.tab .t-count{font-size:11px;font-weight:500;color:var(--lav-dim);letter-spacing:.02em}
-.tab[aria-selected="true"]{color:var(--gold)}
-.tab[aria-selected="true"] .t-count{color:#e8dbc0}
-.tab[aria-selected="true"]::after{content:"";position:absolute;left:10%;right:10%;bottom:-1px;height:3px;background:var(--gold)}
-.tab:focus-visible{outline-offset:-4px}
-.panel{padding-top:4px}
-.panel[hidden]{display:none}
-.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 0 4px}
-.panel-head .p-day{font-size:12px;font-weight:800;letter-spacing:.18em;color:var(--gold)}
-.panel-head .p-count{font-size:11.5px;color:var(--lav-dim);letter-spacing:.04em}
-.sp-list{display:block}
-.sp{display:grid;grid-template-columns:minmax(0,1fr) 92px;column-gap:14px;align-items:center;padding:11px 0 12px;border-bottom:1px solid var(--hair-gold)}
-.sp-txt{min-width:0}
-.sp-idx{display:inline-block;margin-right:8px;font-size:11px;font-weight:800;letter-spacing:.08em;color:rgba(226,183,114,.72);font-variant-numeric:tabular-nums;vertical-align:2px}
-.sp-name{display:inline;font-family:var(--serif);font-weight:900;font-size:clamp(23px,6vw,27px);line-height:1.25;letter-spacing:-.015em;color:#f8f1e3}
-.sp-desc{display:block;margin-top:3px;font-size:12.8px;line-height:1.5;color:var(--lav);letter-spacing:-.005em}
-.sp-face{display:block;width:92px;height:92px;border-radius:50%;overflow:hidden;background:#2a1650;box-shadow:0 0 0 1px rgba(226,183,114,.38),0 0 22px rgba(160,90,230,.25),0 10px 22px rgba(0,0,0,.4)}
-.sp-face img{width:100%;height:100%;object-fit:cover}
-.panel-cta{margin-top:20px;display:flex;flex-direction:column;align-items:stretch;gap:10px}
-.panel-cta .btn{width:100%;min-height:52px;font-size:17.5px}
-.lineup-note{margin-top:16px;font-size:11.5px;line-height:1.55;color:rgba(184,168,216,.78)}
+/* ── 6. FAQ ──────────────────────────────────────────── */
+.faq{padding:60px 0 70px}
+.faq h2{font-weight:800;font-size:clamp(28px,7.6vw,50px);line-height:1.2;letter-spacing:-.045em}
+.faq-list{margin-top:20px;border-bottom:1px solid var(--line)}
+.faq details{border-top:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 0;cursor:pointer;list-style:none;font-weight:800;font-size:17px;letter-spacing:-.02em;color:#fff}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:500;font-size:25px;line-height:1;color:#fff;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 0 18px;font-size:14.5px;line-height:1.72;color:#c6c6c9;max-width:720px}
 
-/* ── 7. VENUE (아이보리 · TIME LOCATION) ─────────────────── */
-.venue{background:var(--paper);color:var(--ink);padding:42px 0 0}
-.venue .kicker{color:var(--purple-ink)}
-.venue .sec-title{color:var(--ink)}
-.venue .sec-sub{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--ink-3)}
-.info{margin-top:18px;border-top:1.5px solid var(--ink)}
-.info-row{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(20,17,14,.22);align-items:baseline}
-.info-row dt{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--purple-ink)}
-.info-row dd{font-size:15.5px;font-weight:800;line-height:1.45;letter-spacing:-.01em}
-.venue-img{display:block;width:100%;max-width:912px;margin:24px auto 0}
+/* ── 7. NAMES (성운 배경 29명) ───────────────────────── */
+.names{position:relative;background:#0d0719 url('assets/nebula.webp') center/cover no-repeat;padding:62px 0 68px;text-align:center;overflow:hidden}
+.names::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,6,24,.28),rgba(10,6,24,.5));pointer-events:none}
+.names .wrap{position:relative}
+.names-title{font-family:var(--display);font-weight:700;font-size:clamp(27px,8vw,64px);line-height:1.06;letter-spacing:.005em;color:#fff}
+.names-sub{margin-top:10px;font-size:15px;letter-spacing:.14em;color:#f3ecff}
+.names-grid{margin:34px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;max-width:980px;font-family:var(--serif);font-weight:600;font-size:clamp(17px,4.6vw,27px);line-height:1.3;color:#fff}
+.names .btn{margin:36px auto 0;display:flex;max-width:420px}
 
-/* ── 8. TICKETS (아이보리) ───────────────────────────────── */
-.tickets{background:var(--paper);color:var(--ink);padding:42px 0 40px;border-top:1px solid rgba(20,17,14,.16)}
-.tickets .kicker{color:var(--purple-ink)}
-.tickets .sec-title{color:var(--ink)}
-.tickets .sec-sub{margin-top:8px;font-size:13.5px;line-height:1.55;color:var(--ink-3)}
-.tiers{display:grid;gap:12px;margin-top:20px}
-.tier{display:flex;flex-direction:column;padding:17px 18px 18px;border:1.5px solid var(--ink);background:var(--paper-hi)}
-.tier-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.tier-name{font-size:17px;font-weight:800;line-height:1.3;letter-spacing:-.01em}
-.tier-tag{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--crimson);white-space:nowrap}
-.tier-price{display:flex;align-items:baseline;gap:3px;margin-top:5px;font-family:var(--serif);font-weight:900;line-height:1;letter-spacing:-.03em}
-.tier-price strong{font-weight:900;font-size:clamp(42px,11.4vw,54px)}
-.tier-price span{font-family:var(--sans);font-weight:800;font-size:17px}
-.tier-per{display:inline-block;margin-top:2px;font-weight:800;font-size:12px;letter-spacing:.01em;color:var(--gold)}
-.tier-desc{margin:8px 0 14px;font-size:13.5px;line-height:1.5;color:var(--ink-3)}
-.tier .btn{margin-top:auto;min-height:50px;font-size:16.5px}
-.tier-featured{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
-.tier-featured .tier-tag{color:var(--gold)}
-.tier-featured .tier-desc{color:#c7b9e3}
-.tier-featured .btn{background:var(--ivory);color:var(--ink)}
-.tier-notes{margin-top:16px;border-top:1px solid rgba(20,17,14,.22);padding-top:12px;display:grid;gap:4px}
-.tier-notes li{position:relative;padding-left:10px;font-size:11.8px;line-height:1.6;color:var(--ink-3)}
-.tier-notes li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;background:var(--purple-ink);border-radius:50%}
-.tier-note{margin-top:10px;font-size:11.5px;line-height:1.6;color:var(--ink-3)}
+/* ── 8. PRICING ──────────────────────────────────────── */
+.pricing{background:#fff;color:var(--ink);padding:52px 0 76px}
+.pricing h2{font-weight:800;font-size:clamp(26px,7.2vw,44px);line-height:1.28;letter-spacing:-.045em}
+.pricing-lead{margin-top:16px;font-size:15px;line-height:1.75;color:#3a3a3c}
+.tiers{margin-top:26px}
+.tier{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:17px 8px;border-top:1px solid var(--ink);text-decoration:none;color:inherit;transition:background-color .15s ease}
+.tier:last-of-type{border-bottom:1px solid var(--ink)}
+.tier:hover,.tier:focus-visible{background:#f6ecf6}
+.tier-name{display:block;font-weight:800;font-size:clamp(19px,5.4vw,28px);line-height:1.2;letter-spacing:-.025em}
+.tier-desc{display:block;margin-top:4px;font-size:12.5px;color:#5e5e60}
+.tier-r{text-align:right;flex:none}
+.tier-price{display:block;font-weight:800;font-size:clamp(19px,5.8vw,30px);line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.tier.hot .tier-price{color:var(--mag-ink)}
+.tier-orig{display:block;margin-top:3px;font-weight:500;font-size:12.5px;color:#77777a;white-space:nowrap}
+.tier-orig s{text-decoration:line-through}
+.price-note{margin-top:22px;font-size:13px;line-height:1.72;color:#4a4a4c}
+.price-note a{color:inherit}
 
-/* ── 9. FAQ ──────────────────────────────────────────────── */
-.faq{background:var(--paper);color:var(--ink);padding:40px 0 44px;border-top:1px solid rgba(20,17,14,.16)}
-.faq .kicker{color:var(--purple-ink)}
-.faq-list{margin-top:16px;border-top:1.5px solid var(--ink)}
-.faq-item{padding:15px 0 16px;border-bottom:1px solid rgba(20,17,14,.26)}
-.faq-q{display:flex;gap:8px;font-size:16.5px;font-weight:800;line-height:1.45;letter-spacing:-.015em}
-.faq-q i{font-style:normal;font-family:var(--serif);font-weight:900;color:var(--crimson);flex:0 0 auto}
-.faq-a{margin:6px 0 0 22px;font-size:13.8px;line-height:1.68;color:var(--ink-2)}
+/* ── Sticky bottom bar ──────────────────────────────── */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0b0b0c;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.sticky-in{max-width:480px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.count{display:flex;flex-direction:column;line-height:1.16;flex:none}
+.count span{font-size:11px;color:#9b9b9d}
+.count strong{font-size:19px;font-weight:800;letter-spacing:-.01em;color:#fff}
+.sticky .btn{flex:1;min-height:52px;font-size:17px}
 
-/* ── 10. FINAL CTA (공식 마무리 문장 + 크림슨) ───────────── */
-.final{background:var(--obsidian);position:relative;overflow:hidden}
-.final-quote{display:block;width:100%;max-width:820px;margin:0 auto;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 100%);mask-image:linear-gradient(180deg,#000 76%,transparent 100%)}
-.final-cta{position:relative;background:linear-gradient(160deg,#d63a22 0%,#bc2b19 48%,#9e2012 100%);color:#fff3e4;padding:40px 0 48px;text-align:center}
-.final-cta::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 0%,rgba(255,186,126,.28) 0%,rgba(255,186,126,0) 70%);pointer-events:none}
-.final-cta .wrap{position:relative}
-.final .kicker{color:#ffe6cd}
-.final-title{margin-top:8px;font-family:var(--sans);font-weight:800;font-size:clamp(50px,14.5vw,104px);line-height:1.02;letter-spacing:-.04em;color:#fff6e6;text-shadow:0 2px 0 rgba(90,10,0,.16)}
-.final-sub{margin:14px auto 0;max-width:24em;font-size:15px;line-height:1.6;color:#ffe7d2}
-.final .btn{margin-top:22px;width:100%;max-width:340px;background:var(--ivory-hi);color:#1c0508;box-shadow:0 12px 30px rgba(60,8,0,.35)}
-.final-note{margin-top:14px;font-size:11.5px;line-height:1.6;color:rgba(255,231,210,.88)}
-
-/* ── FOOTER ──────────────────────────────────────────────── */
-.foot{background:var(--obsidian-deep);color:#8d81ab;padding:28px 0 30px;font-size:11.5px;line-height:1.75}
-.foot strong{display:block;color:var(--ivory);font-size:12.5px;font-weight:800;letter-spacing:.16em}
-.foot .f-date{display:block;margin-top:4px;color:#c7b9e3;font-size:12.5px;font-weight:800;letter-spacing:.01em}
-.foot a{color:var(--gold);text-decoration:none}
-.foot p{margin-top:10px}
-
-/* ── STICKY CTA ──────────────────────────────────────────── */
-.sticky{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,6,19,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(226,183,114,.38);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.sticky-in{width:100%;max-width:1040px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sticky-k{display:block;font-size:9.5px;font-weight:800;letter-spacing:.18em;color:var(--gold);line-height:1.3}
-.sticky-p{display:block;margin-top:2px;font-size:13.5px;font-weight:800;color:var(--ivory);line-height:1.3;letter-spacing:-.01em}
-.sticky-p b{font-weight:800}
-.sticky-btn{flex:0 0 auto;min-height:50px;padding:0 22px;font-size:17px;white-space:nowrap}
-
-/* ── DESKTOP ─────────────────────────────────────────────── */
+/* ── Desktop ─────────────────────────────────────────── */
 @media (min-width:900px){
-  :root{--wrap:1040px}
-  .wrap{padding:0 40px}
-  .hero{display:flex;align-items:center;min-height:100svh}
-  .hero-inner{max-width:1180px;padding:30px 40px 34px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px}
-  .hero-kv-wrap{order:2;padding:6px;border:1px solid rgba(226,183,114,.34);border-radius:2px;background:rgba(8,5,16,.55);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(120,60,210,.28)}
-  .hero-kv{border-radius:0}
-  .hero-kv-wrap::after{height:40px}
-  .hero-copy{order:1;padding:0;text-align:left}
-  .hero-eyebrow{font-size:13px}
-  .hero-title{font-size:clamp(72px,6.8vw,100px);margin-top:12px}
-  .hero-orn{margin-left:0;max-width:280px}
-  .hero-date{font-size:20px}
-  .hero-hook{margin-left:0;font-size:19px;max-width:22em;line-height:1.62}
-  .hero-copy .btn{margin-top:26px;width:auto;max-width:none;min-height:64px;padding:0 38px;font-size:21px}
-  .hero-note{font-size:13px;margin-top:13px}
-  .why{padding-top:42px}
-  .why-body{padding-bottom:34px}
-  .why h2{font-size:clamp(34px,3.6vw,46px)}
-  .why-lead{font-size:clamp(21px,2.2vw,27px)}
-  .cmp-big{font-size:clamp(88px,9vw,128px)}
-  .cmp-k{font-size:17px}
-  .cmp-cap{font-size:17px}
-  .cmp-en{font-size:11px}
-  .stats{gap:30px}
-  .stats span{font-size:13px}
-  .why-photo{max-width:1040px;margin:0 auto}
-  .why-photo figcaption{left:40px;bottom:20px;font-size:13px}
-  .story-sec{padding-top:60px}
-  .story-head{padding-bottom:28px}
-  .statement{padding:48px 40px 56px}
-  .statement-big{font-size:clamp(32px,3.4vw,44px)}
-  .statement .btn{width:auto;min-height:60px;padding:0 38px;font-size:20px}
-  .review{padding:56px 0 60px}
-  .review-title{font-size:58px}
-  .quotes{grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-  .quote-card{padding:26px 22px 22px;display:flex;flex-direction:column;justify-content:center}
-  .quote-card .q{font-size:20px}
-  .vision{padding-top:52px}
-  .lineup{padding:60px 0 54px}
-  .tabs{margin-top:26px}
-  .tab{padding:16px 4px 13px}
-  .panel-head{padding:20px 0 6px}
-  .sp-list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
-  .sp{grid-template-columns:minmax(0,1fr) 104px;column-gap:18px;padding:14px 0 15px}
-  .sp-face{width:104px;height:104px}
-  .sp-name{font-size:27px}
-  .sp-desc{font-size:13.2px}
-  .panel-cta{margin-top:26px;align-items:flex-start}
-  .panel-cta .btn{width:auto;min-width:300px;align-self:flex-start;padding:0 34px}
-  .venue{padding-top:56px}
-  .venue .sec-sub{font-size:15px}
-  .info{max-width:640px}
-  .info-row dd{font-size:17px}
-  .tickets{padding:56px 0 52px}
-  .tiers{grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
-  .tier{padding:20px 18px 20px}
-  .tier-price strong{font-size:44px}
-  .tier-desc{font-size:13px}
-  .faq{padding:54px 0 58px}
-  .faq-q{font-size:19px}
-  .faq-a{font-size:15px;margin-left:24px}
-  .final-cta{padding:56px 0 60px}
-  .final-title{font-size:clamp(72px,7.2vw,108px)}
-  .final-sub{font-size:18px}
-  .final .btn{min-height:60px;font-size:20px;width:auto;max-width:none;padding:0 40px}
-  .foot{padding:34px 0 36px}
-  .sticky{padding:12px 24px calc(12px + env(safe-area-inset-bottom))}
-  .sticky-p{font-size:15px}
-  .sticky-btn{min-height:52px;padding:0 30px;font-size:18px}
+  :root{--pad:24px}
+  .hero{padding:44px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,590px) minmax(0,1fr);gap:56px;align-items:center}
+  .hero-poster{width:100%;max-width:none;margin:0}
+  .hero-copy{margin-top:0}
+  .hero h1{font-size:clamp(48px,4.6vw,68px)}
+  .hero-lead{font-size:16px}
+  .hero .btn{width:100%;max-width:420px}
+  .voices{padding:90px 0 30px}
+  .vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start}
+  .qquotes{margin-top:0}
+  .day{padding-top:72px}
+  .day-head{margin-top:28px}
+  .day h2{margin-top:14px}
+  .lineup{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:26px;row-gap:40px;margin-top:36px}
+  .sp{grid-column:span 3}
+  .sp.lg{grid-column:span 6}
+  .sp-field{font-size:24px}
+  .sp.lg .sp-field{font-size:31px}
+  .sp-name{font-size:36px}
+  .sp.lg .sp-name{font-size:clamp(38px,3.5vw,56px)}
+  .sp-desc{font-size:13.5px}
+  .sp.lg .sp-desc{font-size:15px}
+  .qblock{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;align-items:start;margin-top:60px}
+  .qhead{padding-top:14px}
+  .qtable{margin-top:0}
+  .qtable li{grid-template-columns:96px minmax(0,1fr) auto;column-gap:20px;padding:13px 0}
+  .qq{font-size:18px}
+  .qc{grid-column:3;text-align:right;font-size:13px}
+  .day .btn{margin-top:28px}
+  .when{padding:84px 0 92px;margin-top:80px}
+  .when-rows{margin-top:26px}
+  .wrow{grid-template-columns:40% minmax(0,1fr);gap:28px;padding:22px 0;align-items:start}
+  .wq{font-size:21px}
+  .wa p{font-size:16.5px}
+  .legacy-copy{padding-top:58px}
+  .legacy-two{grid-template-columns:1fr 1fr;gap:28px}
+  .faq{padding:90px 0 100px}
+  .faq-grid{display:grid;grid-template-columns:340px minmax(0,1fr);gap:64px;align-items:start}
+  .faq-list{margin-top:0}
+  .faq summary{font-size:19px;padding:20px 0}
+  .names{padding:96px 0 100px}
+  .names-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 8px;margin-top:46px}
+  .pricing{padding:84px 0 100px}
+  .price-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:70px;align-items:start}
+  .tiers{margin-top:0}
+  .sticky-in{max-width:540px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -322,341 +248,327 @@ ul,ol{list-style:none}
 }
 </style>
 <!-- ═══════════════════════════════════════════════════════════════════════════
-     GMC 2027 브릿지 랜딩 — META PIXEL 설정 (여기 한 곳만 바꾸면 됩니다)
-     · 아래 META_PIXEL_ID 값에 피닉스스 메타 픽셀 ID(숫자)만 넣으면 즉시 작동합니다.
-       예)  META_PIXEL_ID: "123456789012345",
-     · 배포 후 주소 뒤에 ?pixel=123456789012345 를 붙여도 그 값이 우선 적용됩니다.
-     · 빈 문자열("")이면 픽셀 스크립트(fbevents.js)를 아예 로드하지 않고,
-       이벤트는 window.dataLayer / window.__gmcBridge.events 에만 기록됩니다.
-     · 확인용: 주소 뒤에 &debug=1 을 붙이면 브라우저 콘솔에 모든 이벤트가 찍힙니다.
+     GMC 2027 브릿지 랜딩 v3 — META PIXEL 설정 (여기 한 줄만 바꾸면 됩니다)
+     · META_PIXEL_ID: 피닉스스 광고 계정에 연결된 「2024GMC」 픽셀 ID.
+     · 주소 뒤에 ?pixel=123456789012345 를 붙이면 그 값이 이 설정보다 우선합니다(테스트용).
+     · 빈 문자열("")로 두면 fbevents.js 를 로드하지 않고 dataLayer에만 기록합니다.
+     · 확인용: 주소 뒤에 &debug=1 → 브라우저 콘솔에 모든 이벤트 출력.
      ═══════════════════════════════════════════════════════════════════════════ -->
 <script>
-window.GMC_BRIDGE_CONFIG = {
-  META_PIXEL_ID: "",   // ← 여기에 픽셀 ID를 붙여넣으세요. 예: "123456789012345"
-  MARPPLE_URL: "https://marpple.shop/kr/grand_master_class/products/24268073"
-};
+const META_PIXEL_ID = "383205614239844";   /* ← 2024GMC 픽셀. 바꾸려면 이 값만 교체 */
+const MARPPLE_URL = "https://marpple.shop/kr/grand_master_class/products/24268073";
 </script>
 </head>
 <body>
 
-<!-- ══════════════ 1. HERO — 공식 키비주얼 풀블리드 ══════════════ -->
+<!-- ══════════ 1. HERO ══════════ -->
 <header class="hero" id="top">
-  <div class="hero-inner">
-    <div class="hero-kv-wrap">
-      <img class="hero-kv" src="assets/hero-kv.webp" width="740" height="562" alt="그랜드마스터클래스 2027 공식 키비주얼 — 보랏빛 성운 위 무한대 심볼과 GMC 로고" fetchpriority="high" decoding="async">
-    </div>
+  <div class="hero-grid">
+    <figure class="hero-poster">
+      <img src="assets/poster.webp" width="900" height="1148" alt="그랜드마스터클래스 2027 공식 포스터. 근본의 귀환, 2027년 3월 5일부터 7일" fetchpriority="high" decoding="async">
+    </figure>
     <div class="hero-copy">
-      <p class="hero-eyebrow">GRAND MASTER CLASS 2027 <i>OFFICIAL</i></p>
-      <h1 class="hero-title">근본의 귀환</h1>
-      <p class="sr-only">그랜드마스터클래스(GMC) 2027 「근본의 귀환」 — 2027년 3월 5일(금)부터 7일(일)까지 3일간, 서울</p>
-      <span class="hero-orn" aria-hidden="true"><i></i></span>
-      <p class="hero-date">2027. 3. 5(금) — 7(일) · 서울</p>
-      <p class="hero-hook">1년에 단 한 번,<br>대한민국 최고 지성 <b>25인</b>이 한 자리에 모입니다.</p>
-      <a class="btn btn-primary" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="hero" data-tier="general" data-value="69000" data-label="예매하러 가기">예매하러 가기 <span class="arw" aria-hidden="true">→</span></a>
-      <p class="hero-note">마플샵 공식 예매 페이지 · <b>온라인 라이브 69,000원</b>부터</p>
+      <p class="hero-eyebrow">아시아 최대 생각축제</p>
+      <h1><span>AI 시대,</span><span>어떻게 살아야 할까요</span><em>이제, 근본입니다.</em></h1>
+      <p class="hero-lead">어제 배운 기술이 오늘 낡은 것이 됩니다. 따라잡으려 할수록 더 불안해집니다. 그럴수록 물어야 할 것은 오래된 질문입니다. 나는 누구이고, 무엇을 위해 일하고, 누구와 살아갈 것인가.</p>
+      <p class="hero-lead">세상이 아무리 빨리 바뀌어도 흔들리지 않는 것. 그것을 평생 붙들어 온 29명이 3월의 사흘, 한 무대에 섭니다. 근본의 귀환입니다.</p>
+      <dl class="hero-meta">
+        <div><dt>일시</dt><dd>2027년 3월 5일(금) – 7일(일)</dd></div>
+        <div><dt>장소</dt><dd>추후 공개</dd></div>
+        <div><dt>얼리버드</dt><dd>지금 최대 20,000원 할인</dd></div>
+      </dl>
+      <a class="btn btn-mag" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="hero" data-tier="general" data-value="69000" data-label="얼리버드 예매하기">얼리버드 예매하기</a>
     </div>
   </div>
 </header>
 
-<!-- ══════════════ 2. WHY — 화면 속 10분 vs 같은 공간의 3일 ══════════════ -->
-<section class="why" id="why" aria-labelledby="why-title">
-  <div class="wrap why-body">
-    <div class="why-top"><span>VOL. 2027 · ISSUE 03</span><span>MARCH 2027 · SEOUL</span></div>
+<main>
 
-    <div class="compare">
-      <div class="cmp">
-        <span class="cmp-k">화면 속</span>
-        <span class="cmp-big">10분</span>
-        <span class="cmp-cap">스크롤을 넘기면, 사라집니다.</span>
-        <span class="cmp-en">SCROLL · FORGET</span>
-      </div>
-      <div class="cmp">
-        <span class="cmp-k">같은 공간의</span>
-        <span class="cmp-big">3일</span>
-        <span class="cmp-cap">눈을 보고, 직접 묻습니다.</span>
-        <span class="cmp-en">IN THE ROOM · ASK</span>
-      </div>
+<!-- ══════════ 2. 참가자 후기 + 질문 ══════════ -->
+<section class="voices" aria-labelledby="voices-h">
+  <div class="wrap vgrid">
+    <div class="voices-lead">
+      <h2 class="bigquote" id="voices-h">“주인공들을 직접 뵙고 이야기를 들으니, 저처럼 작은 개인도 꿈을 꾸게 됩니다.”</h2>
+      <p class="bigquote-attr">GMC 2020 참가자</p>
     </div>
-
-    <div class="why-rule" aria-hidden="true"></div>
-    <h2 id="why-title">화면 속 10분과, 같은 공간의 3일은 전혀 다릅니다.</h2>
-    <p class="why-lead">새해에 책 10권 읽는 것보다,<br>이 3일을 먼저 비워 두세요.</p>
-
-    <ul class="stats">
-      <li><b>2014</b><span>지식 강연 축제의 시작</span></li>
-      <li><b>150인</b><span>역대 무대에 선 마스터</span></li>
-      <li><b>5,000명</b><span>2024년 「세계의 충돌」 참석</span></li>
-    </ul>
+    <div class="voices-body">
+      <ul class="qquotes">
+        <li><blockquote>“앞으로 어떻게 살아가야 하는지, 어떤 마인드로 어떤 생각으로 살아가야 할지 기준을 잡아주셔서 감사합니다.”</blockquote><cite>GMC 2020, 두 번째 참가</cite></li>
+        <li><blockquote>“이 강연을 들으면 생각하게 된다. 그리고 질문하게 된다. 나의 삶을 되돌아보고 재정비할 수 있도록 해준다.”</blockquote><cite>GMC 2020, 매년 참가</cite></li>
+        <li><blockquote>“좋은 강연을 알차게 구성해주셔서 돈과 시간이 아깝지 않은 행사였습니다.”</blockquote><cite>GMC 2026 참가자</cite></li>
+      </ul>
+      <p class="vnote">참가자 설문에 직접 남겨주신 글입니다.</p>
+      <ul class="qrows">
+        <li>회사는 AI로 일하라는데, 정작 내가 뭘 잘하는 사람인지 모르겠습니다.</li>
+        <li>아이가 “공부는 왜 해?” 하고 묻는데 해줄 말이 없습니다.</li>
+        <li>쉬는 날에도 쉬는 것 같지 않고, 이렇게 사는 게 맞나 싶습니다.</li>
+      </ul>
+      <p class="vstrong">검색창에는 답이 없는 질문들입니다.</p>
+      <p class="vbody">그래서 사흘을 비우는 겁니다. 휴대폰을 내려놓고, 평생 그 문제를 파고든 사람의 이야기를 끝까지 듣는 시간. <em>한 문장만 제대로 건져도 올해를 사는 마음이 달라집니다.</em></p>
+      <p class="vbody">내년으로 미루면, 내년에도 같은 고민을 하고 있을지 모릅니다.</p>
+      <a class="btn btn-mag" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="voices" data-tier="general" data-value="69000" data-label="얼리버드 예매하기">얼리버드 예매하기</a>
+    </div>
   </div>
-  <figure class="why-photo">
-    <img src="assets/story/audience.webp" width="900" height="511" alt="지난 그랜드마스터클래스 무대와 객석" loading="lazy" decoding="async">
-    <figcaption>지난 그랜드마스터클래스 현장</figcaption>
+</section>
+
+<!-- ══════════ 3. 요일별 라인업 + 질문 ══════════ -->
+<div class="days">
+
+<section class="day" id="day-35" aria-labelledby="h-fri">
+  <div class="wrap">
+    <hr class="day-rule">
+    <div class="day-head">
+      <span class="day-num" aria-hidden="true">3.5</span>
+      <span class="day-dow" aria-hidden="true">Friday</span>
+    </div>
+    <h2 id="h-fri"><span class="sr-only">3.5 Friday · </span>첫날부터 최재천, 정재승, 최진석입니다</h2>
+<ol class="lineup">
+  <li class="sp lg"><span class="sp-field">Ecology</span><div class="sp-photo"><img src="assets/portraits/choi-jaecheon.webp" width="220" height="220" alt="최재천 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">최재천</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">생명의 언어로 말하는 과학자</p></li>
+  <li class="sp lg"><span class="sp-field">Brain Science</span><div class="sp-photo"><img src="assets/portraits/jeong-jaeseung.webp" width="220" height="220" alt="정재승 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">정재승</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">인간의 마음을 해석하는 대한민국 대표 뇌과학자</p></li>
+  <li class="sp"><span class="sp-field">Philosophy</span><div class="sp-photo"><img src="assets/portraits/choi-jinsuk.webp" width="220" height="220" alt="최진석 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">최진석</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">진정한 삶의 주인이 되는 법을 전하는 철학자</p></li>
+  <li class="sp"><span class="sp-field">Quantum</span><div class="sp-photo"><img src="assets/portraits/chae-eunmi.webp" width="220" height="220" alt="채은미 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">채은미</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">양자역학을 가장 쉽게 풀어내는 양자 전문가</p></li>
+  <li class="sp"><span class="sp-field">Education</span><div class="sp-photo"><img src="assets/portraits/jo-byeok.webp" width="220" height="220" alt="조벽·최성애 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">조벽·최성애</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">대한민국 교육의 진정한 멘토</p></li>
+  <li class="sp"><span class="sp-field">Religion</span><div class="sp-photo"><img src="assets/portraits/bae-cheolhyeon.webp" width="220" height="220" alt="배철현 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">배철현</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">종교와 철학으로 인간의 본질을 일깨우는 구도자</p></li>
+  <li class="sp"><span class="sp-field">Gastronomy</span><div class="sp-photo"><img src="assets/portraits/hu-deokjuk.webp" width="220" height="220" alt="후덕죽 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">후덕죽</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">중식의 격을 세운 50년 경력의 요리 명장</p></li>
+  <li class="sp"><span class="sp-field">Mental</span><div class="sp-photo"><img src="assets/portraits/mun-yohan.webp" width="220" height="220" alt="문요한 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">문요한</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">흔들리는 삶을 단단하게 만드는 정신과 의사</p></li>
+  <li class="sp"><span class="sp-field">Counselling</span><div class="sp-photo"><img src="assets/portraits/kim-yeonghan.webp" width="220" height="220" alt="김영한 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">김영한</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">사람과 사람 사이 문제를 풀어내는 상담 전문가</p></li>
+  <li class="sp"><span class="sp-field">Sociology</span><div class="sp-photo"><img src="assets/portraits/eom-giho.webp" width="220" height="220" alt="엄기호 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">엄기호</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">『단속사회』를 쓴 사회학자</p></li>
+</ol>
+    <div class="qblock">
+      <h3 class="qhead">금요일에 들고 올 질문</h3>
+<ul class="qtable">
+  <li><span class="qn">최재천</span><span class="qq">우리는 언제부터 공부를 멈췄을까</span><span class="qc">생태학자, 『최재천의 공부』</span></li>
+  <li><span class="qn">정재승</span><span class="qq">내 선택은 정말 내가 한 걸까</span><span class="qc">뇌과학자, 『열두 발자국』</span></li>
+  <li><span class="qn">최진석</span><span class="qq">남의 생각으로 살고 있지는 않은가</span><span class="qc">철학자, 『탁월한 사유의 시선』</span></li>
+  <li><span class="qn">채은미</span><span class="qq">세상은 왜 상식대로 움직이지 않을까</span><span class="qc">고려대 물리학과 교수, 『처음 만나는 양자의 세계』</span></li>
+  <li><span class="qn">조벽·최성애</span><span class="qq">아이의 감정, 받아줘야 할까 잡아줘야 할까</span><span class="qc">『내 아이를 위한 감정코칭』</span></li>
+  <li><span class="qn">배철현</span><span class="qq">나는 나를 만나본 적이 있는가</span><span class="qc">고전문헌학자, 『심연』</span></li>
+  <li><span class="qn">후덕죽</span><span class="qq">한 가지 일을 반세기 넘게 한다는 것</span><span class="qc">신라호텔 「팔선」을 이끈 중식 대가</span></li>
+  <li><span class="qn">문요한</span><span class="qq">가까울수록 왜 더 상처받을까</span><span class="qc">정신과 전문의, 『관계를 읽는 시간』</span></li>
+  <li><span class="qn">김영한</span><span class="qq">그 사람은 왜 내 말을 못 알아들을까</span><span class="qc">관계·상담</span></li>
+  <li><span class="qn">엄기호</span><span class="qq">우리는 왜 서로의 말을 듣지 않게 됐을까</span><span class="qc">사회학자, 『단속사회』</span></li>
+</ul>
+    </div>
+    <a class="btn btn-mag" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="day_fri" data-tier="day_1" data-value="79000" data-label="금요일 하루만 예매하기">금요일 하루만 예매하기</a>
+  </div>
+</section>
+<section class="day" id="day-36" aria-labelledby="h-sat">
+  <div class="wrap">
+    <hr class="day-rule">
+    <div class="day-head">
+      <span class="day-num" aria-hidden="true">3.6</span>
+      <span class="day-dow" aria-hidden="true">Saturday</span>
+    </div>
+    <h2 id="h-sat"><span class="sr-only">3.6 Saturday · </span>뇌과학에서 돈, 몸, 관계까지 하루에 듣습니다</h2>
+<ol class="lineup">
+  <li class="sp lg"><span class="sp-field">Brain Science</span><div class="sp-photo"><img src="assets/portraits/kim-daesik.webp" width="220" height="220" alt="김대식 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">김대식</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">인간의 미래를 통찰하는 최고의 뇌과학자</p></li>
+  <li class="sp lg"><span class="sp-field">Relationship</span><div class="sp-photo"><img src="assets/portraits/lee-hoseon.webp" width="220" height="220" alt="이호선 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">이호선</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">관계의 본질을 꿰뚫는 대한민국 대표 상담 전문가</p></li>
+  <li class="sp"><span class="sp-field">Self Development</span><div class="sp-photo"><img src="assets/portraits/go-myeonghwan.webp" width="220" height="220" alt="고명환 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">고명환</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">고전 읽기 열풍을 불러온 자기계발 작가</p></li>
+  <li class="sp"><span class="sp-field">Mind</span><div class="sp-photo"><img src="assets/portraits/yoon-honggyun.webp" width="220" height="220" alt="윤홍균 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">윤홍균</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">백만 독자의 선택, 『자존감 수업』 정신과 의사</p></li>
+  <li class="sp"><span class="sp-field">Education</span><div class="sp-photo"><img src="assets/portraits/kim-nuri.webp" width="220" height="220" alt="김누리 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">김누리</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">통렬한 성찰로 우리 사회의 미래를 보여주는 스승</p></li>
+  <li class="sp"><span class="sp-field">Literature</span><div class="sp-photo"><img src="assets/portraits/jeong-yeoul.webp" width="220" height="220" alt="정여울 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">정여울</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">문학으로 인간의 내면과 삶의 의미를 풀어내는 작가</p></li>
+  <li class="sp"><span class="sp-field">Economy</span><div class="sp-photo"><img src="assets/portraits/oh-taemin.webp" width="220" height="220" alt="오태민 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">오태민</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">시대를 여는 암호화폐 권위자</p></li>
+  <li class="sp"><span class="sp-field">Science</span><div class="sp-photo"><img src="assets/portraits/ilbun-gwahak.webp" width="220" height="220" alt="일분과학 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">일분과학</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">복잡한 과학을 쉽고 재밌게 전하는 커뮤니케이터</p></li>
+  <li class="sp"><span class="sp-field">Sports Medicine</span><div class="sp-photo"><img src="assets/portraits/hong-jeonggi.webp" width="220" height="220" alt="홍정기 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">홍정기</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">몸의 움직임을 연구하는 스포츠의학자</p></li>
+</ol>
+    <div class="qblock">
+      <h3 class="qhead">토요일에 들고 올 질문</h3>
+<ul class="qtable">
+  <li><span class="qn">김대식</span><span class="qq">기계가 생각하면 인간은 무엇을 할까</span><span class="qc">뇌과학자, 『김대식의 빅퀘스천』</span></li>
+  <li><span class="qn">이호선</span><span class="qq">참는 게 답일까, 끝내는 게 답일까</span><span class="qc">상담 전문가, 『오십의 기술』</span></li>
+  <li><span class="qn">고명환</span><span class="qq">천 년 전 책이 왜 내 문제를 알고 있을까</span><span class="qc">『고전이 답했다』</span></li>
+  <li><span class="qn">윤홍균</span><span class="qq">나는 왜 나에게만 박할까</span><span class="qc">정신과 전문의, 『자존감 수업』</span></li>
+  <li><span class="qn">김누리</span><span class="qq">우리의 불행은 정말 당연한 걸까</span><span class="qc">『우리의 불행은 당연하지 않습니다』</span></li>
+  <li><span class="qn">정여울</span><span class="qq">그때 알았더라면 달라졌을까</span><span class="qc">작가, 『그때 알았더라면 좋았을 것들』</span></li>
+  <li><span class="qn">오태민</span><span class="qq">돈이란 도대체 무엇일까</span><span class="qc">『비트코인, 그리고 달러의 지정학』</span></li>
+  <li><span class="qn">일분과학</span><span class="qq">당연한 것이 정말 당연할까</span><span class="qc">과학 유튜브 채널 「일분과학」</span></li>
+  <li><span class="qn">홍정기</span><span class="qq">열심히 운동하는데 몸은 왜 그대로일까</span><span class="qc">스포츠의학자, 『운동 말고 움직임 리셋』</span></li>
+</ul>
+    </div>
+    <a class="btn btn-mag" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="day_sat" data-tier="day_1" data-value="79000" data-label="토요일 하루만 예매하기">토요일 하루만 예매하기</a>
+  </div>
+</section>
+<section class="day" id="day-37" aria-labelledby="h-sun">
+  <div class="wrap">
+    <hr class="day-rule">
+    <div class="day-head">
+      <span class="day-num" aria-hidden="true">3.7</span>
+      <span class="day-dow" aria-hidden="true">Sunday</span>
+    </div>
+    <h2 id="h-sun"><span class="sr-only">3.7 Sunday · </span>김형석의 철학으로 시작해 정지선의 주방까지 갑니다</h2>
+<ol class="lineup">
+  <li class="sp lg"><span class="sp-field">Philosophy</span><div class="sp-photo"><img src="assets/portraits/kim-hyeongseok.webp" width="220" height="220" alt="김형석 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">김형석</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">삶과 행복의 의미를 전하는 철학자</p></li>
+  <li class="sp lg"><span class="sp-field">Consumer Trends</span><div class="sp-photo"><img src="assets/portraits/kim-nando.webp" width="220" height="220" alt="김난도 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">김난도</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">시대와 대중을 읽어내는 트렌드 전문가</p></li>
+  <li class="sp"><span class="sp-field">Physics</span><div class="sp-photo"><img src="assets/portraits/kim-beomjun.webp" width="220" height="220" alt="김범준 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">김범준</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">물리학으로 세상을 쉽고 재밌게 읽는 통계물리학자</p></li>
+  <li class="sp"><span class="sp-field">Humanities</span><div class="sp-photo"><img src="assets/portraits/go-misuk.webp" width="220" height="220" alt="고미숙 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">고미숙</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">삶의 본질과 지혜를 전하는 인문학자</p></li>
+  <li class="sp"><span class="sp-field">Mental</span><div class="sp-photo"><img src="assets/portraits/ha-jihyeon.webp" width="220" height="220" alt="하지현 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">하지현</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">『고민이 고민입니다』를 쓴 정신과 전문의</p></li>
+  <li class="sp"><span class="sp-field">A. I.</span><div class="sp-photo"><img src="assets/portraits/kim-sanggyun.webp" width="220" height="220" alt="김상균 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">김상균</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">미래를 탐구하는 대한민국 대표 인지과학자</p></li>
+  <li class="sp"><span class="sp-field">Archaeology</span><div class="sp-photo"><img src="assets/portraits/gwak-minsu.webp" width="220" height="220" alt="곽민수 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">곽민수</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">고대 이집트의 신비를 풀어내는 고고학자</p></li>
+  <li class="sp"><span class="sp-field">Physiognomy</span><div class="sp-photo"><img src="assets/portraits/park-seongjun.webp" width="220" height="220" alt="박성준 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">박성준</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">사람과 운명을 읽어내는 관상 전문가</p></li>
+  <li class="sp"><span class="sp-field">Cook</span><div class="sp-photo"><img src="assets/portraits/jeong-jiseon.webp" width="220" height="220" alt="정지선 마스터 초상" loading="lazy" decoding="async"><span class="sp-name">정지선</span></div><span class="sp-line" aria-hidden="true"></span><p class="sp-desc">고정관념을 깨고 독보적 영역을 개척한 셰프</p></li>
+</ol>
+    <div class="qblock">
+      <h3 class="qhead">일요일에 들고 올 질문</h3>
+<ul class="qtable">
+  <li><span class="qn">김형석</span><span class="qq">백 년을 살면 무엇이 남을까</span><span class="qc">철학자, 『백년을 살아보니』</span></li>
+  <li><span class="qn">김난도</span><span class="qq">내년에도 이대로 괜찮을까</span><span class="qc">『트렌드 코리아』</span></li>
+  <li><span class="qn">김범준</span><span class="qq">복잡한 세상에도 법칙이 있을까</span><span class="qc">물리학자, 『세상물정의 물리학』</span></li>
+  <li><span class="qn">고미숙</span><span class="qq">잘 산다는 것은 어떻게 사는 걸까</span><span class="qc">고전평론가, 『열하일기, 웃음과 역설의 유쾌한 시공간』</span></li>
+  <li><span class="qn">하지현</span><span class="qq">고민은 왜 할수록 커질까</span><span class="qc">정신과 전문의, 『고민이 고민입니다』</span></li>
+  <li><span class="qn">김상균</span><span class="qq">기술이 바뀌면 나도 바뀌어야 할까</span><span class="qc">인지과학자, 『메타버스』</span></li>
+  <li><span class="qn">곽민수</span><span class="qq">5천 년 전 사람도 나처럼 불안했을까</span><span class="qc">한국이집트학연구소장</span></li>
+  <li><span class="qn">박성준</span><span class="qq">얼굴에는 살아온 날이 남을까</span><span class="qc">역술가, 『운명을 보는 기술』</span></li>
+  <li><span class="qn">정지선</span><span class="qq">안 된다는 말을 들으면 어떻게 할까</span><span class="qc">중식 셰프</span></li>
+</ul>
+    </div>
+    <a class="btn btn-mag" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="day_sun" data-tier="day_1" data-value="79000" data-label="일요일 하루만 예매하기">일요일 하루만 예매하기</a>
+  </div>
+</section>
+  <div class="wrap"><p class="daynote">연사와 일정은 사정에 따라 변경될 수 있고, 추가 연사는 순차 공개합니다. 위 질문은 연사의 분야와 저서에서 떠올린 것으로 실제 강연 제목이 아닙니다. 강연 주제는 타임테이블과 함께 공개합니다.</p></div>
+</div>
+
+<!-- ══════════ 4. 하루만 온다면 ══════════ -->
+<section class="when" aria-labelledby="when-h">
+  <div class="wrap">
+    <h2 id="when-h">하루만 온다면, 언제가 좋을까요</h2>
+    <div class="when-rows">
+  <div class="wrow"><div class="wq">아이 키우는 일이 매일 흔들린다면</div><div class="wa"><p><b>금</b> 조벽·최성애, 최재천</p><p><b>토</b> 김누리, 윤홍균</p></div></div>
+  <div class="wrow"><div class="wq">사람한테 지쳐 있다면</div><div class="wa"><p><b>금</b> 문요한, 김영한, 엄기호</p><p><b>토</b> 이호선</p></div></div>
+  <div class="wrow"><div class="wq">AI 때문에 내 일이 걱정된다면</div><div class="wa"><p><b>금</b> 정재승</p><p><b>토</b> 김대식</p><p><b>일</b> 김상균, 김난도</p></div></div>
+  <div class="wrow"><div class="wq">바쁘게만 살다 문득 멈췄다면</div><div class="wa"><p><b>금</b> 최진석, 배철현</p><p><b>토</b> 고명환, 정여울</p><p><b>일</b> 김형석, 고미숙</p></div></div>
+  <div class="wrow"><div class="wq">한 가지 일을 오래 하고 싶다면</div><div class="wa"><p><b>금</b> 후덕죽</p><p><b>일</b> 정지선</p></div></div>
+  <div class="wrow plain"><div class="wq">도저히 못 고르겠다면</div><div class="wa"><p>3일권이 하루씩 세 장 사는 것보다 58,000원 저렴합니다.</p></div></div>
+    </div>
+    <a class="btn btn-ink" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="when" data-tier="general" data-value="69000" data-label="얼리버드 예매하기">얼리버드 예매하기</a>
+  </div>
+</section>
+
+<!-- ══════════ 5. 객석 실사 + 150명의 마스터 ══════════ -->
+<section class="legacy" aria-labelledby="legacy-h">
+  <figure class="aud">
+    <img src="assets/audience.webp" width="900" height="511" alt="객석을 가득 메운 지난 그랜드마스터클래스 현장" loading="lazy" decoding="async">
   </figure>
-</section>
-
-<!-- ══════════════ 3. OFFICIAL STORY — 공식 상세 페이지 스토리 ══════════════ -->
-<section class="story-sec" id="story" aria-labelledby="story-title">
-  <div class="wrap story-head">
-    <span class="kicker purple">OFFICIAL STORY</span>
-    <h2 class="sec-title" id="story-title">왜, 다시<br>근본인가</h2>
-    <p class="sec-sub">그랜드마스터클래스 2027 「근본의 귀환」 공식 스토리</p>
-  </div>
-  <div class="story">
-    <img src="assets/story/story-intro.webp" width="900" height="490" alt="아시아 최대 생각축제, 그랜드마스터클래스 2027이 돌아옵니다" loading="lazy" decoding="async">
-    <img src="assets/story/story-prev.webp" width="900" height="995" alt="그랜드마스터클래스 이전 참여연사 — 알랭 드 보통, 이어령, 김영하, 정재승, 이외수, 박웅현" loading="lazy" decoding="async">
-    <img src="assets/story/story-core.webp" width="900" height="630" alt="CORE VALUE — 다양한 분야 최고의 그랜드마스터, 견문 확장 기회, 빛나는 영감과 통찰" loading="lazy" decoding="async">
-    <img src="assets/story/story-invit.webp" width="900" height="970" alt="Invitation 근본의 귀환 — 인류의 근본은 어디에서 오는가. 우리는 무엇을 잃었고, 무엇을 되찾아야 하는가. 미래는 어디에서 시작되는가." loading="lazy" decoding="async">
-    <img src="assets/story/story-infinity.webp" width="900" height="795" alt="무한대 심볼 — 우리는 너무 빠르게 달려왔습니다. 더 많이, 더 크게, 더 자극적으로." loading="lazy" decoding="async">
-    <img src="assets/story/story-paper.webp" width="900" height="1110" alt="속도는 빨라졌지만 방향은 잃어버렸습니다. 문제는 기술이 아니라 근본을 잃어버린 인간입니다." loading="lazy" decoding="async">
-    <img src="assets/story/story-photo.webp" width="900" height="625" alt="근본을 잃어버린 인간 — 흑백 인물 컷" loading="lazy" decoding="async">
-  </div>
-  <div class="statement">
-    <p class="statement-k">근본의 귀환</p>
-    <p class="statement-big">근본 없는 확장은 무너집니다.<br>근본 있는 도전만이 지속됩니다.</p>
-    <p class="statement-sub">GMC 2027 · 2027. 3. 5(금) — 7(일) · 서울</p>
-    <a class="btn btn-gold" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="story" data-tier="general" data-value="69000" data-label="예매하러 가기">예매하러 가기 <span class="arw" aria-hidden="true">→</span></a>
+  <div class="wrap legacy-copy">
+    <h2 id="legacy-h">150명의 마스터가 거쳐 간 무대</h2>
+    <p class="legacy-lead">알랭 드 보통, 이어령, 유키 구라모토, 제러미 리프킨이 이 무대에 섰습니다. 철학과 과학, 경제와 예술이 한자리에서 만나는 아시아 최대 생각축제, 그랜드마스터클래스입니다.</p>
+    <blockquote class="legacy-quote">“강연은 끝났지만 나의 질문은 이제 시작되었다.”</blockquote>
+    <p class="legacy-attr">Kaae 1xxx, GMC 2020 참가자</p>
+    <hr class="legacy-rule">
+    <div class="legacy-two">
+      <p>“유의미한 질문들에 온몸에 전율이 흐른다.”<span>pko9xxx, GMC 2019 참가자</span></p>
+      <p>“그야말로 생각의 축제.”<span>ast2xxx, GMC 2017 참가자</span></p>
+    </div>
+    <a class="btn btn-mag" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="legacy" data-tier="general" data-value="69000" data-label="얼리버드 예매하기">얼리버드 예매하기</a>
   </div>
 </section>
 
-<!-- ══════════════ 4. GMC REVIEW — 공식 참여자 후기 ══════════════ -->
-<section class="review" id="review" aria-labelledby="review-title">
+<!-- ══════════ 6. FAQ ══════════ -->
+<section class="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <h2 id="faq-h">예매 전에<br>많이 묻는 것들</h2>
+    <div class="faq-list">
+  <details><summary>장소는 어디인가요?</summary><p>장소는 추후 공개합니다. 확정되면 예매하신 분께 알려 드립니다.</p></details>
+  <details><summary>얼리버드는 얼마나 할인되나요?</summary><p>3일권과 양일권은 20,000원, 원데이프리와 온라인라이브는 10,000원 할인됩니다. 얼리버드가 끝나면 정가로 판매합니다.</p></details>
+  <details><summary>하루만 가도 되나요?</summary><p>네. 원데이프리로 금·토·일 중 하루를, 양일권으로 이틀을 고를 수 있습니다.</p></details>
+  <details><summary>현장에 못 가면 볼 수 없나요?</summary><p>온라인라이브 티켓으로 3일 모두 라이브로 시청할 수 있습니다.</p></details>
+  <details><summary>몇 시에 시작하나요?</summary><p>대략 오전 11시부터 오후 7시까지 진행합니다. 타임테이블은 행사 약 한 달 전에 공개합니다.</p></details>
+  <details><summary>티켓은 어떻게 받나요?</summary><p>배송 없이 현장에서 받습니다. 모바일 티켓과 신분증을 지참해 주세요. 온라인라이브는 당일 행사 전에 관람 링크를 모바일로 보내 드립니다.</p></details>
+  <details><summary>좌석은 어떻게 정해지나요?</summary><p>구매하신 좌석 구역 안에서 현장 선착순으로 배정합니다.</p></details>
+  <details><summary>취소하면 환불되나요?</summary><p>행사 첫날(3월 5일) 30일 전보다 앞서 취소하면 전액 환불됩니다. 이후 수수료는 30일 전부터 10%, 20일 전부터 15%, 10일 전부터 20%, 5일 전부터 30%이며 행사 당일은 취소할 수 없습니다.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 7. GRAND MASTER CLASS 2027 (성운) ══════════ -->
+<section class="names" aria-labelledby="names-h">
   <div class="wrap">
-    <h2 class="review-title" id="review-title">GMC Review</h2>
-    <p class="review-sub">GMC 참여자 후기 발췌</p>
-    <ul class="quotes">
-      <li class="quote-card">
-        <p class="q">“강연은 끝났지만 나의 질문은 이제 시작되었다.”</p>
-        <p class="who">— Kaae 1xxx · GMC 2020 참가자 —</p>
-      </li>
-      <li class="quote-card">
-        <p class="q">“그야말로 생각의 축제.”</p>
-        <p class="who">— ast2xxx · GMC 2017 참가자 —</p>
-      </li>
-      <li class="quote-card">
-        <p class="q">“유의미한 질문들에 온몸에 전율이 흐른다.”</p>
-        <p class="who">— pko9xxx · GMC 2019 참가자 —</p>
-      </li>
+    <h2 class="names-title" id="names-h">GRAND MASTER CLASS 2027</h2>
+    <p class="names-sub">2027. 3. 5 – 7</p>
+    <ul class="names-grid">
+      <li>최재천</li>
+      <li>정재승</li>
+      <li>최진석</li>
+      <li>채은미</li>
+      <li>조벽·최성애</li>
+      <li>배철현</li>
+      <li>후덕죽</li>
+      <li>문요한</li>
+      <li>김영한</li>
+      <li>엄기호</li>
+      <li>김대식</li>
+      <li>이호선</li>
+      <li>고명환</li>
+      <li>윤홍균</li>
+      <li>김누리</li>
+      <li>정여울</li>
+      <li>오태민</li>
+      <li>일분과학</li>
+      <li>홍정기</li>
+      <li>김형석</li>
+      <li>김난도</li>
+      <li>김범준</li>
+      <li>고미숙</li>
+      <li>하지현</li>
+      <li>김상균</li>
+      <li>곽민수</li>
+      <li>박성준</li>
+      <li>정지선</li>
     </ul>
+    <a class="btn btn-mag" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="lineup" data-tier="general" data-value="69000" data-label="얼리버드 예매하기">얼리버드 예매하기</a>
   </div>
 </section>
 
-<!-- ══════════════ 5. VISION — 세계는 보기 전과 후로 바뀝니다 ══════════════ -->
-<section class="vision" id="vision" aria-labelledby="vision-title">
-  <div class="wrap">
-    <h2 class="vision-line" id="vision-title">세계는 그랜드마스터클래스를<br>보기 전과 후로 바뀝니다.</h2>
-    <p class="vision-sub">당신의 세계를 확장하세요.</p>
-  </div>
-  <img class="vision-img" src="assets/story/review-nebula.webp" width="900" height="695" alt="성운 위의 무한대 심볼" loading="lazy" decoding="async">
-</section>
-
-<!-- ══════════════ 6. FULL LINEUP — 공식 25인 (실사 초상) ══════════════ -->
-<section class="lineup" id="lineup" aria-labelledby="lineup-title">
-  <div class="wrap">
-    <span class="kicker">FULL LINEUP</span>
-    <h2 class="sec-title" id="lineup-title">25명의 마스터</h2>
-    <p class="sec-sub">3.5 · 3.6 · 3.7 사흘간, 각 분야의 근본을 묻는 25인의 마스터가 무대에 오릅니다.</p>
-
-    <div class="tabs" role="tablist" aria-label="요일별 라인업">
-      <button class="tab" role="tab" id="tab-35" aria-controls="panel-35" aria-selected="true" tabindex="0" type="button">
-        <span class="t-date">3.5</span><span class="t-dow">FRI</span><span class="t-count">9명</span>
-      </button>
-      <button class="tab" role="tab" id="tab-36" aria-controls="panel-36" aria-selected="false" tabindex="-1" type="button">
-        <span class="t-date">3.6</span><span class="t-dow">SAT</span><span class="t-count">8명</span>
-      </button>
-      <button class="tab" role="tab" id="tab-37" aria-controls="panel-37" aria-selected="false" tabindex="-1" type="button">
-        <span class="t-date">3.7</span><span class="t-dow">SUN</span><span class="t-count">8명</span>
-      </button>
+<!-- ══════════ 8. 얼리버드 가격 ══════════ -->
+<section class="pricing" aria-labelledby="pricing-h">
+  <div class="wrap price-grid">
+    <div class="pricing-intro">
+      <h2 id="pricing-h">얼리버드로 사면<br>한 명당 6천 원대입니다</h2>
+      <p class="pricing-lead">3일권 179,000원으로 29명을 모두 들었을 때 계산입니다. 자리도 강연도 똑같고, 다른 건 언제 예매했느냐뿐입니다. 얼리버드가 끝나면 정가로 돌아갑니다.</p>
     </div>
-
-    <div class="panel" role="tabpanel" id="panel-35" aria-labelledby="tab-35">
-      <div class="panel-head"><span class="p-day">3.5 FRI</span><span class="p-count">9명의 마스터</span></div>
-      <ol class="sp-list">
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">01</span><span class="sp-name">최진석</span><span class="sp-desc">철학자 · 서강대 명예교수 · 《탁월한 사유의 시선》</span></div><span class="sp-face"><img src="assets/portraits/choi-jinsuk.webp" width="220" height="220" alt="최진석 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">02</span><span class="sp-name">최재천</span><span class="sp-desc">생명의 언어로 말하는 과학자</span></div><span class="sp-face"><img src="assets/portraits/choi-jaecheon.webp" width="220" height="220" alt="최재천 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">03</span><span class="sp-name">후덕죽</span><span class="sp-desc">중식의 격을 세운 50년 경력의 살아있는 요리 명장</span></div><span class="sp-face"><img src="assets/portraits/hu-deokjuk.webp" width="220" height="220" alt="후덕죽 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">04</span><span class="sp-name">정재승</span><span class="sp-desc">인간의 마음을 해석하는 대한민국 대표 뇌과학자</span></div><span class="sp-face"><img src="assets/portraits/jeong-jaeseung.webp" width="220" height="220" alt="정재승 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">05</span><span class="sp-name">채은미</span><span class="sp-desc">양자역학을 가장 쉽게 풀어내는 대한민국 최고 양자전문가</span></div><span class="sp-face"><img src="assets/portraits/chae-eunmi.webp" width="220" height="220" alt="채은미 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">06</span><span class="sp-name">배철현</span><span class="sp-desc">종교와 철학을 통해 인간의 본질을 일깨우는 구도자</span></div><span class="sp-face"><img src="assets/portraits/bae-cheolhyeon.webp" width="220" height="220" alt="배철현 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">07</span><span class="sp-name">김영한</span><span class="sp-desc">사람과 사람 사이 모든 문제를 풀어내는 관계 심리상담 전문가</span></div><span class="sp-face"><img src="assets/portraits/kim-yeonghan.webp" width="220" height="220" alt="김영한 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">08</span><span class="sp-name">문요한</span><span class="sp-desc">흔들리는 삶을 단단하게 만드는 정신과 의사</span></div><span class="sp-face"><img src="assets/portraits/mun-yohan.webp" width="220" height="220" alt="문요한 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">09</span><span class="sp-name">엄기호</span><span class="sp-desc">삶의 서사와 시대의 아픔을 읽어내는 사회학자</span></div><span class="sp-face"><img src="assets/portraits/eom-giho.webp" width="220" height="220" alt="엄기호 마스터 초상" loading="lazy" decoding="async"></span></li>
-      </ol>
-      <div class="panel-cta">
-        <a class="btn btn-gold" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="lineup" data-tier="day_1" data-value="79000" data-label="3.5 FRI 1일권">3.5 FRI 1일권 예매하기 <span class="arw" aria-hidden="true">→</span></a>
+    <div class="pricing-body">
+      <div class="tiers">
+  <a class="tier hot" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="pricing" data-tier="day_3" data-value="179000" data-label="3일권 179,000원"><span class="tier-l"><span class="tier-name">3일권</span><span class="tier-desc">사흘 모두 현장 참여</span></span><span class="tier-r"><span class="tier-price">179,000원</span><span class="tier-orig">정가 <s>199,000원</s></span></span></a>
+  <a class="tier" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="pricing" data-tier="day_2" data-value="139000" data-label="양일권 139,000원"><span class="tier-l"><span class="tier-name">양일권</span><span class="tier-desc">금토, 토일, 금일 중 선택</span></span><span class="tier-r"><span class="tier-price">139,000원</span><span class="tier-orig">정가 <s>159,000원</s></span></span></a>
+  <a class="tier" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="pricing" data-tier="day_1" data-value="79000" data-label="원데이프리 79,000원"><span class="tier-l"><span class="tier-name">원데이프리</span><span class="tier-desc">금·토·일 중 하루</span></span><span class="tier-r"><span class="tier-price">79,000원</span><span class="tier-orig">정가 <s>89,000원</s></span></span></a>
+  <a class="tier" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="pricing" data-tier="online_live" data-value="69000" data-label="온라인라이브 69,000원"><span class="tier-l"><span class="tier-name">온라인라이브</span><span class="tier-desc">사흘 모두 라이브 시청</span></span><span class="tier-r"><span class="tier-price">69,000원</span><span class="tier-orig">정가 <s>79,000원</s></span></span></a>
       </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="panel-36" aria-labelledby="tab-36" hidden>
-      <div class="panel-head"><span class="p-day">3.6 SAT</span><span class="p-count">8명의 마스터</span></div>
-      <ol class="sp-list">
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">01</span><span class="sp-name">김대식</span><span class="sp-desc">인간의 미래를 통찰하는 최고의 뇌과학자</span></div><span class="sp-face"><img src="assets/portraits/kim-daesik.webp" width="220" height="220" alt="김대식 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">02</span><span class="sp-name">이호선</span><span class="sp-desc">관계의 본질을 꿰뚫는 대한민국 대표 상담전문가</span></div><span class="sp-face"><img src="assets/portraits/lee-hoseon.webp" width="220" height="220" alt="이호선 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">03</span><span class="sp-name">고명환</span><span class="sp-desc">고전읽기 열풍을 일으킨 최고의 자기계발 작가</span></div><span class="sp-face"><img src="assets/portraits/go-myeonghwan.webp" width="220" height="220" alt="고명환 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">04</span><span class="sp-name">윤홍균</span><span class="sp-desc">백만 독자의 선택을 받은 《자존감 수업》 정신과 전문의</span></div><span class="sp-face"><img src="assets/portraits/yoon-honggyun.webp" width="220" height="220" alt="윤홍균 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">05</span><span class="sp-name">김누리</span><span class="sp-desc">통렬한 성찰로 우리 사회의 미래를 보여주는 시대의 스승</span></div><span class="sp-face"><img src="assets/portraits/kim-nuri.webp" width="220" height="220" alt="김누리 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">06</span><span class="sp-name">정여울</span><span class="sp-desc">문학을 통해 인간과 시대의 상처, 삶의 의미를 풀어내는 작가</span></div><span class="sp-face"><img src="assets/portraits/jeong-yeoul.webp" width="220" height="220" alt="정여울 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">07</span><span class="sp-name">홍정기</span><span class="sp-desc">몸의 본질을 회복시켜주는 국가대표 재활트레이너</span></div><span class="sp-face"><img src="assets/portraits/hong-jeonggi.webp" width="220" height="220" alt="홍정기 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">08</span><span class="sp-name">일분과학</span><span class="sp-desc">복잡한 과학을 쉽고 재밌게 전달하는 과학커뮤니케이터</span></div><span class="sp-face"><img src="assets/portraits/ilbun-gwahak.webp" width="220" height="220" alt="일분과학 마스터 초상" loading="lazy" decoding="async"></span></li>
-      </ol>
-      <div class="panel-cta">
-        <a class="btn btn-gold" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="lineup" data-tier="day_1" data-value="79000" data-label="3.6 SAT 1일권">3.6 SAT 1일권 예매하기 <span class="arw" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="panel-37" aria-labelledby="tab-37" hidden>
-      <div class="panel-head"><span class="p-day">3.7 SUN</span><span class="p-count">8명의 마스터</span></div>
-      <ol class="sp-list">
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">01</span><span class="sp-name">김형석</span><span class="sp-desc">삶과 행복의 의미를 깨닫는 106세 철학자</span></div><span class="sp-face"><img src="assets/portraits/kim-hyeongseok.webp" width="220" height="220" alt="김형석 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">02</span><span class="sp-name">김난도</span><span class="sp-desc">시대와 대중을 읽어내는 트렌드 전문가</span></div><span class="sp-face"><img src="assets/portraits/kim-nando.webp" width="220" height="220" alt="김난도 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">03</span><span class="sp-name">김범준</span><span class="sp-desc">물리학으로 세상을 쉽고 재밌게 읽는 통계물리학자</span></div><span class="sp-face"><img src="assets/portraits/kim-beomjun.webp" width="220" height="220" alt="김범준 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">04</span><span class="sp-name">하지현</span><span class="sp-desc">마음의 작동 원리를 파고드는 정신건강의학과 전문의</span></div><span class="sp-face"><img src="assets/portraits/ha-jihyeon.webp" width="220" height="220" alt="하지현 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">05</span><span class="sp-name">곽민수</span><span class="sp-desc">고대 이집트 신비를 풀어내는 이집트 고고학자</span></div><span class="sp-face"><img src="assets/portraits/gwak-minsu.webp" width="220" height="220" alt="곽민수 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">06</span><span class="sp-name">고미숙</span><span class="sp-desc">인문학을 통해 삶의 본질과 지혜를 전하는 인문학자</span></div><span class="sp-face"><img src="assets/portraits/go-misuk.webp" width="220" height="220" alt="고미숙 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">07</span><span class="sp-name">박성준</span><span class="sp-desc">사람과 운명을 읽어내는 관상 전문가</span></div><span class="sp-face"><img src="assets/portraits/park-seongjun.webp" width="220" height="220" alt="박성준 마스터 초상" loading="lazy" decoding="async"></span></li>
-        <li class="sp"><div class="sp-txt"><span class="sp-idx">08</span><span class="sp-name">김상균</span><span class="sp-desc">미래를 탐구하는 대한민국 대표 인지과학자</span></div><span class="sp-face"><img src="assets/portraits/kim-sanggyun.webp" width="220" height="220" alt="김상균 마스터 초상" loading="lazy" decoding="async"></span></li>
-      </ol>
-      <div class="panel-cta">
-        <a class="btn btn-gold" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="lineup" data-tier="day_1" data-value="79000" data-label="3.7 SUN 1일권">3.7 SUN 1일권 예매하기 <span class="arw" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-
-    <p class="lineup-note">라인업은 사정에 따라 일부 변경될 수 있습니다.</p>
-  </div>
-</section>
-
-<!-- ══════════════ 7. VENUE — 일시·장소·시간표 ══════════════ -->
-<section class="venue" id="venue" aria-labelledby="venue-title">
-  <div class="wrap">
-    <span class="kicker">DATE &amp; LOCATION</span>
-    <h2 class="sec-title" id="venue-title">일시와 장소</h2>
-    <p class="sec-sub">2027. 3. 5(금) — 7(일) · 서울 · 3일간</p>
-    <dl class="info">
-      <div class="info-row"><dt>일시</dt><dd>2027. 3. 5(금) — 7(일) · 3일간</dd></div>
-      <div class="info-row"><dt>장소</dt><dd>서울 (세부 장소 추후 안내)</dd></div>
-      <div class="info-row"><dt>시간표</dt><dd>추후 공개 — 공식 인스타그램·예매 페이지 안내</dd></div>
-    </dl>
-  </div>
-  <img class="venue-img" src="assets/story/timeloc.webp" width="912" height="605" alt="TIME LOCATION — 2027. 3. 5 – 7, 타임테이블 추후 공개" loading="lazy" decoding="async">
-</section>
-
-<!-- ══════════════ 8. TICKETS ══════════════ -->
-<section class="tickets" id="tickets" aria-labelledby="tickets-title">
-  <div class="wrap">
-    <span class="kicker">TICKETS</span>
-    <h2 class="sec-title" id="tickets-title">티켓 선택</h2>
-    <p class="sec-sub">2027. 3. 5(금) — 7(일) · 서울 · 3일간</p>
-
-    <ul class="tiers">
-      <li class="tier">
-        <div class="tier-head"><span class="tier-name">온라인 라이브</span><span class="tier-tag">LIVE</span></div>
-        <p class="tier-price"><strong>69,000</strong><span>원</span></p>
-        <p class="tier-desc">현장에 못 가도 온라인으로 함께.</p>
-        <a class="btn btn-ink btn-block" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="tickets" data-tier="online_live" data-value="69000" data-label="온라인 라이브" aria-label="온라인 라이브 69,000원 예매하기">예매하기 <span class="arw" aria-hidden="true">→</span></a>
-      </li>
-      <li class="tier">
-        <div class="tier-head"><span class="tier-name">1일권</span><span class="tier-tag">1 DAY</span></div>
-        <p class="tier-price"><strong>79,000</strong><span>원</span></p>
-        <p class="tier-desc">하루를 함께하는 1일권.</p>
-        <a class="btn btn-ink btn-block" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="tickets" data-tier="day_1" data-value="79000" data-label="1일권" aria-label="1일권 79,000원 예매하기">예매하기 <span class="arw" aria-hidden="true">→</span></a>
-      </li>
-      <li class="tier">
-        <div class="tier-head"><span class="tier-name">2일권</span><span class="tier-tag">2 DAYS</span></div>
-        <p class="tier-price"><strong>139,000</strong><span>원</span></p>
-        <p class="tier-desc">이틀을 함께하는 2일권.</p>
-        <a class="btn btn-ink btn-block" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="tickets" data-tier="day_2" data-value="139000" data-label="2일권" aria-label="2일권 139,000원 예매하기">예매하기 <span class="arw" aria-hidden="true">→</span></a>
-      </li>
-      <li class="tier tier-featured">
-        <div class="tier-head"><span class="tier-name">3일권</span><span class="tier-tag">3 DAYS</span></div>
-        <p class="tier-price"><strong>179,000</strong><span>원</span></p>
-        <p class="tier-desc">3일 내내, 생각 축제의 처음부터 끝까지. <span class="tier-per">하루 약 59,667원</span></p>
-        <a class="btn btn-block" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="tickets" data-tier="day_3" data-value="179000" data-label="3일권" aria-label="3일권 179,000원 예매하기">예매하기 <span class="arw" aria-hidden="true">→</span></a>
-      </li>
-    </ul>
-    <ul class="tier-notes">
-      <li>2일권은 금·토·일 3일 중 택하여 참여 가능한 티켓입니다.</li>
-      <li>온라인 라이브는 3일간 라이브로 참여 가능한 티켓입니다.</li>
-      <li>티켓은 현장수령입니다 (신분증·전화번호 확인).</li>
-    </ul>
-    <p class="tier-note">가격은 정가 기준입니다. 좌석·권종·환불 규정 등 자세한 내용은 마플샵 공식 예매 페이지에서 확인해 주세요.</p>
-  </div>
-</section>
-
-<!-- ══════════════ 9. FAQ ══════════════ -->
-<section class="faq" id="faq" aria-labelledby="faq-title">
-  <div class="wrap">
-    <span class="kicker">FAQ</span>
-    <h2 class="sec-title" id="faq-title">자주 묻는 질문</h2>
-    <dl class="faq-list">
-      <div class="faq-item">
-        <dt class="faq-q"><i aria-hidden="true">Q</i>환불·취소 규정은 어떻게 되나요?</dt>
-        <dd class="faq-a">행사 30일 전 이전에 취소하면 전액 환불됩니다. 30일 전부터 10%, 20일 전부터 15%, 10일 전부터 20%, 5일 전부터 30%의 수수료가 적용되며, 행사 당일에는 취소할 수 없습니다. (행사 첫날 2027년 3월 5일 기준)</dd>
-      </div>
-      <div class="faq-item">
-        <dt class="faq-q"><i aria-hidden="true">Q</i>장소는 어디인가요?</dt>
-        <dd class="faq-a">서울 (세부 장소 추후 안내)에서 열립니다. 공식 인스타그램(@grandmasterclass)과 예매 페이지를 통해 알려드립니다.</dd>
-      </div>
-      <div class="faq-item">
-        <dt class="faq-q"><i aria-hidden="true">Q</i>현장에 가지 못하면 온라인으로도 볼 수 있나요?</dt>
-        <dd class="faq-a">네. 현장을 찾지 못하는 분들을 위한 온라인 라이브(69,000원)가 함께 운영됩니다.</dd>
-      </div>
-    </dl>
-  </div>
-</section>
-
-<!-- ══════════════ 10. FINAL CTA — 공식 마무리 문장 + 크림슨 ══════════════ -->
-<section class="final" id="final" aria-labelledby="final-title">
-  <img class="final-quote" src="assets/story/quote.webp" width="912" height="693" alt="중요한 것은 질문을 멈추지 않는 것이다" loading="lazy" decoding="async">
-  <div class="final-cta">
-    <div class="wrap">
-      <span class="kicker">GRAND MASTER CLASS 2027 · 근본의 귀환</span>
-      <h2 class="final-title" id="final-title">다시 없는<br>생각 축제</h2>
-      <p class="final-sub">1년에 단 한 번, 대한민국 최고 지성 25인이 한 자리에 모입니다.</p>
-      <a class="btn" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="final" data-tier="general" data-value="69000" data-label="예매하러 가기">예매하러 가기 <span class="arw" aria-hidden="true">→</span></a>
-      <p class="final-note">온라인 라이브 69,000원 · 1일권 79,000원<br class="br-m"> 2일권 139,000원 · 3일권 179,000원</p>
+      <p class="price-note">2027년 2월 2일까지 취소하면 전액 환불됩니다. 결제는 마플샵 그랜드마스터클래스 공식 판매 페이지에서 진행됩니다.<br>문의 <a href="mailto:micimpact.info@gmail.com">micimpact.info@gmail.com</a></p>
     </div>
   </div>
 </section>
 
-<!-- ══════════════ FOOTER ══════════════ -->
-<footer class="foot">
-  <div class="wrap">
-    <strong>GRAND MASTER CLASS 2027 · 근본의 귀환</strong>
-    <span class="f-date">2027. 3. 5(금) — 7(일) · 서울</span>
-    <p>공식 인스타그램 <a href="https://www.instagram.com/grandmasterclass/" target="_blank" rel="noopener">@grandmasterclass</a> · 예매는 마플샵 공식 페이지에서 진행됩니다.</p>
-    <p>라인업과 세부 일정은 사정에 따라 일부 변경될 수 있습니다.</p>
-  </div>
-</footer>
+</main>
 
-<!-- ══════════════ STICKY CTA ══════════════ -->
-<div class="sticky" id="sticky-cta" role="region" aria-label="예매 바로가기">
+<!-- ══════════ 하단 고정 바 (D-day 자동 계산) ══════════ -->
+<div class="sticky" role="region" aria-label="예매하기">
   <div class="sticky-in">
-    <div class="sticky-txt">
-      <span class="sticky-k">GRAND MASTER CLASS 2027</span>
-      <span class="sticky-p">온라인 라이브 <b>69,000원</b>부터</span>
-    </div>
-    <a class="btn btn-primary sticky-btn" href="https://marpple.shop/kr/grand_master_class/products/24268073" target="_self" data-cta data-loc="sticky" data-tier="general" data-value="69000" data-label="예매하기">예매하기 <span class="arw" aria-hidden="true">→</span></a>
+    <p class="count"><span>개막까지</span><strong id="dday">68일</strong></p>
+    <a class="btn btn-mag" href="https://marpple.shop/kr/grand_master_class/products/24268073" data-cta data-loc="sticky" data-tier="general" data-value="69000" data-label="예매하기">예매하기</a>
   </div>
 </div>
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-   GMC 2027 브릿지 랜딩 — 메타 픽셀 전환 훅 + UTM 패스스루 + 요일 탭
-   · 픽셀 ID 설정은 <head> 안의 window.GMC_BRIDGE_CONFIG.META_PIXEL_ID 한 곳.
-   · 이벤트: PageView / ViewContent(진입) → InitiateCheckout / ClickMarppleCTA(모든 예매 CTA 클릭)
-   · 클릭 시 180ms(+픽셀 로드 대기, 최대 800ms) 뒤 마플샵으로 이동.
+   GMC 2027 브릿지 v3 — 메타 픽셀 전환 훅 + UTM/fbclid 패스스루 + D-day
+   · 픽셀 ID 설정은 <head> 안의  const META_PIXEL_ID  한 줄.
+   · 이벤트: PageView · ViewContent → CTA 클릭 시 InitiateCheckout · ClickMarppleCTA
+     (content_name 에 버튼 위치·권종 포함: "GMC 2027 · 원데이프리 · day_fri")
+   · 클릭 시 180ms(픽셀 로드 대기, 최대 800ms) 뒤 마플샵으로 이동.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
-  var CFG = window.GMC_BRIDGE_CONFIG || {};
+  var CFG_ID = (typeof META_PIXEL_ID !== 'undefined' && META_PIXEL_ID) ? META_PIXEL_ID : '';
+  var CFG_URL = (typeof MARPPLE_URL !== 'undefined' && MARPPLE_URL) ? MARPPLE_URL : 'https://marpple.shop/kr/grand_master_class/products/24268073';
   var qs = new URLSearchParams(location.search);
   var paramPixel = (qs.get('pixel') || '').replace(/[^0-9]/g, '');
-  var PIXEL_ID = paramPixel || String(CFG.META_PIXEL_ID || '').replace(/[^0-9]/g, '');
+  var PIXEL_ID = paramPixel || String(CFG_ID).replace(/[^0-9]/g, '');
   var DEBUG = qs.get('debug') === '1';
   var PASSTHROUGH = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'];
+  var TIER_KO = { general: '얼리버드', day_3: '3일권', day_2: '양일권', day_1: '원데이프리', online_live: '온라인라이브' };
 
   /* 1) 최종 이동 URL — UTM·fbclid 자동 패스스루 ─────────────────────────── */
   var targetUrl = (function () {
-    var u = new URL(CFG.MARPPLE_URL || 'https://marpple.shop/kr/grand_master_class/products/24268073');
+    var u = new URL(CFG_URL);
     PASSTHROUGH.forEach(function (k) { var v = qs.get(k); if (v) u.searchParams.set(k, v); });
     return u.toString();
   })();
@@ -664,16 +576,12 @@ window.GMC_BRIDGE_CONFIG = {
   /* 2) 기록/디버그 ───────────────────────────────────────────────────────── */
   window.dataLayer = window.dataLayer || [];
   var state = window.__gmcBridge = {
-    pixelId: PIXEL_ID || null,
-    debug: DEBUG,
-    targetUrl: targetUrl,
-    loadedAt: Date.now(),
-    events: []
+    pixelId: PIXEL_ID || null, debug: DEBUG, targetUrl: targetUrl, loadedAt: Date.now(), events: []
   };
   function log() {
     if (!DEBUG || !window.console) return;
     var a = Array.prototype.slice.call(arguments);
-    console.info.apply(console, ['%c[GMC bridge]', 'color:#c9341f;font-weight:800'].concat(a));
+    console.info.apply(console, ['%c[GMC bridge]', 'color:#d264d3;font-weight:800'].concat(a));
   }
   function record(kind, name, params) {
     params = params || {};
@@ -684,7 +592,7 @@ window.GMC_BRIDGE_CONFIG = {
     if (DEBUG) log(kind + ' · ' + name + ' ' + JSON.stringify(params));
   }
 
-  /* 3) Meta Pixel — ID가 있을 때만 fbevents.js 로드 ──────────────────────── */
+  /* 3) Meta Pixel — ID가 있을 때만 fbevents.js 로드 ─────────────────────── */
   window.fbq = window.fbq || function () {
     window.fbq.callMethod ? window.fbq.callMethod.apply(window.fbq, arguments) : window.fbq.queue.push(arguments);
   };
@@ -714,28 +622,21 @@ window.GMC_BRIDGE_CONFIG = {
   /* 4) 페이지 진입 — PageView + ViewContent ─────────────────────────────── */
   send('track', 'PageView', { content_name: 'GMC 2027', page_path: location.pathname + location.search });
   send('track', 'ViewContent', {
-    content_name: 'GMC 2027',
-    content_category: 'event_landing',
-    content_ids: ['gmc-2027'],
-    content_type: 'product'
+    content_name: 'GMC 2027', content_category: 'event_landing',
+    content_ids: ['gmc-2027'], content_type: 'product'
   });
-  if (!PIXEL_ID) log('META_PIXEL_ID가 비어 있어 픽셀은 로드하지 않고 dataLayer에만 기록합니다.');
-  else log('Meta Pixel 초기화 · ID ' + PIXEL_ID);
+  log(PIXEL_ID ? ('Meta Pixel 초기화 · ID ' + PIXEL_ID) : 'META_PIXEL_ID가 비어 있어 픽셀은 로드하지 않고 dataLayer에만 기록합니다.');
 
   /* 5) 모든 예매 CTA 클릭 — InitiateCheckout + ClickMarppleCTA → 이동 ────── */
   var navigating = false;
-
   function goAfterPixel() {
     var t0 = Date.now();
-    var minWait = 180;                 /* 픽셀 전송 최소 유예 (180ms) */
-    var maxWait = PIXEL_ID ? 800 : 180; /* 픽셀 라이브러리 로딩 대기 상한 */
+    var minWait = 180;
+    var maxWait = PIXEL_ID ? 800 : 180;
     (function tick() {
       var elapsed = Date.now() - t0;
       var pixelReady = !PIXEL_ID || typeof window.fbq.callMethod === 'function';
-      if ((elapsed >= minWait && pixelReady) || elapsed >= maxWait) {
-        window.location.href = targetUrl;
-        return;
-      }
+      if ((elapsed >= minWait && pixelReady) || elapsed >= maxWait) { window.location.href = targetUrl; return; }
       setTimeout(tick, 25);
     })();
   }
@@ -746,10 +647,9 @@ window.GMC_BRIDGE_CONFIG = {
     var value = Number(a.getAttribute('data-value') || 69000);
     var loc = a.getAttribute('data-loc') || 'unknown';
     var label = a.getAttribute('data-label') || '';
-    /* 일반 CTA(hero/sticky/final)는 최저 권종(온라인 라이브 69,000원)을 기준값으로,
-       권종 버튼은 해당 권종 정가를 value로 보냅니다. */
+    var tierKo = TIER_KO[tier] || tier;
     var params = {
-      content_name: 'GMC 2027',
+      content_name: 'GMC 2027 · ' + tierKo + ' · ' + loc,
       content_category: 'ticket',
       content_ids: ['gmc-2027'],
       content_type: 'product',
@@ -763,8 +663,6 @@ window.GMC_BRIDGE_CONFIG = {
     var custom = { target_url: targetUrl, cta_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) };
     Object.keys(params).forEach(function (k) { custom[k] = params[k]; });
     send('custom', 'ClickMarppleCTA', custom);
-
-    /* 새 탭 열기(휠클릭 · ⌘/Ctrl/Shift 클릭)는 브라우저 기본 동작에 맡김 */
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
     e.preventDefault();
     if (navigating) return;
@@ -774,39 +672,28 @@ window.GMC_BRIDGE_CONFIG = {
 
   var ctas = document.querySelectorAll('a[data-cta]');
   Array.prototype.forEach.call(ctas, function (a) {
-    a.href = targetUrl; /* UTM·fbclid가 붙은 최종 주소로 항상 치환 */
+    a.href = targetUrl;
     a.addEventListener('click', onCtaClick);
   });
   state.ctaCount = ctas.length;
 
-  /* 6) 요일별 라인업 탭 ──────────────────────────────────────────────────── */
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  function activate(tab, focus) {
-    tabs.forEach(function (x) {
-      var on = x === tab;
-      x.setAttribute('aria-selected', on ? 'true' : 'false');
-      x.tabIndex = on ? 0 : -1;
-      var panel = document.getElementById(x.getAttribute('aria-controls'));
-      if (panel) panel.hidden = !on;
-    });
-    if (focus) tab.focus();
-  }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { activate(tab, false); });
-    tab.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-      activate(tabs[n], true);
-    });
-  });
-  var hashMap = { '#day-35': 'tab-35', '#day-36': 'tab-36', '#day-37': 'tab-37' };
-  if (hashMap[location.hash]) {
-    var preset = document.getElementById(hashMap[location.hash]);
-    if (preset) activate(preset, false);
-  }
+  /* 6) 개막 D-day — 2027-03-05 00:00 KST 기준 자동 계산 ──────────────────── */
+  (function dday() {
+    var el = document.getElementById('dday');
+    if (!el) return;
+    var OPEN = Date.UTC(2027, 2, 5) - 9 * 3600 * 1000;   /* 2027-03-05 00:00 KST */
+    var CLOSE = OPEN + 3 * 86400000;                       /* 3.7 자정 = 폐막 */
+    function tick() {
+      var now = Date.now();
+      if (now < OPEN) el.textContent = Math.ceil((OPEN - now) / 86400000) + '일';
+      else if (now < CLOSE) el.textContent = '행사 중';
+      else el.textContent = '폐막';
+    }
+    tick();
+    setInterval(tick, 60000);
+  })();
 
-  log('ready', { pixel: PIXEL_ID || null, target: targetUrl, ctas: ctas.length, tabs: tabs.length });
+  log('ready', { pixel: PIXEL_ID || null, target: targetUrl, ctas: ctas.length });
 })();
 </script>
 </body>
