@@ -286,3 +286,37 @@ body.modal-open{overflow:hidden}
   html{scroll-behavior:auto}
   *{transition:none !important;animation:none !important}
 }
+
+/* ============================================================
+   v7 추가 — 3분 무료 10축 진단(quiz/) CTA · 5단계 흐름도 · 9,900원 사다리
+   ============================================================ */
+.top-links{display:flex;align-items:center;gap:6px}
+.top-link.lime{border-color:rgba(200,255,46,.55);color:var(--lime)}
+@media (max-width:400px){.top-links .top-link:not(.lime){display:none}}
+
+.flowsec{border-top:1px solid var(--line-d)}
+.flowlist{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line-d)}
+.flowlist li{display:grid;grid-template-columns:40px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line-d);align-items:start}
+.flowlist li b{width:34px;height:34px;border-radius:999px;border:1.5px solid rgba(255,255,255,.3);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:rgba(255,255,255,.8)}
+.flowlist li strong{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:#fff}
+.flowlist li span{display:block;margin-top:4px;font-size:14px;font-weight:600;line-height:1.55;color:rgba(255,255,255,.66)}
+.flowlist li strong em{font-style:normal;font-size:11.5px;font-weight:900;letter-spacing:.02em;background:var(--lime);color:var(--ink);border-radius:999px;padding:3px 8px;margin-left:4px;vertical-align:middle;white-space:nowrap}
+.flowlist li.now{background:lineargradient(0deg,rgba(200,255,46,.10),rgba(200,255,46,0));background:linear-gradient(180deg,rgba(200,255,46,.10),rgba(200,255,46,0));border-radius:12px;padding-left:8px;padding-right:8px}
+.flowlist li.now b{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.flowlist li .btn{margin-top:12px;align-self:flex-start;display:inline-flex}
+.flowlist li div{min-width:0}
+
+.ladder{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px}
+.ladder li{border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;background:#fff}
+.ladder li b{display:block;font-size:11px;font-weight:900;letter-spacing:.05em;color:var(--mut-p)}
+.ladder li span{display:block;margin-top:2px;font-size:19px;font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.ladder li.now{border-color:var(--ink);background:var(--lime)}
+.ladder li.now b{color:var(--ink)}
+
+.sticky-btns{display:flex;gap:6px;flex:none}
+.stickybar .sticky-btns .btn{padding:0 12px;font-size:13.5px;min-height:44px}
+.stickybar .sticky-btns .btn-ghost{color:#fff}
+@media (max-width:379px){
+  .sticky-t span{display:none}
+  .stickybar .sticky-btns .btn{padding:0 10px;font-size:12.5px}
+}
