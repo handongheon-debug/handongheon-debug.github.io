@@ -1,6 +1,6 @@
 /* ============================================================
    FIND YOUR ONE PIECE — 3분 무료 10축 진단기 (/onepiece/quiz/)
-   딥블랙 #111113 · 오프화이트 #F6F6F2 · 라임 #C8FF2E
+   딥블랙 #111113 · 오프화이트 #F6F6F2 · 코발트 블루 #1E40AF / #2563EB / #6E96FF
    모바일 390px 최우선 · Pretendard
    ============================================================ */
 @font-face{font-family:"Pretendard";font-weight:500;font-style:normal;font-display:swap;src:url("../assets/fonts/pretendard-500.woff2") format("woff2")}
@@ -10,7 +10,7 @@
 
 :root{
   --ink:#111113; --ink2:#1A1A1E; --ink3:#232329; --paper:#F6F6F2; --paper2:#ECECE6;
-  --lime:#C8FF2E; --red:#FF5A4A; --red-p:#FDECEA; --red-line:#E5483C;
+  --lime:#6E96FF; --cobalt:#1E40AF; --cobalt-b:#2563EB; --cobalt-l:#6E96FF; --red:#FF5A4A; --red-p:#FDECEA; --red-line:#E5483C;
   --mut:#8B8B93; --mut-p:#5C5C64;
   --line:rgba(17,17,19,.14); --line-d:rgba(255,255,255,.15);
   --w:760px; --pad:20px;
@@ -35,7 +35,7 @@ button{font-family:inherit;color:inherit}
 .top-in{display:flex;align-items:center;justify-content:space-between;min-height:54px;gap:10px}
 .brand{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.12em;text-decoration:none;color:#fff}
 .brand i{width:9px;height:9px;background:var(--lime);display:inline-block;border-radius:2px}
-.top-tag{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--lime);border:1.5px solid rgba(200,255,46,.4);border-radius:999px;padding:4px 10px}
+.top-tag{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--lime);border:1.5px solid rgba(110,150,255,.4);border-radius:999px;padding:4px 10px}
 
 /* ---------- shared pieces ---------- */
 .kick{margin:0;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--mut-p)}
@@ -70,10 +70,10 @@ button{font-family:inherit;color:inherit}
 .intro-steps strong{display:block;font-size:17px;font-weight:900;letter-spacing:-.025em}
 .intro-steps span{display:block;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.64);line-height:1.5}
 .hero-cta{margin:30px 0 0}
-.shared{margin:22px 0 0;background:var(--ink2);border:1px solid rgba(200,255,46,.4);border-radius:16px;padding:16px 16px 14px}
+.shared{margin:22px 0 0;background:var(--ink2);border:1px solid rgba(110,150,255,.4);border-radius:16px;padding:16px 16px 14px}
 .shared .sh-k{font-size:11.5px;font-weight:900;letter-spacing:.08em;color:var(--lime)}
 .shared p{margin:6px 0 0;font-size:14.5px;font-weight:700;line-height:1.55;color:rgba(255,255,255,.92)}
-.refnote{margin:16px 0 0;font-size:13px;font-weight:800;color:var(--lime);background:rgba(200,255,46,.1);border-radius:12px;padding:10px 12px}
+.refnote{margin:16px 0 0;font-size:13px;font-weight:800;color:var(--lime);background:rgba(110,150,255,.1);border-radius:12px;padding:10px 12px}
 
 /* ---------- birth screen ---------- */
 .paper{background:var(--paper);color:var(--ink)}
@@ -124,10 +124,10 @@ button{font-family:inherit;color:inherit}
 .opts{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .opts button{width:100%;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;text-align:left;background:var(--ink2);border:1.5px solid rgba(255,255,255,.14);border-radius:16px;padding:15px 14px;font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.02em;cursor:pointer;min-height:58px;transition:border-color .15s,background .15s}
 .opts button .mk{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;border:1.5px solid rgba(255,255,255,.3);font-size:12px;font-weight:900;color:var(--mut);flex:none}
-.opts button:hover{border-color:rgba(200,255,46,.55)}
-.opts button.picked{border-color:var(--lime);background:rgba(200,255,46,.1)}
+.opts button:hover{border-color:rgba(110,150,255,.55)}
+.opts button.picked{border-color:var(--lime);background:rgba(110,150,255,.1)}
 .opts button.picked .mk{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.react{margin:18px 0 0;display:flex;gap:10px;align-items:flex-start;background:rgba(200,255,46,.1);border-left:3px solid var(--lime);border-radius:0 12px 12px 0;padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.5;color:rgba(255,255,255,.94);animation:pop .22s ease both}
+.react{margin:18px 0 0;display:flex;gap:10px;align-items:flex-start;background:rgba(110,150,255,.1);border-left:3px solid var(--lime);border-radius:0 12px 12px 0;padding:12px 14px;font-size:14.5px;font-weight:700;line-height:1.5;color:rgba(255,255,255,.94);animation:pop .22s ease both}
 .react b{font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--lime);flex:none;padding-top:2px}
 @keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .qback{display:inline-flex;background:none;border:0;color:var(--mut);font-size:13.5px;font-weight:800;padding:10px 0;margin:14px 0 0;cursor:pointer;min-height:44px}
@@ -195,9 +195,9 @@ button{font-family:inherit;color:inherit}
 .match .mq{margin:14px 0 0;font-size:clamp(24px,6.4vw,38px);line-height:1.22;letter-spacing:-.04em;font-weight:900;color:#fff}
 .match .mq em{font-style:normal;color:var(--lime)}
 .match .mbody{margin:16px 0 0;font-size:15.5px;font-weight:600;line-height:1.68;color:rgba(255,255,255,.86)}
-.match .mbody strong{color:#fff;font-weight:900;box-shadow:inset 0 -9px 0 rgba(200,255,46,.25)}
+.match .mbody strong{color:#fff;font-weight:900;box-shadow:inset 0 -9px 0 rgba(110,150,255,.25)}
 .mtags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0;padding:0;list-style:none}
-.mtags li{font-size:12px;font-weight:800;background:rgba(200,255,46,.12);color:var(--lime);border-radius:999px;padding:6px 10px}
+.mtags li{font-size:12px;font-weight:800;background:rgba(110,150,255,.12);color:var(--lime);border-radius:999px;padding:6px 10px}
 .mtags li.ev{background:rgba(255,255,255,.08);color:rgba(255,255,255,.86)}
 
 /* ③ career cards */
@@ -254,12 +254,12 @@ button{font-family:inherit;color:inherit}
 .mnd .c.blur{color:transparent;background:#DADAD2;position:relative}
 .mnd .c.blur::after{content:"";position:absolute;inset:18%;border-radius:3px;background:rgba(17,17,19,.18);filter:blur(1.5px)}
 .mnd .c.pv{background:var(--lime);color:var(--ink);font-size:8.5px;font-weight:900}
-.mnd .c.core{background:var(--ink);color:var(--lime);font-size:8.5px;font-weight:900;border:1px solid rgba(200,255,46,.6)}
+.mnd .c.core{background:var(--ink);color:var(--lime);font-size:8.5px;font-weight:900;border:1px solid rgba(110,150,255,.6)}
 .mnd-lock{margin:12px 0 0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--mut-p)}
 .mnd-lock b{color:var(--ink)}
 
 /* ⑦ viral unlock bar */
-.viral{background:var(--ink2);border:1.5px solid rgba(200,255,46,.45);border-radius:22px;padding:18px 16px 16px;margin:0}
+.viral{background:var(--ink2);border:1.5px solid rgba(110,150,255,.45);border-radius:22px;padding:18px 16px 16px;margin:0}
 .viral .vk{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .viral .vk b{font-size:11.5px;font-weight:900;letter-spacing:.08em;color:var(--lime)}
 .viral .vk span{font-size:12px;font-weight:800;color:var(--mut)}
@@ -276,7 +276,7 @@ button{font-family:inherit;color:inherit}
 .vbar .tick.t10{left:calc(100% - 2px)}
 .vms{list-style:none;margin:16px 0 0;padding:0}
 .vms li{display:grid;grid-template-columns:56px 1fr 24px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
-.vms li .need{font-size:12.5px;font-weight:900;color:var(--lime);background:rgba(200,255,46,.12);border-radius:10px;padding:6px 0;text-align:center}
+.vms li .need{font-size:12.5px;font-weight:900;color:var(--lime);background:rgba(110,150,255,.12);border-radius:10px;padding:6px 0;text-align:center}
 .vms li strong{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.02em;color:#fff;line-height:1.35}
 .vms li span{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.6);line-height:1.4}
 .vms li .st{font-size:16px;text-align:center;opacity:.6}
@@ -338,3 +338,32 @@ body.modal-open{overflow:hidden}
   .dates{grid-template-columns:1.15fr .85fr .85fr}
   .axchips{grid-template-columns:1fr 1fr}
 }
+
+/* ============================================================
+   v8 — 10가지 좌표 · 나만의 인생 나침반 (모험·인생설계 + 코발트 블루)
+   ============================================================ */
+.wrap.hero{padding:26px 20px 56px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.hero-kicker{min-width:0}
+.hero-sub{margin:7px 0 0;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut)}
+.compass{display:block;color:#fff;flex:none}
+.hero-top .compass{width:96px;height:96px;margin:-6px -2px 0 0}
+@media (min-width:760px){ .hero-top .compass{width:128px;height:128px} }
+
+.btn-lime{background:var(--cobalt);color:#fff}
+.hero .btn-lime,.rsec.dark .btn-lime,.pay .btn-lime,.dark .btn-lime{background:var(--cobalt-b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.top-tag{border-color:rgba(110,150,255,.5);color:var(--cobalt-l)}
+.shared{border-color:rgba(110,150,255,.45)}
+.h2 em{background:var(--cobalt);color:#fff}
+.cat{background:var(--cobalt-b);color:#fff}
+.opts button.picked .mk{background:var(--cobalt-b);border-color:var(--cobalt-b);color:#fff}
+.lsteps li b{background:var(--cobalt-b);color:#fff}
+.shead h2 em{background:var(--cobalt-b);color:#fff}
+.card .rk{background:var(--cobalt-b);color:#fff}
+.card .rk.gray{background:var(--ink);color:var(--cobalt-l)}
+.mnd .c.pv{background:var(--cobalt-b);color:#fff}
+.mnd .c.core{color:var(--cobalt-l);border-color:rgba(110,150,255,.65)}
+.vms li.done .need{background:var(--cobalt-b);color:#fff}
+.pay .ladder li.now{background:var(--cobalt-b);color:#fff;border-color:var(--cobalt-b)}
+#toast{background:var(--cobalt-b);color:#fff}
+.skip{background:var(--cobalt-b);color:#fff}

@@ -1,6 +1,6 @@
 /* ============================================================
-   FIND YOUR ONE PIECE — 3분 무료 10축 진단기
-   100% 브라우저 실시간 계산 (AI 원가 0원 · 서버 없음)
+   FIND YOUR ONE PIECE — 3분 무료 10축 진단기 · 10가지 좌표로 내 인생의 나침반 만들기
+   100% 브라우저 실시간 계산 (무료)
    ============================================================ */
 (function(){
 'use strict';
@@ -947,16 +947,16 @@ function radarSVG(vals, labels){
   });
   for(i=0;i<n;i++){ var a2=(-90+i*45)*Math.PI/180; out += '<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(a2)).toFixed(1)+'" y2="'+(cy+R*Math.sin(a2)).toFixed(1)+'" stroke="rgba(246,246,242,.18)" stroke-width="1"/>'; }
   var dpts = vals.map(function(v,idx){ var a=(-90+idx*45)*Math.PI/180; var r=R*v/10; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; });
-  out += '<polygon points="'+dpts.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="rgba(200,255,46,.22)" stroke="#C8FF2E" stroke-width="2.4" stroke-linejoin="round"/>';
+  out += '<polygon points="'+dpts.map(function(p){ return p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ')+'" fill="rgba(110,150,255,.22)" stroke="#6E96FF" stroke-width="2.4" stroke-linejoin="round"/>';
   var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
   dpts.forEach(function(p,idx){
     var v = vals[idx], hot = (v===mx), cold = (v===mn);
-    out += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(hot||cold?5:3.4)+'" fill="'+(cold?'#F6F6F2':'#C8FF2E')+'" stroke="#111113" stroke-width="1.4"/>';
+    out += '<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(hot||cold?5:3.4)+'" fill="'+(cold?'#F6F6F2':'#6E96FF')+'" stroke="#111113" stroke-width="1.4"/>';
     var a=(-90+idx*45)*Math.PI/180, c=Math.cos(a), s=Math.sin(a);
     var lx=cx+(R+24)*c, ly=cy+(R+24)*s;
     var anchor = Math.abs(c)<0.25 ? 'middle' : (c>0 ? 'start' : 'end');
     var dy = s<-0.5 ? -4 : (s>0.5 ? 12 : 4);
-    var col = hot ? '#C8FF2E' : (cold ? '#F6F6F2' : 'rgba(246,246,242,.72)');
+    var col = hot ? '#6E96FF' : (cold ? '#F6F6F2' : 'rgba(246,246,242,.72)');
     out += '<text x="'+lx.toFixed(1)+'" y="'+(ly+dy).toFixed(1)+'" text-anchor="'+anchor+'" font-family="Pretendard,sans-serif" font-size="12.5" font-weight="800" fill="'+col+'">'+labels[idx]+'</text>';
   });
   out += '<circle cx="'+cx+'" cy="'+cy+'" r="2.4" fill="rgba(246,246,242,.5)"/></svg>';
@@ -996,10 +996,10 @@ function renderResult(R){
   var html = '';
   // header
   html += '<div class="rhead"><div class="wrap">'
-    + '<p class="kick">3분 무료 10축 진단 완료 · 서버 비용 0원</p>'
+    + '<p class="kick">3분 무료 10축 진단 완료 · 나의 인생 나침반</p>'
     + '<h1>「'+esc(R.mandala.noun)+'」<br><em>'+esc(R.stemHan)+'</em>의 항해.</h1>'
     + '<p class="rsum">'+esc(R.stemHan+' · '+R.zod.n+' · 생명수 '+R.num.life+' · '+R.mbti+' · '+R.enne.code+' · Holland '+R.holland.code+' · '+R.hd.type+' · '+R.attName)+'</p>'
-    + '<ul class="rtags"><li>10축 교차 확인</li><li>12문항</li><li>브라우저 실시간 계산</li></ul>'
+    + '<ul class="rtags"><li>10가지 좌표</li><li>10축 교차 확인</li><li>12문항</li><li>브라우저 실시간 계산</li></ul>'
     + '</div></div>';
 
   // ①
@@ -1140,7 +1140,7 @@ function viralInner(){
   var ms = [
     { n:3,  t:'커리어 TOP 5 상세 근거 or 9,900원 얼리버드 할인 해금', s:'블러로 잠긴 근거·로드맵이 열려요' },
     { n:5,  t:'AI 코치 추가 질문 3회 무료', s:'또는 인스타 스토리에 2027 만다라트 업로드' },
-    { n:10, t:'65쪽 풀 리포트 무료 해금', s:'원가 557원 구조 — 친구 10명이면 0원' }
+    { n:10, t:'65쪽 풀 리포트 무료 해금', s:'친구 10명과 함께 완성하는 나의 인생 나침반' }
   ];
   var h = '';
   h += '<div class="vk"><b>🔓 자동 바이럴 해금 바</b><span>친구가 참여하면 잠금이 열려요</span></div>';
@@ -1156,7 +1156,7 @@ function viralInner(){
   h += '<div class="vinvite"><code id="inviteCode">'+esc(inviteLink())+'</code></div>';
   h += '<div class="vbtns"><button class="btn btn-lime btn-sm" type="button" id="btnInvite">초대 링크 복사</button><button class="btn btn-ghost btn-sm" type="button" id="btnInviteShare">공유하기</button></div>';
   h += '<p class="valt">5명 조건 대신 <button type="button" id="btnStory">2027 만다라트 스토리 공유 문구 복사</button>로도 열려요.</p>';
-  h += '<p class="vfine">지금은 이 브라우저에만 기록되는 로컬 데모예요 · 정식 카운트 서버 연결 예정.</p>';
+  h += '<p class="vfine">지금은 이 브라우저에만 기록돼요.</p>';
   return h;
 }
 function bindViral(){

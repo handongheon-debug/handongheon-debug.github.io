@@ -1,6 +1,6 @@
 /* ============================================================
    FIND YOUR ONE PIECE — /onepiece/ 랜딩 (2027 FULL REPORT)
-   ink #111113 · paper #F6F6F2 · lime #C8FF2E · Pretendard
+   ink #111113 · paper #F6F6F2 · cobalt #1E40AF / #2563EB / #6E96FF · Pretendard
    ============================================================ */
 @font-face{font-family:"Pretendard";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/pretendard-500.woff2") format("woff2")}
 @font-face{font-family:"Pretendard";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/pretendard-700.woff2") format("woff2")}
@@ -8,7 +8,8 @@
 @font-face{font-family:"Pretendard";font-weight:900;font-style:normal;font-display:swap;src:url("fonts/pretendard-900.woff2") format("woff2")}
 
 :root{
-  --ink:#111113; --ink2:#1A1A1E; --paper:#F6F6F2; --lime:#C8FF2E;
+  --ink:#111113; --ink2:#1A1A1E; --paper:#F6F6F2; --lime:#6E96FF;
+  --cobalt:#1E40AF; --cobalt-b:#2563EB; --cobalt-l:#6E96FF;
   --mut:#8B8B93; --mut-p:#5C5C64;
   --line:rgba(17,17,19,.14); --line-d:rgba(255,255,255,.16);
   --w:1120px; --pad:20px;
@@ -75,9 +76,9 @@ button{font-family:inherit}
 .h2 em{font-style:normal}
 .h2 .lime,.h2 em.lime{color:var(--lime)}
 .body{margin:22px 0 0;font-size:16.5px;font-weight:600;line-height:1.65;color:#2A2A30;max-width:680px}
-.body strong{font-weight:900;color:var(--ink);box-shadow:inset 0 -10px 0 rgba(200,255,46,.75)}
+.body strong{font-weight:900;color:var(--ink);box-shadow:inset 0 -10px 0 rgba(110,150,255,.75)}
 .body.dim{color:rgba(255,255,255,.82)}
-.body.dim strong{color:#fff;box-shadow:inset 0 -10px 0 rgba(200,255,46,.22)}
+.body.dim strong{color:#fff;box-shadow:inset 0 -10px 0 rgba(110,150,255,.22)}
 .fine{margin:18px 0 0;font-size:12.5px;font-weight:600;line-height:1.6;color:var(--mut-p)}
 .fine.dark{color:var(--mut)}
 
@@ -100,7 +101,7 @@ button{font-family:inherit}
 .axes li b{font-size:16px;font-weight:900;color:var(--lime);line-height:1.4}
 .axes li strong{display:block;font-size:17px;font-weight:900;letter-spacing:-.025em}
 .axes li span{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.66);line-height:1.5}
-.axes li.hi{background:linear-gradient(90deg,rgba(200,255,46,.10),rgba(200,255,46,0));border-radius:8px;padding-left:6px;padding-right:6px}
+.axes li.hi{background:linear-gradient(90deg,rgba(110,150,255,.10),rgba(110,150,255,0));border-radius:8px;padding-left:6px;padding-right:6px}
 .shot{margin:30px 0 0;max-width:520px}
 .shot img{border-radius:14px;border:1px solid var(--line-d);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .paper .shot img{border-color:var(--line)}
@@ -157,7 +158,7 @@ button{font-family:inherit}
 .steps li:last-child{border-bottom:1px solid var(--line-d)}
 .steps b{font-size:13px;font-weight:900;color:var(--lime);letter-spacing:.04em;padding-top:4px}
 .steps strong{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.3}
-.steps strong em{font-style:normal;display:inline-block;margin-left:6px;font-size:11.5px;font-weight:900;letter-spacing:.04em;background:rgba(200,255,46,.16);color:var(--lime);padding:2px 7px;border-radius:999px;vertical-align:3px}
+.steps strong em{font-style:normal;display:inline-block;margin-left:6px;font-size:11.5px;font-weight:900;letter-spacing:.04em;background:rgba(110,150,255,.16);color:var(--lime);padding:2px 7px;border-radius:999px;vertical-align:3px}
 .steps span{display:block;margin-top:6px;font-size:14.5px;font-weight:600;line-height:1.6;color:rgba(255,255,255,.74)}
 .steps a{color:var(--lime);font-weight:900;text-decoration:none}
 
@@ -178,11 +179,11 @@ button{font-family:inherit}
 .obbody{padding:16px;min-height:120px}
 .obmsg{max-width:92%;margin:0 0 9px;padding:11px 14px;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,.09);font-size:15px;font-weight:700;line-height:1.5;color:#fff}
 .obmsg.me{margin-left:auto;border-radius:16px 16px 4px 16px;background:var(--lime);color:var(--ink)}
-.obmsg.ai{background:rgba(200,255,46,.14);color:#fff}
+.obmsg.ai{background:rgba(110,150,255,.14);color:#fff}
 .obmsg.note{max-width:100%;background:transparent;padding:2px 2px 6px;font-size:12.5px;font-weight:600;color:var(--mut)}
 .obchips{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 2px}
 .obchips button{min-height:44px;padding:0 13px;border:1.5px solid rgba(255,255,255,.26);border-radius:999px;background:transparent;font-size:14px;font-weight:800;color:#fff;letter-spacing:-.01em}
-.obchips button:active{background:rgba(200,255,46,.16)}
+.obchips button:active{background:rgba(110,150,255,.16)}
 .obrow{display:flex;gap:8px;margin-top:10px}
 .obrow input{flex:1;min-width:0;min-height:48px;padding:0 13px;border:1.5px solid rgba(255,255,255,.24);border-radius:12px;font-size:15px;font-weight:600;font-family:inherit;color:#fff;background:rgba(255,255,255,.06)}
 .obrow input::placeholder{color:var(--mut)}
@@ -291,7 +292,7 @@ body.modal-open{overflow:hidden}
    v7 추가 — 3분 무료 10축 진단(quiz/) CTA · 5단계 흐름도 · 9,900원 사다리
    ============================================================ */
 .top-links{display:flex;align-items:center;gap:6px}
-.top-link.lime{border-color:rgba(200,255,46,.55);color:var(--lime)}
+.top-link.lime{border-color:rgba(110,150,255,.55);color:var(--lime)}
 @media (max-width:400px){.top-links .top-link:not(.lime){display:none}}
 
 .flowsec{border-top:1px solid var(--line-d)}
@@ -301,7 +302,7 @@ body.modal-open{overflow:hidden}
 .flowlist li strong{display:block;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.3;color:#fff}
 .flowlist li span{display:block;margin-top:4px;font-size:14px;font-weight:600;line-height:1.55;color:rgba(255,255,255,.66)}
 .flowlist li strong em{font-style:normal;font-size:11.5px;font-weight:900;letter-spacing:.02em;background:var(--lime);color:var(--ink);border-radius:999px;padding:3px 8px;margin-left:4px;vertical-align:middle;white-space:nowrap}
-.flowlist li.now{background:lineargradient(0deg,rgba(200,255,46,.10),rgba(200,255,46,0));background:linear-gradient(180deg,rgba(200,255,46,.10),rgba(200,255,46,0));border-radius:12px;padding-left:8px;padding-right:8px}
+.flowlist li.now{background:lineargradient(0deg,rgba(110,150,255,.10),rgba(110,150,255,0));background:linear-gradient(180deg,rgba(110,150,255,.10),rgba(110,150,255,0));border-radius:12px;padding-left:8px;padding-right:8px}
 .flowlist li.now b{background:var(--lime);border-color:var(--lime);color:var(--ink)}
 .flowlist li .btn{margin-top:12px;align-self:flex-start;display:inline-flex}
 .flowlist li div{min-width:0}
@@ -319,4 +320,40 @@ body.modal-open{overflow:hidden}
 @media (max-width:379px){
   .sticky-t span{display:none}
   .stickybar .sticky-btns .btn{padding:0 10px;font-size:12.5px}
+}
+
+/* ============================================================
+   v8 — 10가지 좌표 · 나만의 인생 나침반 (모험·인생설계 + 코발트 블루)
+   ============================================================ */
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.hero-kicker{min-width:0}
+.hero-sub{margin:7px 0 0;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--mut)}
+.compass{display:block;color:#fff;flex:none}
+.hero-top .compass{width:96px;height:96px;margin:-6px -2px 0 0}
+.hero-thesis{margin-top:20px;font-size:19px;font-weight:700;line-height:1.5;letter-spacing:-.02em;color:#fff}
+.hero-thesis strong{color:#fff;font-weight:900;border-bottom:2px solid var(--cobalt-l);padding-bottom:1px}
+
+/* cobalt solid surfaces & badges (white text) */
+.btn-lime{background:var(--cobalt);color:#fff}
+.hero .btn-lime,.dark .btn-lime,.stickybar .btn-lime,.flowlist .btn-lime{background:var(--cobalt-b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.qlist em{background:var(--cobalt);color:#fff}
+.tier.main .tag{background:var(--cobalt);color:#fff}
+.flowlist li strong em{background:var(--cobalt-b);color:#fff}
+.flowlist li.now b{background:var(--cobalt-b);border-color:var(--cobalt-b);color:#fff}
+.flowlist li.now{background:linear-gradient(180deg,rgba(110,150,255,.14),rgba(110,150,255,0))}
+.ladder li.now{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.ladder li.now b{color:rgba(255,255,255,.82)}
+.ladder li.now span{color:#fff}
+.obmsg.me{background:var(--cobalt-b);color:#fff}
+.obrow button{background:var(--cobalt-b);color:#fff}
+#toast{background:var(--cobalt-b);color:#fff}
+.skip{background:var(--cobalt-b);color:#fff}
+.top-link.lime{border-color:rgba(110,150,255,.6);color:var(--cobalt-l)}
+.limeframe{border-color:var(--cobalt-b)}
+.body strong{box-shadow:inset 0 -10px 0 rgba(37,99,235,.20)}
+.body.dim strong{box-shadow:inset 0 -11px 0 rgba(110,150,255,.28)}
+
+@media (min-width:760px){
+  .hero-top .compass{width:128px;height:128px}
+  .hero-thesis{font-size:22px}
 }
