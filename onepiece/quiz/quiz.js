@@ -1319,7 +1319,7 @@ function reportPreviewHTML(){
   return '<div class="rpv" id="reportPreview">'
     + '<p class="rpv-k">SAMPLE · 65쪽 구성 미리보기</p>'
     + '<h3>65쪽 안에는<br>이런 페이지가 이어집니다</h3>'
-    + '<p class="rpv-sub">각 파트의 구성을 샘플 인물 ‘서연’ 기준으로 카드에 옮긴 예시예요. 실제 오리지널 리포트는 위 <b>원본 3장</b>처럼 나옵니다.</p>'
+    + '<p class="rpv-sub">각 파트의 구성을 샘플 인물 ‘서연’ 기준으로 카드에 옮긴 예시예요. 실제 오리지널 리포트는 위의 <b>원본 3장</b>처럼 나옵니다.</p>'
     + '<div class="rpv-track">'
     + '<article class="rpv-card">'
     + '<div class="rc-top"><span>PART 01 · 원피스</span><span class="rc-pg">p.07 <em>예시</em></span></div>'
@@ -1797,10 +1797,10 @@ function renderResult(R){
     + '<li><b>✓</b><span>12개월 캘린더 · 11주 트래커 · 오늘 밤 10분 · 내일 아침 첫 1시간 · 멘토의 진심 편지</span></li>'
     + '</ul>'
     + realPreviewHTML()
-    + reportPreviewHTML()
     + memoTeaserHTML(R)
     + '<a class="btn btn-lime btn-big btn-block memo-cta" href="' + esc(CHECKOUT_URL) + '" data-cta data-tier="full">내 봉인 메모 3줄 + 65쪽 리포트 열기 · 9,900원 →</a>'
     + '<p class="memo-note">선착순 100명 · 정가 29,000원</p>'
+    + reportPreviewHTML()
     + '<p class="step2"><b>Step 2 (선택)</b> 풀 리포트 수령 후, 내 상황에 맞춘 추가 AI 심층 질문 5회 — 추후 오픈</p>'
     + '<p class="fine dark">선착순 100명 한정 · 이후 19,900원 → 정가 29,000원 · 결제는 라이브클래스 결제 페이지로 이동합니다.</p>'
     + '</div>'
