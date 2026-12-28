@@ -380,3 +380,106 @@ body.modal-open{overflow:hidden}
 .pay .usub b{color:#fff;font-weight:900}
 .pay .step2{margin:14px 0 0;padding:11px 13px;border-radius:14px;background:rgba(110,150,255,.10);border:1px dashed rgba(110,150,255,.45);font-size:12.5px;font-weight:700;line-height:1.55;color:rgba(255,255,255,.82)}
 .pay .step2 b{color:var(--lime);font-weight:900;margin-right:4px}
+
+/* ============================================================
+   ⑧ AI 심층 해독 프롬프트 (무료 — 내 진단 결과 개인화 프롬프트)
+   ============================================================ */
+.aisec{padding-top:10px}
+.aip{background:var(--ink2);border:1.5px solid rgba(110,150,255,.5);border-radius:24px;padding:22px 18px 20px;box-shadow:0 26px 50px rgba(0,0,0,.35)}
+.aip-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.aip-head > div{min-width:0}
+.aip .h2{margin-top:10px;font-size:clamp(25px,6.8vw,40px)}
+.aip-ic{flex:none;width:46px;height:46px;border-radius:14px;background:rgba(110,150,255,.16);border:1px solid rgba(110,150,255,.3);display:inline-flex;align-items:center;justify-content:center;font-size:22px;line-height:1}
+.aip-lead{margin:12px 0 0;font-size:14.5px;font-weight:700;line-height:1.6;color:rgba(255,255,255,.84)}
+.aip-lead b{color:#fff;font-weight:900}
+.aip-tags{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.aip-tags li{font-size:11.5px;font-weight:800;color:var(--lime);background:rgba(110,150,255,.12);border:1px solid rgba(110,150,255,.28);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.aip-box{position:relative;margin:14px 0 0;background:#0C0C0F;border:1px solid rgba(110,150,255,.3);border-radius:16px;max-height:236px;overflow:hidden;transition:max-height .25s ease}
+.aip-box.open{max-height:460px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.aip-pre{margin:0;padding:14px 14px 22px;font-family:"Pretendard","Apple SD Gothic Neo",sans-serif;font-size:12.5px;font-weight:500;line-height:1.72;letter-spacing:-.012em;color:rgba(255,255,255,.86);white-space:pre-wrap;word-break:keep-all}
+.aip-fade{position:absolute;left:0;right:0;bottom:0;height:76px;background:linear-gradient(180deg,rgba(12,12,15,0) 0%,rgba(12,12,15,.97) 88%);pointer-events:none}
+.aip-box.open .aip-fade{display:none}
+.aip-more{display:block;margin:0 auto;padding:10px 12px;min-height:40px;background:none;border:0;font-size:12.5px;font-weight:900;color:var(--lime);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.aip .btn-big{margin:6px 0 0;width:100%}
+.aip .btn.copied{background:var(--lime);color:var(--ink);box-shadow:none}
+.aip-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.aip-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;border:1.5px solid rgba(255,255,255,.26);font-size:13px;font-weight:900;text-decoration:none;color:#fff}
+.aip-fine{margin:12px 0 0;font-size:11.5px;font-weight:600;line-height:1.55;color:var(--mut)}
+
+/* ============================================================
+   ⑨ 65쪽 풀 리포트 미리보기 (결제 버튼 바로 위 · 목업 카드 4장)
+   ============================================================ */
+.pay .rpv{margin:24px 0 0;padding-top:20px;border-top:1px solid var(--line-d)}
+.pay .rpv-k{margin:0;font-size:11px;font-weight:900;letter-spacing:.12em;color:var(--lime)}
+.pay .rpv-head h3,.pay .rpv > h3{margin:8px 0 0;font-size:23px;line-height:1.24;letter-spacing:-.04em;font-weight:900;color:#fff}
+.pay .rpv-sub{margin:8px 0 0;font-size:12.5px;font-weight:600;line-height:1.55;color:rgba(255,255,255,.66)}
+.pay .rpv-sub b{color:#fff;font-weight:900}
+.rpv-track{display:flex;gap:10px;margin:16px -18px 0;padding:2px 18px 10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rpv-track::-webkit-scrollbar{display:none}
+.rpv-card{flex:0 0 84%;max-width:310px;scroll-snap-align:center;background:#F8F6F0;color:#16181D;border-radius:18px;padding:14px 14px 12px;display:flex;flex-direction:column;box-shadow:0 14px 28px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.08);min-width:0}
+.rpv-card .rc-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:9.5px;font-weight:900;letter-spacing:.07em;color:#0047AB}
+.rpv-card .rc-top .rc-pg{color:#6B6E78;white-space:nowrap;letter-spacing:.02em}
+.rpv-card .rc-top .rc-pg em{font-style:normal;margin-left:3px;padding:2px 5px;border-radius:999px;background:#E7EEFB;color:#0047AB;font-size:8.5px;font-weight:900;letter-spacing:0}
+.rpv-card .rc-t{margin:6px 0 0;font-size:18px;line-height:1.2;letter-spacing:-.035em;font-weight:900;color:#16181D;word-break:keep-all}
+.rpv-card .rc-cap{margin:auto 0 0;padding-top:9px;font-size:9.5px;font-weight:700;line-height:1.4;color:#6B6E78}
+
+/* 목업 1 — 레이더 */
+.rc-radar{margin:10px 0 0;background:#fff;border:1px solid rgba(22,24,29,.10);border-radius:12px;padding:4px 2px 0}
+.rc-radar svg{width:100%;height:auto}
+.rc-stats{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.rc-stats li{background:#fff;border:1px solid rgba(22,24,29,.10);border-radius:10px;padding:6px 8px;min-width:0}
+.rc-stats b{display:block;font-size:9px;font-weight:900;letter-spacing:.06em;color:#0047AB}
+.rc-stats span{display:block;margin-top:1px;font-size:11.5px;font-weight:800;line-height:1.32;letter-spacing:-.02em;color:#16181D}
+
+/* 목업 2 — 타임라인 */
+.rc-months{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;margin:12px 0 0;padding:10px 8px 8px;background:#fff;border:1px solid rgba(22,24,29,.10);border-radius:12px}
+.rc-m{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.rc-m b{font-size:10px;font-weight:900;line-height:1;color:#16181D}
+.rc-m i{display:block;width:100%;border-radius:4px 4px 2px 2px}
+.rc-m.opp i{height:36px;background:#0047AB}
+.rc-m.neu i{height:22px;background:#C9D6EE}
+.rc-m.warn i{height:12px;background:#E5483C}
+.rc-m.opp b{color:#0047AB}
+.rc-m.warn b{color:#E5483C}
+.rc-leg{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 0;font-size:10px;font-weight:800;color:#4A4E5A}
+.rc-leg span{display:inline-flex;align-items:center;gap:4px}
+.rc-leg i{display:inline-block;width:9px;height:9px;border-radius:3px}
+.rc-leg i.opp{background:#0047AB}
+.rc-leg i.neu{background:#C9D6EE}
+.rc-leg i.warn{background:#E5483C}
+.rc-phases{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:5px}
+.rc-phases li{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:start;padding:7px 9px;border-radius:10px;background:#fff;border:1px solid rgba(22,24,29,.10);border-left:3px solid #0047AB}
+.rc-phases li.warn{border-left-color:#E5483C}
+.rc-phases b{font-size:12px;font-weight:900;color:#0047AB;letter-spacing:-.02em}
+.rc-phases li.warn b{color:#E5483C}
+.rc-phases span{font-size:11.5px;font-weight:700;line-height:1.42;color:#33363F}
+
+/* 목업 3 — 원피스 & 인연·재물 */
+.rc-def{margin:10px 0 0;padding:12px 12px 11px;border-radius:12px;background:#0047AB;color:#fff}
+.rc-def-k{display:block;font-size:9px;font-weight:900;letter-spacing:.1em;color:rgba(255,255,255,.78)}
+.rc-def-t{margin:5px 0 0;font-size:25px;line-height:1.1;letter-spacing:-.045em;font-weight:900}
+.rc-def-s{margin:6px 0 0;font-size:11.5px;font-weight:700;line-height:1.45;color:rgba(255,255,255,.9)}
+.rc-blurlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+.rc-blurlist li{position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 26px 8px 10px;background:#fff;border:1px solid rgba(22,24,29,.10);border-radius:10px}
+.rc-blurlist b{font-size:9.5px;font-weight:900;letter-spacing:.06em;color:#0047AB}
+.rc-blurlist span{font-size:12px;font-weight:800;line-height:1.38;color:#16181D;filter:blur(4.2px);opacity:.78;user-select:none;-webkit-user-select:none}
+.rc-blurlist li::after{content:"🔒";position:absolute;right:8px;top:8px;font-size:11px;line-height:1}
+
+/* 목업 4 — 65쪽 지도 */
+.rc-parts{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:5px;counter-reset:none}
+.rc-parts li{display:grid;grid-template-columns:1fr auto;column-gap:6px;align-items:center;padding:7px 9px;border-radius:10px;background:#fff;border:1px solid rgba(22,24,29,.10)}
+.rc-parts b{font-size:13px;font-weight:900;color:#0047AB;letter-spacing:-.02em}
+.rc-parts .rc-pg2{font-size:9.5px;font-weight:800;color:#6B6E78;white-space:nowrap}
+.rc-parts p{grid-column:1 / -1;margin:2px 0 0;font-size:10.8px;font-weight:600;line-height:1.42;color:#3A3D46}
+.rpv-swipe{margin:2px 0 0;text-align:center;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--mut)}
+.pay .rpv + .btn{margin-top:18px}
+
+@media (min-width:641px){
+  .rpv-track{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0;padding:0;overflow:visible}
+  .rpv-card{flex:none;max-width:none;width:auto}
+  .rpv-swipe{display:none}
+}
+@media (max-width:359px){
+  .rpv-card{flex-basis:90%}
+  .pay .rpv > h3{font-size:21px}
+}

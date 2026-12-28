@@ -992,6 +992,162 @@ function mandalaHTML(m){
   return h;
 }
 
+/* ==================== AI 심층 해독 프롬프트 (내 진단 결과 자동 삽입) ==================== */
+function buildPrompt(R, birth){
+  if(!R) return '';
+  var b = birth || state.birth || {};
+  var solar = R.saju.solar || { y:b.y, m:b.m, d:b.d };
+  var dateStr = solar.y + '년 ' + solar.m + '월 ' + solar.d + '일';
+  var calStr = b.lunar ? '음력' : '양력';
+  var timeStr = (b.unknownTime === false && b.hour >= 0)
+    ? ' ' + pad2(b.hour) + ':' + pad2(b.minute || 0)
+    : ' · 태어난 시간 모름';
+  var ec = R.saju.elCount;
+  var elStr = EL_KO.map(function(k, i){ return k + ec[i]; }).join(' · ');
+  var radarStr = RADAR_LABELS.map(function(lb, i){ return lb + ' ' + R.radar[i].toFixed(1); }).join(' / ');
+  var careersStr = R.careers.map(function(c, i){ return (i+1) + ') ' + c.t + ' (적합도 ' + c.fit + ')'; }).join(' / ');
+  var compStr = R.companions.map(function(c){ return c.role + ' ' + c.title; }).join(' / ');
+  var hd = R.hd, enne = R.enne, disc = R.disc;
+  var lines = [
+    '당신은 사주명리·심리학(MBTI·에니어그램·Big5·DiSC·Holland·휴먼디자인·애착이론)을 교차 해독하는 20년 경력의 인생·커리어 전문가입니다.',
+    '아래는 내 3분 무료 10축 진단 결과입니다. 이 데이터를 근거로 나만의 2027년 심층 리포트를 작성해 주세요.',
+    '',
+    '[내 진단 결과]',
+    '· 출생: ' + dateStr + ' ' + calStr + timeStr,
+    '· 사주: 일간 ' + R.stemHan + '(' + R.stemKo + R.saju.elName + ') · 오행 ' + elStr + ' · 최다 ' + R.saju.maxEl + ' / 최소 ' + R.saju.minEl + ' · 2027 정미년 십신 ' + R.saju.sipsin,
+    '· 별자리: ' + R.zod.n + ' (' + R.zod.el + ' · ' + R.zod.mod + '궁) · 키워드 ' + R.zod.k,
+    '· 수비학: 생명수 ' + R.num.life + ' (' + NUM[R.num.life].t + ' — ' + NUM[R.num.life].line + ') · 2027 개인년 ' + R.num.pyear,
+    '· MBTI: ' + R.mbti + ' (' + R.mbtiName + ')',
+    '· 에니어그램: ' + enne.code + ' (' + enne.name + ' · 핵심 동기 ' + enne.motive + ')',
+    '· Big5(0~100): 개방 ' + R.big5.O + ' · 성실 ' + R.big5.C + ' · 외향 ' + R.big5.E + ' · 친화 ' + R.big5.A + ' · 신경 ' + R.big5.N,
+    '· DiSC: ' + disc.code + ' (' + DISC[disc.primary].name + (disc.code.length > 1 ? ' · ' + DISC[disc.secondary].name : '') + ')',
+    '· Holland: ' + R.holland.code + ' (' + R.holland.keys.map(function(k){ return HOLLAND[k].name + ' ' + HOLLAND[k].short; }).join(' · ') + ')',
+    '· 휴먼디자인(간이): ' + hd.type + ' · 프로파일 ' + hd.profile + ' · 권위 ' + hd.authority,
+    '· 애착유형: ' + R.attName + ' (' + ATTACH[R.att].short + ')',
+    '· 8각 결 밸런스(0~10): ' + radarStr,
+    '  → 가장 또렷한 결: ' + RADAR_LABELS[R.maxI] + ' / 가장 비는 결: ' + RADAR_LABELS[R.minI],
+    '· 소름 한 줄: ' + R.hook,
+    '· 잘 맞는 커리어 TOP 3: ' + careersStr,
+    '· 내 원피스 키워드: 「' + R.mandala.noun + '」',
+    '· 꼭 만날 동료 TOP 3: ' + compStr,
+    '· 피할 빌런 유형: ' + R.villain.role,
+    '',
+    '[작성 규칙 — 반드시 지켜 주세요]',
+    '1. 분량: 최소 1,500자 이상. 사주·심리 전문가가 나를 직접 진단해 주듯 구체적이고 밀도 있게 작성하세요.',
+    '2. “미래는 알 수 없다”, “단정하기 어렵다”, “참고용이다”처럼 방어적이고 모호한 표현은 절대 쓰지 마세요. 근거가 있으면 과감하게 단정하고, 왜 그렇게 보는지 설명하세요.',
+    '3. 각 항목은 위 진단 데이터를 최소 2개 이상 교차 인용해 설명하세요.',
+    '4. 아래 5개 항목을 소제목을 달아 순서대로 작성하세요.',
+    '   ① 내가 착각하는 강점·이상형 vs 실제 맞는 방향 — 내가 강점이라 믿거나 동경하는 모습과, 이 데이터가 가리키는 실제 방향의 차이',
+    '   ② 유력 직업·일하는 방식 TOP 3 — 직업명 + 왜 맞는지 + 어떤 환경·조직에서 빛나는지',
+    '   ③ 2027년 기회 시기·장소 TOP 2 — 몇 월(상·하반기)인지, 어디서(도시·업종·공간·관계) 기회가 오는지',
+    '   ④ 주의할 함정·갈등 포인트 2가지 — 빠지기 쉬운 함정, 사람·상황별 갈등 포인트와 피하는 한 줄 기준',
+    '   ⑤ 바로 실행할 첫 행동 1가지 — 오늘 밤 또는 내일 아침에 당장 할 수 있는 구체적인 행동 하나',
+    '5. 마지막에 “2027년의 나에게 주는 한 문장”을 굵게 한 줄로 정리하세요.'
+  ];
+  return lines.join('\n');
+}
+
+/* ==================== 65쪽 풀 리포트 미리보기 목업 (샘플 인물 ‘서연’ 기준) ==================== */
+var RPV_RADAR = [9.2, 8.8, 7.8, 6.2, 4.6, 3.4, 4.0, 5.5];
+var RPV_MONTHS = ['opp','opp','opp','neu','warn','neu','neu','warn','warn','neu','opp','opp'];
+
+function miniRadarSVG(vals){
+  var W = 256, H = 232, cx = 128, cy = 118, R = 62, n = 8, i;
+  var out = '<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="예시 — 10축 에너지 나침반 레이더">';
+  [0.25, 0.5, 0.75, 1].forEach(function(k){
+    var pts = [];
+    for(i = 0; i < n; i++){ var a = (-90 + i * 45) * Math.PI / 180; pts.push((cx + R * k * Math.cos(a)).toFixed(1) + ',' + (cy + R * k * Math.sin(a)).toFixed(1)); }
+    out += '<polygon points="' + pts.join(' ') + '" fill="none" stroke="rgba(22,24,29,' + (k < 1 ? '0.12' : '0.30') + ')" stroke-width="' + (k < 1 ? 0.8 : 1.3) + '"/>';
+  });
+  for(i = 0; i < n; i++){
+    var a2 = (-90 + i * 45) * Math.PI / 180;
+    out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + R * Math.cos(a2)).toFixed(1) + '" y2="' + (cy + R * Math.sin(a2)).toFixed(1) + '" stroke="rgba(22,24,29,.16)" stroke-width="0.8"/>';
+  }
+  var dpts = vals.map(function(v, idx){
+    var a = (-90 + idx * 45) * Math.PI / 180, r = R * v / 10;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  });
+  out += '<polygon points="' + dpts.map(function(p){ return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ') + '" fill="rgba(0,71,171,.22)" stroke="#0047AB" stroke-width="2.2" stroke-linejoin="round"/>';
+  var mx = Math.max.apply(null, vals), mn = Math.min.apply(null, vals);
+  dpts.forEach(function(p, idx){
+    var v = vals[idx], hot = (v === mx), cold = (v === mn);
+    out += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (hot || cold ? 4.2 : 2.6) + '" fill="' + (cold ? '#E5483C' : '#0047AB') + '" stroke="#fff" stroke-width="1.3"/>';
+    var a = (-90 + idx * 45) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    var lx = cx + (R + 18) * c, ly = cy + (R + 18) * s;
+    var anchor = Math.abs(c) < 0.25 ? 'middle' : (c > 0 ? 'start' : 'end');
+    var dy = s < -0.5 ? -3 : (s > 0.5 ? 10 : 3.5);
+    var col = hot ? '#0047AB' : (cold ? '#E5483C' : '#4A4E5A');
+    out += '<text x="' + lx.toFixed(1) + '" y="' + (ly + dy).toFixed(1) + '" text-anchor="' + anchor + '" font-family="Pretendard,sans-serif" font-size="9.4" font-weight="800" fill="' + col + '">' + esc(RADAR_LABELS[idx]) + '</text>';
+  });
+  out += '<circle cx="' + cx + '" cy="' + cy + '" r="2.2" fill="#0047AB"/></svg>';
+  return out;
+}
+
+function reportPreviewHTML(){
+  var months = ['1','2','3','4','5','6','7','8','9','10','11','12'];
+  var mHtml = months.map(function(m, i){
+    return '<div class="rc-m ' + RPV_MONTHS[i] + '"><b>' + m + '</b><i></i></div>';
+  }).join('');
+  return '<div class="rpv" id="reportPreview">'
+    + '<p class="rpv-k">PREVIEW · 65쪽 풀 리포트</p>'
+    + '<h3>9,900원 풀 리포트(65쪽) 안에는<br>이런 게 나옵니다</h3>'
+    + '<p class="rpv-sub">실제 65쪽 리포트를 샘플 인물 ‘서연’으로 렌더한 예시예요. 내 리포트는 방금 본 내 10축 결과로 이렇게 채워집니다.</p>'
+    + '<div class="rpv-track">'
+    + '<article class="rpv-card">'
+    + '<div class="rc-top"><span>PART 01 · 원피스</span><span class="rc-pg">p.07 <em>예시</em></span></div>'
+    + '<h4 class="rc-t">내 10축 에너지 나침반</h4>'
+    + '<div class="rc-radar">' + miniRadarSVG(RPV_RADAR) + '</div>'
+    + '<ul class="rc-stats">'
+    + '<li><b>강점</b><span>말·창작 9.2</span></li>'
+    + '<li><b>결핍</b><span>돈·협상 3.4</span></li>'
+    + '<li><b>돈 그릇</b><span>들어오는 문 1 · 새는 구멍 1</span></li>'
+    + '<li><b>관계 패턴</b><span>애착 불안형 — 확인이 필요해지는</span></li>'
+    + '</ul>'
+    + '<p class="rc-cap">예시 · 샘플 인물 ‘서연’의 10축 통합 진단 페이지</p>'
+    + '</article>'
+    + '<article class="rpv-card">'
+    + '<div class="rc-top"><span>PART 04 · 항해</span><span class="rc-pg">p.43 <em>예시</em></span></div>'
+    + '<h4 class="rc-t">2027 월별 기회 &amp; 주의 타이밍</h4>'
+    + '<div class="rc-months">' + mHtml + '</div>'
+    + '<div class="rc-leg"><span><i class="opp"></i>기회 5달</span><span><i class="neu"></i>중립 4달</span><span><i class="warn"></i>주의 3달</span></div>'
+    + '<ul class="rc-phases">'
+    + '<li class="opp"><b>확장기</b><span>1–3월 · 세 달 연속 열린 문, 첫 제안·첫 결제를 여기서</span></li>'
+    + '<li class="warn"><b>전환기</b><span>4–9월 · 5·8·9월은 속도를 낮추고 STOP 두 배로</span></li>'
+    + '<li class="opp"><b>결실기</b><span>10–12월 · 11·12월에 숫자로 닫는다</span></li>'
+    + '</ul>'
+    + '<p class="rc-cap">예시 · 샘플 ‘서연’ 기준 (원국 월건 코드 계산)</p>'
+    + '</article>'
+    + '<article class="rpv-card">'
+    + '<div class="rc-top"><span>PART 02 · 북극성</span><span class="rc-pg">p.16·17·30 <em>예시</em></span></div>'
+    + '<h4 class="rc-t">내 원피스(천직) &amp; 인연·재물</h4>'
+    + '<div class="rc-def">'
+    + '<span class="rc-def-k">나의 한 줄 정의</span>'
+    + '<p class="rc-def-t">「이야기의 번역가」</p>'
+    + '<p class="rc-def-s">사람의 말을 이야기로 바꿔 끝까지 듣게 하는 사람.</p>'
+    + '</div>'
+    + '<ul class="rc-blurlist">'
+    + '<li><b>미래 인연 TOP 3</b><span>내 말을 알아듣는 기획자, 나를 초대하는 리더, 먼저 값을 제안하는 동료</span></li>'
+    + '<li><b>재물 그릇</b><span>들어오는 문은 월급 하나, 새는 구멍은 사람·모임 월 18만 원</span></li>'
+    + '<li><b>2027 숫자 목표</b><span>첫 유료 고객 30명 · 3월 14일 첫 관문 5명</span></li>'
+    + '</ul>'
+    + '<p class="rc-cap">예시 · 흐린 부분은 풀 리포트에서 열려요</p>'
+    + '</article>'
+    + '<article class="rpv-card">'
+    + '<div class="rc-top"><span>CONTENTS · 65쪽 지도</span><span class="rc-pg">p.01–65</span></div>'
+    + '<h4 class="rc-t">65쪽, 네 단계 항해</h4>'
+    + '<ol class="rc-parts">'
+    + '<li><b>01 원피스</b><span class="rc-pg2">p.05–14 · 10쪽</span><p>10축 통합 진단 레이더 · 교차 적중 · 소름 1문장 · 커리어 TOP 5 · WORST 3</p></li>'
+    + '<li><b>02 북극성</b><span class="rc-pg2">p.15–32 · 18쪽</span><p>한 줄 정의 · ONE PIECE · STOP 3 · 10축 상세 · 무기 3·그림자 3·돈 패턴</p></li>'
+    + '<li><b>03 롤모델</b><span class="rc-pg2">p.33–41 · 9쪽</span><p>동료 TOP 3·빌런 · 만날 사람·질문·DM · 롤모델 3인 · 책 3권</p></li>'
+    + '<li><b>04 항해</b><span class="rc-pg2">p.42–65 · 24쪽</span><p>2027 12개월 히트맵 · 11주 로드맵 · 오늘 밤 10분 · 계약서 · 만다라트</p></li>'
+    + '</ol>'
+    + '<p class="rc-cap">+ OPEN p.01–04 (표지·목차·결론부터) · 별첨 A 9×9 만다라트</p>'
+    + '</article>'
+    + '</div>'
+    + '<p class="rpv-swipe">← 옆으로 넘겨 보세요 →</p>'
+    + '</div>';
+}
+
 function renderResult(R){
   var html = '';
   // header
@@ -1103,7 +1259,25 @@ function renderResult(R){
   // ⑦ 1명 공유 해금 (친구 1명 = 잠긴 1칸 무료 오픈)
   html += '<section class="rsec dark" id="viralSec"><div class="wrap"><div class="viral" id="viralBar">' + viralInner() + '</div></div></section>';
 
-  // ⑧ paywall — 잠금 해제 카드 (결제 CHECKOUT_URL 버튼은 여기서만)
+  // ⑧ AI 심층 해독 프롬프트 (무료 — 내 진단 결과가 자동으로 들어간 개인화 프롬프트)
+  var aipText = buildPrompt(R, state.birth);
+  html += '<section class="rsec dark aisec" id="aiPromptSec"><div class="wrap">'
+    + '<div class="aip">'
+    + '<div class="aip-head"><div><p class="kick lime">FREE · AI 심층 해독 프롬프트</p>'
+    + '<h2 class="h2">AI(챗GPT·클로드)에서<br><em>더 깊게 해독하기</em></h2></div>'
+    + '<span class="aip-ic" aria-hidden="true">📋</span></div>'
+    + '<p class="aip-lead">복사 → 챗GPT/클로드에 붙여 넣으면 <b>나만의 2027 심층 리포트</b>가 바로 나옵니다.</p>'
+    + '<ul class="aip-tags">'
+    + '<li>일간 ' + esc(R.stemHan) + '</li><li>MBTI ' + esc(R.mbti) + '</li><li>에니어 ' + esc(R.enne.code) + '</li><li>Holland ' + esc(R.holland.code) + '</li><li>생명수 ' + esc(R.num.life) + '</li><li>원피스 「' + esc(R.mandala.noun) + '」</li>'
+    + '</ul>'
+    + '<div class="aip-box" id="aiPromptBox"><pre class="aip-pre" id="aiPromptText">' + esc(aipText) + '</pre><div class="aip-fade" aria-hidden="true"></div></div>'
+    + '<button class="aip-more" type="button" id="btnTogglePrompt" aria-expanded="false" aria-controls="aiPromptBox">프롬프트 전체 펼쳐 보기 ▼</button>'
+    + '<button class="btn btn-lime btn-big btn-block" type="button" id="btnCopyPrompt">📋 프롬프트 복사하기</button>'
+    + '<div class="aip-links"><a href="https://chatgpt.com/" target="_blank" rel="noopener">챗GPT 열기 ↗</a><a href="https://claude.ai/new" target="_blank" rel="noopener">클로드 열기 ↗</a></div>'
+    + '<p class="aip-fine">복사한 프롬프트에는 내 생년월일시와 10축 진단 결과가 담겨요. 챗GPT·클로드 입력창에 붙여 넣으면 끝.</p>'
+    + '</div></div></section>';
+
+  // ⑨ paywall — 잠금 해제 카드 (결제 CHECKOUT_URL 버튼은 여기서만)
   html += '<section class="pay" id="paywall"><div class="wrap">'
     + '<div class="unlockcard">'
     + '<p class="kick lime">UNLOCK — 잠금 해제</p>'
@@ -1115,6 +1289,7 @@ function renderResult(R){
     + '<li><b>✓</b><span><strong>2027 만다라트 9×9</strong> — 64칸 실천 항목 + 첫 주 미션 3개 + 스토리 판(1080×1920)</span></li>'
     + '<li><b>✓</b><span>12개월 캘린더 · 11주 트래커 · 오늘 밤 10분 · 내일 아침 첫 1시간 · 멘토의 진심 편지</span></li>'
     + '</ul>'
+    + reportPreviewHTML()
     + '<button class="btn btn-lime btn-big btn-block" type="button" data-cta data-tier="full">9,900원으로 65쪽 풀 리포트 + 64칸 만다라트 잠금 해제</button>'
     + '<p class="step2"><b>Step 2 (선택)</b> 풀 리포트 수령 후, 내 상황에 맞춘 추가 AI 심층 질문 5회 — 추후 오픈</p>'
     + '<p class="fine dark">선착순 100명 한정 · 이후 19,900원 → 정가 29,000원 · 결제는 라이브클래스 결제 페이지로 이동합니다.</p>'
@@ -1254,6 +1429,29 @@ function bindResult(){
       try { if(window.fbq) fbq('track','InitiateCheckout',{ content_name:'quiz_unlock_scroll' }); } catch(e){}
     }
   };
+  // AI 프롬프트 복사 · 펼치기/접기
+  var cpBtn = $('btnCopyPrompt');
+  if(cpBtn) cpBtn.addEventListener('click', function(){
+    var txt = buildPrompt(R, state.birth);
+    copyText(txt).then(function(ok){
+      if(ok){
+        toast('프롬프트를 복사했어요 — 챗GPT·클로드에 붙여넣어 보세요 ✓');
+        cpBtn.classList.add('copied');
+        cpBtn.textContent = '✓ 복사됨 — 챗GPT·클로드에 붙여넣기';
+        clearTimeout(cpBtn._tm);
+        cpBtn._tm = setTimeout(function(){ cpBtn.classList.remove('copied'); cpBtn.textContent = '📋 프롬프트 복사하기'; }, 2600);
+      } else {
+        toast('복사에 실패했어요 — 미리보기에서 길게 눌러 복사해 주세요');
+      }
+    });
+  });
+  var tgBtn = $('btnTogglePrompt');
+  if(tgBtn) tgBtn.addEventListener('click', function(){
+    var box = $('aiPromptBox'); if(!box) return;
+    var open = box.classList.toggle('open');
+    tgBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    tgBtn.textContent = open ? '프롬프트 접기 ▲' : '프롬프트 전체 펼쳐 보기 ▼';
+  });
 }
 
 /* ==================== 예약 모달 (랜딩과 동일 훅) ==================== */
