@@ -11,7 +11,7 @@ var QBASE = 'https://handongheon-debug.github.io/onepiece/quiz/';
 /* ==================== 교체 훅 (1줄) ==================== */
 var CHECKOUT_URL = "https://gmc.liveklass.com/classes/329275";   // 라이브클래스 결제 URL (2026-12-28 연결)
 var META_PIXEL_ID = "";           // 메타 픽셀 ID — 비어 있으면 로드 안 함
-var REF_COUNT_ENDPOINT = "";      // 바이럴 카운트 백엔드 연결 시 1줄 교체 (예: "https://api.../ref-count")
+var SHARE_UNLOCK_KEY = "fyop_share_unlock_v1"; // 1명 공유 → 잠긴 1칸(WORST 3) 해금 상태 (localStorage)
 
 /* ==================== 픽셀 훅 ==================== */
 (function(){
@@ -1042,11 +1042,13 @@ function renderResult(R){
       }).join('')
     + '</div></div></section>';
 
-  // ④ worst
-  html += '<section class="rsec paper" style="padding-top:8px"><div class="wrap">'
+  // ④ worst — 1명 공유 → 잠긴 1칸 무료 오픈
+  var _un = isShareUnlocked();
+  html += '<section class="rsec paper" id="worstSec" style="padding-top:8px"><div class="wrap">'
     + '<div class="shead"><span class="no">04</span><h2>절대 맞지 않는 커리어 <em style="background:#FF5A4A;color:#fff">WORST 3</em></h2></div>'
     + '<p class="rnote">“그만둬라”가 아니라 환경의 언어예요 — 같은 능력도 이 자리에 놓이면 독이 됩니다.</p>'
-    + '<div class="worst">'
+    + '<div class="worstwrap' + (_un ? ' unlocked' : '') + '" id="worstWrap">'
+    + '<div class="worst" id="worstList" aria-hidden="' + (_un ? 'false' : 'true') + '">'
     + R.worst.map(function(w, i){
         return '<article class="wcard">'
           + '<span class="wk">⚠ WORST '+(i+1)+' · 적합도 '+w.fit+'</span>'
@@ -1055,6 +1057,17 @@ function renderResult(R){
           + '<ul class="wev">' + w.ev.map(function(e){ return '<li>'+esc(e)+'</li>'; }).join('') + '</ul>'
           + '</article>';
       }).join('')
+    + '</div>'
+    + '<div class="slock" id="worstLock"' + (_un ? ' hidden' : '') + '>'
+    + '<div class="sl-card">'
+    + '<span class="sl-ic" aria-hidden="true">🔒</span>'
+    + '<b class="sl-t">친구 1명에게 공유하면<br>잠긴 1칸이 무료로 열려요</b>'
+    + '<span class="sl-sub">흐림 처리된 <b>절대 맞지 않는 커리어 WORST 3</b> — 친구 1명에게 공유하고 돌아오면 바로 열려요.</span>'
+    + '<button class="btn btn-lime btn-block" type="button" id="btnShareUnlock" data-share-unlock="share">친구 1명에게 공유하고 무료로 열기</button>'
+    + '<button class="sl-copy" type="button" id="btnShareUnlockLink" data-share-unlock="link">링크만 복사해서 보내기</button>'
+    + '<p class="sl-fine">카톡·인스타 DM으로 보내면 돼요 · 해금 상태는 이 브라우저에 저장돼요</p>'
+    + '</div></div>'
+    + '<div class="sunlocked" id="worstDone"' + (_un ? '' : ' hidden') + '><b>✓ 공유 해금 완료</b><span>친구 1명에게 공유해서 잠긴 1칸이 열렸어요.</span></div>'
     + '</div></div></section>';
 
   // ⑤ companions + villain
@@ -1087,7 +1100,7 @@ function renderResult(R){
     + '<p class="mnd-lock"><span>🔒</span><span><b>세부 64칸 블러 잠금</b> — 풀 리포트에서 8기둥 × 8실천 항목 + 첫 주 미션 3개가 열려요.</span></p>'
     + '</div></section>';
 
-  // ⑦ viral bar
+  // ⑦ 1명 공유 해금 (친구 1명 = 잠긴 1칸 무료 오픈)
   html += '<section class="rsec dark" id="viralSec"><div class="wrap"><div class="viral" id="viralBar">' + viralInner() + '</div></div></section>';
 
   // ⑧ paywall — 잠금 해제 카드 (결제 CHECKOUT_URL 버튼은 여기서만)
@@ -1120,7 +1133,7 @@ function renderResult(R){
   bindResult();
 }
 
-/* ==================== 바이럴 해금 바 ==================== */
+/* ==================== 1명 공유 → 잠긴 1칸(WORST 3) 무료 오픈 ==================== */
 function myRefId(){
   try {
     var id = localStorage.getItem('fyop_ref_id');
@@ -1132,63 +1145,87 @@ function myRefId(){
     return id;
   } catch(e){ return 'guest'; }
 }
-function getRefCount(){
-  try { return clamp(parseInt(localStorage.getItem('fyop_ref_count')||'0',10)||0, 0, 10); } catch(e){ return 0; }
-}
-function setRefCount(n){ try { localStorage.setItem('fyop_ref_count', String(clamp(n,0,10))); } catch(e){} }
 function inviteLink(){ return QBASE + '?ref=' + encodeURIComponent(myRefId()); }
+function isShareUnlocked(){
+  try { return localStorage.getItem(SHARE_UNLOCK_KEY) === '1'; } catch(e){ return false; }
+}
+function setShareUnlocked(v){
+  try { if(v) localStorage.setItem(SHARE_UNLOCK_KEY, '1'); else localStorage.removeItem(SHARE_UNLOCK_KEY); } catch(e){}
+}
+function shareUrl(){
+  if(R){ var rl = resultLink(); if(rl) return rl; }
+  return inviteLink();
+}
+function applyUnlockUI(){
+  var ww = $('worstWrap');
+  if(ww){
+    ww.classList.add('unlocked');
+    var list = $('worstList'); if(list) list.setAttribute('aria-hidden', 'false');
+    var lk = $('worstLock'); if(lk) lk.hidden = true;
+    var dn = $('worstDone'); if(dn) dn.hidden = false;
+  }
+  var vb = $('viralBar');
+  if(vb){ vb.innerHTML = viralInner(); }
+}
+function handleShareUnlock(mode){
+  mode = mode || 'share';
+  var was = isShareUnlocked();
+  var url = shareUrl();
+  var txt = shareText(url);
+  if(mode === 'link'){
+    copyText(url).then(function(ok){ if(!ok) toast('링크를 길게 눌러 복사해 주세요'); });
+  } else if(mode === 'copy'){
+    copyText(txt).then(function(ok){ if(!ok) toast('공유 문구를 길게 눌러 복사해 주세요'); });
+  } else if(navigator.share){
+    try { navigator.share({ title:'Find Your One Piece — 3분 무료 10축 진단', text:txt, url:url }).catch(function(){}); } catch(e){}
+  } else {
+    copyText(txt).then(function(ok){ if(!ok) toast('공유 문구를 길게 눌러 복사해 주세요'); });
+  }
+  if(!was){
+    setShareUnlocked(true);
+    applyUnlockUI();
+    try { if(window.fbq) fbq('track', 'Share', { content_name:'fyop_share_unlock' }); } catch(e){}
+    var ws = $('worstSec');
+    if(ws && ws.getBoundingClientRect && ws.getBoundingClientRect().top < 0 && ws.scrollIntoView){
+      ws.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+    toast('잠긴 1칸이 열렸어요 — 절대 맞지 않는 커리어 WORST 3 ✓');
+  } else if(mode !== 'share' || !navigator.share){
+    toast(mode === 'link' ? '초대 링크를 복사했어요' : '공유 문구를 복사했어요 — 카톡·인스타에 붙여넣어 보내요');
+  }
+}
 function viralInner(){
-  var c = getRefCount();
-  var pct = Math.round(c/10*100);
-  var ms = [
-    { n:3,  t:'커리어 TOP 5 상세 근거 해금', s:'블러로 잠긴 근거·로드맵이 열려요' },
-    { n:5,  t:'AI 코치 추가 질문 3회 무료', s:'또는 인스타 스토리에 2027 만다라트 업로드' },
-    { n:10, t:'65쪽 풀 리포트 무료 해금', s:'친구 10명과 함께 완성하는 나의 인생 나침반' }
-  ];
-  var h = '';
-  h += '<div class="vk"><b>🔓 자동 바이럴 해금 바</b><span>친구가 참여하면 잠금이 열려요</span></div>';
-  h += '<h3>친구를 태우면,<br>잠금이 하나씩 풀려요.</h3>';
-  h += '<div class="vcount"><b>'+c+'<small> / 10명</small></b><span id="viralPct">'+pct+'%</span></div>';
-  h += '<div class="vbar"><i style="width:'+pct+'%"></i><span class="tick t3"></span><span class="tick t5"></span><span class="tick t10"></span></div>';
-  h += '<ul class="vms">';
-  ms.forEach(function(m){
-    var done = c >= m.n;
-    h += '<li class="'+(done?'done':'')+'"><span class="need">'+m.n+'명</span><div><strong>'+esc(m.t)+'</strong><span>'+esc(m.s)+'</span></div><span class="st">'+(done?'✓':'🔒')+'</span></li>';
-  });
-  h += '</ul>';
-  h += '<div class="vinvite"><code id="inviteCode">'+esc(inviteLink())+'</code></div>';
-  h += '<div class="vbtns"><button class="btn btn-lime btn-sm" type="button" id="btnInvite">초대 링크 복사</button><button class="btn btn-ghost btn-sm" type="button" id="btnInviteShare">공유하기</button></div>';
-  h += '<p class="valt">5명 조건 대신 <button type="button" id="btnStory">2027 만다라트 스토리 공유 문구 복사</button>로도 열려요.</p>';
-  h += '<p class="vfine">지금은 이 브라우저에만 기록돼요.</p>';
-  return h;
+  if(isShareUnlocked()){
+    return '<div class="vk"><b>✓ 공유 해금 완료</b><span>친구 1명 공유 → 잠긴 1칸 열림</span></div>'
+      + '<h3>잠긴 1칸이<br>열렸어요.</h3>'
+      + '<p class="vdesc">위에서 <b>절대 맞지 않는 커리어 WORST 3</b>가 열렸어요. 친구에게 링크를 보내면 친구도 자기 WORST 3를 무료로 받아 가요.</p>'
+      + '<div class="vbtns"><button class="btn btn-lime btn-sm" type="button" id="btnInviteShare" data-share-unlock="share">친구에게 공유하기</button><button class="btn btn-ghost btn-sm" type="button" id="btnInvite" data-share-unlock="link">내 링크 복사</button></div>'
+      + '<div class="vinvite"><code id="inviteCode">' + esc(shareUrl()) + '</code></div>'
+      + '<p class="vdesc vnext">전체 <b>10축 65쪽 리포트 · 커리어 TOP 3 상세 근거 · 2027 만다라트 64칸</b>은 아래에서 — 선착순 얼리버드 <b>9,900원</b>.</p>'
+      + '<button class="btn btn-ghost btn-sm btn-block" type="button" data-goto="paywall">65쪽 풀 리포트 보기 ↓</button>';
+  }
+  return '<div class="vk"><b>🔓 1명 공유 해금</b><span>친구 1명 = 잠긴 1칸</span></div>'
+    + '<h3>친구 1명에게<br>공유하면,<br>잠긴 1칸이 열려요.</h3>'
+    + '<p class="vdesc">위에서 흐림 처리된 <b>절대 맞지 않는 커리어 WORST 3</b> — 맛보기가 아니라 공유 이벤트예요. 공유하고 돌아오면 바로 열리고, 이 브라우저에 저장돼요.</p>'
+    + '<div class="vsteps">'
+    + '<div><b>01</b><span>친구 <strong>1명</strong>에게 내 진단 결과 링크 공유</span></div>'
+    + '<div><b>02</b><span>잠긴 1칸 <strong>WORST 3 무료 오픈</strong></span></div>'
+    + '<div><b>03</b><span>전체 <strong>65쪽 리포트</strong>는 선착순 얼리버드 <strong>9,900원</strong></span></div>'
+    + '</div>'
+    + '<button class="btn btn-lime btn-big btn-block" type="button" id="btnShareUnlockBig" data-share-unlock="share">친구 1명에게 공유하고 무료로 열기</button>'
+    + '<div class="vbtns"><button class="btn btn-ghost btn-sm" type="button" id="btnShareCopy" data-share-unlock="copy">공유 문구 복사</button><button class="btn btn-ghost btn-sm" type="button" id="btnShareLink" data-share-unlock="link">링크만 복사</button></div>'
+    + '<p class="vfine">해금 상태는 이 브라우저에 저장돼요. 친구가 링크를 열고 3분 진단을 하면 친구도 자기 WORST 3를 무료로 받아 가요.</p>';
 }
-function bindViral(){
-  var root = $('viralBar'); if(!root) return;
-  var bi = $('btnInvite');
-  if(bi) bi.addEventListener('click', function(){
-    copyText(inviteLink()).then(function(ok){ toast(ok ? '초대 링크를 복사했어요' : '링크를 길게 눌러 복사해 주세요'); });
-  });
-  var bs = $('btnInviteShare');
-  if(bs) bs.addEventListener('click', function(){
-    var txt = shareText();
-    if(navigator.share){ navigator.share({ title:'Find Your One Piece — 3분 무료 10축 진단', text:txt, url:inviteLink() }).catch(function(){}); return; }
-    copyText(txt).then(function(ok){ toast(ok ? '공유 문구를 복사했어요' : '복사에 실패했어요'); });
-  });
-  var bst = $('btnStory');
-  if(bst) bst.addEventListener('click', function(){
-    var txt = '2027 만다라트 — 「'+ (R && R.mandala ? R.mandala.noun : '나의 항해') +'」 3분 무료 10축 진단으로 뽑았어. 너도 해봐 → ' + inviteLink();
-    copyText(txt).then(function(ok){ toast(ok ? '스토리 공유 문구를 복사했어요' : '복사에 실패했어요'); });
-  });
-}
-function shareText(){
-  if(!R) return 'Find Your One Piece — 3분 무료 10축 진단 → ' + inviteLink();
+function shareText(url){
+  url = url || inviteLink();
+  if(!R) return 'Find Your One Piece — 3분 무료 10축 진단 → ' + url;
   var s = R.summary;
   return '🧭 내 3분 무료 10축 진단 결과\n'
     + '• 사주 ' + s.a + ' · 별자리 ' + s.z + ' · 생명수 ' + s.n + '\n'
     + '• MBTI ' + s.m + ' · 에니어그램 ' + s.e + ' · Holland ' + s.h + '\n'
     + '• 휴먼디자인 ' + s.hd + '(간이) · 애착 ' + s.at + '\n'
     + '• 원피스 「' + s.t + '」 · 커리어 TOP1 ' + s.c + '\n'
-    + '3분이면 너도 무료로 → ' + inviteLink();
+    + '3분이면 너도 무료로 → ' + url;
 }
 
 /* ==================== ?result= 인코딩 ==================== */
@@ -1205,21 +1242,18 @@ function resultLink(){
 
 /* ==================== 결과 화면 이벤트 ==================== */
 function bindResult(){
-  bindViral();
-  var bs = $('btnShare');
-  if(bs) bs.addEventListener('click', function(){
-    var txt = shareText() + '\n' + resultLink();
-    if(navigator.share){ navigator.share({ title:'Find Your One Piece — 3분 무료 10축 진단', text:shareText(), url:resultLink() }).catch(function(){}); return; }
-    copyText(txt).then(function(ok){ toast(ok ? '공유 링크를 복사했어요 — 친구에게 붙여넣어 보내요' : '복사에 실패했어요'); });
-  });
-  // 잠금 안내 클릭 → 하단 잠금 해제 카드로 이동 (결제 버튼은 잠금 해제 카드에서만)
-  document.querySelectorAll('#resultBody [data-goto]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var t = document.getElementById(b.getAttribute('data-goto'));
+  // 공유 해금 버튼(data-share-unlock)·잠금 안내(data-goto)는 resultBody 위임으로 처리
+  var bodyEl = $('resultBody');
+  bodyEl.onclick = function(e){
+    var sb = e.target.closest && e.target.closest('[data-share-unlock]');
+    if(sb){ e.preventDefault(); handleShareUnlock(sb.getAttribute('data-share-unlock')); return; }
+    var gb = e.target.closest && e.target.closest('[data-goto]');
+    if(gb){
+      var t = document.getElementById(gb.getAttribute('data-goto'));
       if(t && t.scrollIntoView) t.scrollIntoView({ behavior:'smooth', block:'start' });
       try { if(window.fbq) fbq('track','InitiateCheckout',{ content_name:'quiz_unlock_scroll' }); } catch(e){}
-    });
-  });
+    }
+  };
 }
 
 /* ==================== 예약 모달 (랜딩과 동일 훅) ==================== */
@@ -1435,17 +1469,11 @@ function initIntro(){
         + ' — 원피스 「' + (sh.t||'') + '」 · 커리어 TOP1 ' + (sh.c||'');
     }
   }
-  // 초대(ref) 처리 — 로컬 데모
+  // 친구의 초대 링크(?ref=)로 들어온 경우 안내
   var ref = qs('ref');
   if(ref && ref !== myRefId()){
     $('refNote').hidden = false;
-    try {
-      var key = 'fyop_counted_' + ref;
-      if(!localStorage.getItem(key)){
-        localStorage.setItem(key, '1');
-        setRefCount(getRefCount() + 1);
-      }
-    } catch(e){}
+    $('refNote').textContent = '친구의 초대 링크로 들어왔어요 — 3분 무료 진단으로 너의 10가지 좌표를 확인해 봐. 결과 화면에서 친구 1명에게 공유하면 잠긴 1칸(WORST 3)도 열려요.';
   }
 }
 

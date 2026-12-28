@@ -231,6 +231,23 @@ button{font-family:inherit;color:inherit}
 .wcard p{margin:8px 0 0;font-size:13.8px;font-weight:700;line-height:1.55;color:#3B1D1A}
 .wcard .wev{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0;padding:0;list-style:none}
 .wcard .wev li{font-size:11px;font-weight:800;color:#A53227;border:1px solid rgba(229,72,60,.45);border-radius:999px;padding:3px 8px;background:rgba(255,255,255,.5)}
+/* ④ worst — 1명 공유 해금 (잠긴 1칸) */
+.worstwrap{position:relative;margin:20px 0 0}
+.worstwrap .worst{margin:0}
+.worstwrap:not(.unlocked) .worst{filter:blur(7px);opacity:.5;pointer-events:none;user-select:none}
+.slock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:14px 10px}
+.slock[hidden]{display:none}
+.slock .sl-card{width:100%;max-width:400px;background:#fff;border:1.5px solid rgba(17,17,19,.14);border-radius:22px;padding:20px 16px 14px;text-align:center;box-shadow:0 20px 46px rgba(17,17,19,.18)}
+.slock .sl-ic{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--ink);font-size:20px;line-height:1}
+.slock .sl-t{display:block;margin:10px 0 0;font-size:21px;line-height:1.22;letter-spacing:-.035em;font-weight:900;color:var(--ink)}
+.slock .sl-sub{display:block;margin:8px 0 0;font-size:13px;font-weight:700;line-height:1.5;color:var(--mut-p)}
+.slock .sl-sub b{color:var(--ink);font-weight:900}
+.slock .btn{margin:14px 0 0;width:100%}
+.slock .sl-copy{display:inline-flex;align-items:center;justify-content:center;margin:6px 0 0;min-height:44px;padding:0 12px;background:none;border:0;font-size:13px;font-weight:900;color:var(--cobalt-b);text-decoration:underline;cursor:pointer}
+.slock .sl-fine{margin:2px 0 0;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--mut-p)}
+.sunlocked{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.28);font-size:12.5px;font-weight:700;color:var(--cobalt-b)}
+.sunlocked[hidden]{display:none}
+.sunlocked b{font-weight:900}
 
 /* ⑤ companions */
 .comp{display:flex;flex-direction:column;gap:12px;margin:20px 0 0}
@@ -258,37 +275,26 @@ button{font-family:inherit;color:inherit}
 .mnd-lock{margin:12px 0 0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--mut-p)}
 .mnd-lock b{color:var(--ink)}
 
-/* ⑦ viral unlock bar */
+/* ⑦ 1명 공유 해금 (친구 1명 = 잠긴 1칸 무료 오픈) */
 .viral{background:var(--ink2);border:1.5px solid rgba(110,150,255,.45);border-radius:22px;padding:18px 16px 16px;margin:0}
 .viral .vk{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .viral .vk b{font-size:11.5px;font-weight:900;letter-spacing:.08em;color:var(--lime)}
 .viral .vk span{font-size:12px;font-weight:800;color:var(--mut)}
 .viral h3{margin:10px 0 0;font-size:clamp(22px,5.8vw,30px);line-height:1.16;letter-spacing:-.04em;font-weight:900;color:#fff}
-.vcount{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 0 0}
-.vcount b{font-size:30px;font-weight:900;letter-spacing:-.04em;color:var(--lime);line-height:1}
-.vcount b small{font-size:14px;color:rgba(255,255,255,.6);font-weight:800;letter-spacing:0}
-.vcount span{font-size:12px;font-weight:800;color:var(--mut)}
-.vbar{position:relative;height:10px;background:rgba(255,255,255,.12);border-radius:99px;margin:10px 0 0}
-.vbar i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .4s ease;min-width:4px}
-.vbar .tick{position:absolute;top:-4px;width:2px;height:18px;background:rgba(255,255,255,.35);border-radius:2px}
-.vbar .tick.t3{left:30%}
-.vbar .tick.t5{left:50%}
-.vbar .tick.t10{left:calc(100% - 2px)}
-.vms{list-style:none;margin:16px 0 0;padding:0}
-.vms li{display:grid;grid-template-columns:56px 1fr 24px;gap:10px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}
-.vms li .need{font-size:12.5px;font-weight:900;color:var(--lime);background:rgba(110,150,255,.12);border-radius:10px;padding:6px 0;text-align:center}
-.vms li strong{display:block;font-size:14.5px;font-weight:900;letter-spacing:-.02em;color:#fff;line-height:1.35}
-.vms li span{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.6);line-height:1.4}
-.vms li .st{font-size:16px;text-align:center;opacity:.6}
-.vms li.done .st{opacity:1;color:var(--lime)}
-.vms li.done .need{background:var(--lime);color:var(--ink)}
-.vms li.done strong{color:var(--lime)}
+.viral .vdesc{margin:12px 0 0;font-size:14.5px;font-weight:600;line-height:1.62;color:rgba(255,255,255,.82)}
+.viral .vdesc b{color:#fff;font-weight:900}
+.viral .vdesc.vnext{margin-top:16px}
+.vsteps{display:flex;flex-direction:column;gap:8px;margin:16px 0 0}
+.vsteps div{display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:center;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.vsteps b{display:inline-flex;align-items:center;justify-content:center;height:26px;border-radius:8px;background:rgba(110,150,255,.18);color:var(--lime);font-size:11.5px;font-weight:900}
+.vsteps span{font-size:13.5px;font-weight:700;color:rgba(255,255,255,.86);line-height:1.45}
+.vsteps strong{color:#fff;font-weight:900}
+.viral .btn-big{margin:16px 0 0;width:100%}
+.viral .btn-block.btn-ghost{margin:14px 0 0}
 .vinvite{margin:16px 0 0;display:flex;gap:8px;align-items:center;background:var(--ink);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}
 .vinvite code{flex:1;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:rgba(255,255,255,.8);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .vbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
 .vbtns .btn{min-height:50px;font-size:14.5px;padding:0 10px}
-.valt{margin:12px 0 0;font-size:12.5px;font-weight:700;color:rgba(255,255,255,.7);line-height:1.55}
-.valt button{background:none;border:0;padding:0;color:var(--lime);font-weight:900;font-size:12.5px;text-decoration:underline;cursor:pointer}
 .vfine{margin:12px 0 0;font-size:11.5px;font-weight:600;line-height:1.55;color:var(--mut)}
 
 /* ⑧ paywall */
@@ -363,7 +369,6 @@ body.modal-open{overflow:hidden}
 .card .rk.gray{background:var(--ink);color:var(--cobalt-l)}
 .mnd .c.pv{background:var(--cobalt-b);color:#fff}
 .mnd .c.core{color:var(--cobalt-l);border-color:rgba(110,150,255,.65)}
-.vms li.done .need{background:var(--cobalt-b);color:#fff}
 .pay .ladder li.now{background:var(--cobalt-b);color:#fff;border-color:var(--cobalt-b)}
 #toast{background:var(--cobalt-b);color:#fff}
 .skip{background:var(--cobalt-b);color:#fff}
