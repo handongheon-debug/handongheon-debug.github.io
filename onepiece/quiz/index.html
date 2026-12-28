@@ -176,6 +176,19 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
+<!-- ==================== 10축 ‘?’ 쉬운 설명 모달 (v9) ==================== -->
+<div class="modal" id="axisModal" role="dialog" aria-modal="true" aria-labelledby="axTitle" hidden>
+  <div class="modal-card axm-card">
+    <button class="modal-x" type="button" id="axClose" aria-label="닫기">✕</button>
+    <p class="kick" id="axKick">10축 쉬운 설명</p>
+    <h3 id="axTitle"></h3>
+    <p class="axm-val" id="axVal"></p>
+    <div class="axm-sec"><b>이 검사는?</b><p id="axWhat"></p></div>
+    <div class="axm-sec"><b>내 결과는?</b><p id="axMine"></p></div>
+    <button class="btn btn-ink btn-block axm-ok" type="button" id="axOk">알겠어요</button>
+  </div>
+</div>
+
 <script src="quiz.js"></script>
 </body>
 </html>

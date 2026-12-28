@@ -483,3 +483,61 @@ body.modal-open{overflow:hidden}
   .rpv-card{flex-basis:90%}
   .pay .rpv > h3{font-size:21px}
 }
+
+/* ============================================================
+   v9 — 10축 쉬운 한국어 카드 · ‘?’ 설명 모달 · 인스타 스토리 카드 · 8장 미리보기
+   ============================================================ */
+.axchips li.axc{position:relative;cursor:pointer}
+.axchips li .ax-q{position:absolute;right:8px;top:8px;width:26px;height:26px;padding:0;border-radius:50%;border:1.5px solid rgba(37,99,235,.55);background:rgba(37,99,235,.08);color:#1E40AF;font-size:14px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.axchips li .ax-q:active{background:#2563EB;color:#fff;border-color:#2563EB}
+.axchips li span.e1{display:block;margin-top:5px;font-size:12px;font-weight:800;color:#1A1A1E;line-height:1.4;letter-spacing:-.02em}
+.axchips li span.e2{display:block;margin-top:2px;font-size:10.5px;font-weight:600;color:var(--mut-p);line-height:1.42;letter-spacing:-.01em}
+.axhint{margin:10px 0 0;font-size:11.5px;font-weight:700;color:var(--mut-p);display:flex;align-items:center;gap:6px}
+.axhint span{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(37,99,235,.55);color:#1E40AF;font-size:11px;font-weight:900;flex:none}
+
+/* 10축 ‘?’ 설명 모달 */
+.axm-card .kick{margin:0;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--cobalt-b)}
+.axm-card h3{padding-right:44px}
+.axm-val{display:inline-block;margin:10px 0 0;padding:5px 12px;border-radius:10px;background:var(--cobalt-b);color:#fff;font-size:15px;font-weight:900;letter-spacing:-.02em}
+.axm-sec{margin:16px 0 0}
+.axm-sec b{display:inline-block;font-size:11.5px;font-weight:900;letter-spacing:.06em;color:var(--cobalt-b)}
+.axm-sec p{margin:5px 0 0;font-size:15px;font-weight:600;line-height:1.65;color:#22232A;word-break:keep-all}
+.axm-ok{margin-top:20px}
+
+/* 인스타 스토리 카드 (1080×1920) */
+.storysec{padding-top:10px;padding-bottom:44px}
+.storybox{background:var(--ink2);border:1.5px solid rgba(110,150,255,.5);border-radius:24px;padding:22px 18px 20px;box-shadow:0 26px 50px rgba(0,0,0,.35)}
+.storybox .h2{margin-top:10px;font-size:clamp(25px,6.8vw,40px)}
+.story-lead{margin:12px 0 0;font-size:14.5px;font-weight:700;line-height:1.6;color:rgba(255,255,255,.84)}
+.story-lead b{color:#fff;font-weight:900}
+.story-frame{margin:16px 0 0;display:flex;justify-content:center}
+.story-frame canvas{width:100%;max-width:300px;height:auto;border-radius:18px;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.55);background:#111113;display:block}
+.story-btns{margin:16px 0 0;display:flex;flex-direction:column;gap:8px}
+.story-btns .btn{width:100%}
+.story-btns .btn-ghost{min-height:52px;font-size:15.5px}
+.story-guide{margin:12px 0 0;font-size:12.5px;font-weight:700;line-height:1.55;color:rgba(255,255,255,.8);text-align:center}
+.story-guide b{color:var(--lime);font-weight:900}
+
+/* 65쪽 미리보기 신규 카드 5~8 */
+.rpv-card .rc-bl{filter:blur(4.2px);opacity:.8;user-select:none;-webkit-user-select:none}
+.rc-warn{margin:10px 0 0;padding:10px 11px;border-radius:12px;background:#fff;border:1px solid rgba(22,24,29,.10);border-left:3px solid #E5483C}
+.rc-warn-k{display:block;font-size:9px;font-weight:900;letter-spacing:.08em;color:#E5483C}
+.rc-warn-t{display:block;margin:5px 0 0;font-size:13px;font-weight:900;line-height:1.4;letter-spacing:-.03em;color:#16181D}
+.rc-mnd{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;margin:10px 0 0;background:#111113;padding:4px;border-radius:12px}
+.rc-mnd .c{aspect-ratio:1/1;border-radius:2px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:6.3px;font-weight:800;line-height:1.12;letter-spacing:-.04em;padding:1px;overflow:hidden;background:#fff;color:#16181D}
+.rc-mnd .c.pv{background:#2563EB;color:#fff;font-weight:900}
+.rc-mnd .c.core{background:#111113;color:#6E96FF;font-weight:900;border:1px solid rgba(110,150,255,.7)}
+.rc-mnd .c.op{background:#fff;color:#16181D;border:1px solid rgba(22,24,29,.12)}
+.rc-mnd .c.blur{background:#DADAD2;color:transparent;position:relative}
+.rc-mnd .c.blur::after{content:"";position:absolute;inset:22%;border-radius:2px;background:rgba(17,17,19,.2);filter:blur(1.3px)}
+.rc-letter{position:relative;margin:10px 0 0;padding:12px 12px 4px;border-radius:12px;background:#fff;border:1px solid rgba(22,24,29,.10);overflow:hidden}
+.rc-letter-k{display:block;margin:0;font-size:9px;font-weight:900;letter-spacing:.06em;color:#0047AB}
+.rc-letter-t{margin:4px 0 10px;font-size:12.5px;font-weight:700;line-height:1.55;letter-spacing:-.02em;color:#22232A;word-break:keep-all}
+.rc-letter-t:last-of-type{margin-bottom:28px}
+.rc-letter-fade{position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.97) 82%);pointer-events:none}
+.rc-letter-from{margin:8px 0 0;font-size:10.5px;font-weight:800;color:#6B6E78}
+.pay .rpv-quote{margin:20px 0 0;padding:14px 14px 12px;border-radius:16px;background:rgba(110,150,255,.08);border:1px solid rgba(110,150,255,.4);border-left:4px solid var(--cobalt-l)}
+.pay .rpv-quote .rq-k{margin:0;font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--lime)}
+.pay .rpv-quote .rq-line{margin:8px 0 0;font-size:13.5px;font-weight:700;line-height:1.6;letter-spacing:-.01em;color:rgba(255,255,255,.92);word-break:keep-all}
+.pay .rpv-quote .rq-line:first-of-type{margin-top:10px}
+.pay .rpv-quote .rq-src{margin:8px 0 0;font-size:11px;font-weight:700;color:var(--mut)}

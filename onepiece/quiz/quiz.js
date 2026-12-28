@@ -694,6 +694,80 @@ var REL = [[0,0],[0,1],[0,2],[1,0],[1,2],[2,0],[2,1],[2,2]];
 var ONE_NOUN = { R:'손으로 만드는 장인', I:'깊이 파는 해독자', A:'이야기의 번역가', S:'사람을 잇는 안내자', E:'판을 여는 개척자', C:'기준을 세우는 설계자' };
 var ONE_PREFIX = ['새로 심는','바람을 타는','불을 밝히는','불을 지키는','산처럼 서는','밭을 가꾸는','칼을 다듬는','보석을 다듬는','물길을 트는','이슬처럼 스며드는'];
 
+/* ==================== 10축 쉬운 한국어 해설 (v9) ==================== */
+var STEM_EASY = [
+  '큰 나무처럼 곧게 자라 그늘이 되는',
+  '풀과 덩굴처럼 바람을 타고 멀리 뻗는',
+  '해처럼 가까이서 환하고 데워 주는',
+  '등불처럼 좁지만 오래 밝히는',
+  '산처럼 쉽게 움직이지 않고 든든한',
+  '밭처럼 매일 가꿔 열매를 남기는',
+  '칼처럼 결단하고 베어 내는',
+  '보석처럼 다듬을수록 값이 오르는',
+  '큰물처럼 넓게 흐르고 낮은 곳으로 가는',
+  '이슬처럼 조용히 스며 모든 것을 적시는'
+];
+var SIPSIN_EASY = {
+  '비견':'나와 같은 기운 — 동료·경쟁의 해',
+  '겁재':'나를 뺏는 기운 — 경쟁·지출의 해',
+  '식신':'재주를 펴는 해',
+  '상관':'표현하고 도전하는 해',
+  '편재':'기회와 활동이 크게 열리는 해',
+  '정재':'성실한 소득이 쌓이는 해',
+  '편관':'압박과 도전이 오는 해',
+  '정관':'직함과 책임이 생기는 해',
+  '편인':'공부와 영감이 트이는 해',
+  '정인':'배움과 후원을 받는 해'
+};
+var ZOD_MOD_EASY = { '활동':'먼저 움직이는 활동형', '고정':'끝까지 지키는 고정형', '변동':'상황에 맞춰 바꾸는 변동형' };
+var NUM_EASY = {
+  1:'새로운 판을 여는 개척자', 2:'사이를 잇는 중재자', 3:'드러내야 살아나는 표현자',
+  4:'판을 탄탄히 짜는 설계자', 5:'멈추면 시드는 자유인', 6:'곁을 챙기는 수호자',
+  7:'혼자 파고드는 해독자', 8:'판을 키우는 성취자', 9:'끝내고 비우는 완성자'
+};
+var PYE_EASY = {
+  1:'새로 시작하는 해', 2:'관계와 협력의 해', 3:'표현과 확산의 해',
+  4:'기초를 다지는 해', 5:'변화와 이동의 해', 6:'책임과 돌봄의 해',
+  7:'탐구와 성찰의 해', 8:'성취와 결실의 해', 9:'정리와 완성의 해'
+};
+var MBTI_TOKEN = { E:'함께 충전', I:'혼자 충전', N:'큰 그림', S:'현실 감각', T:'논리', F:'마음', J:'계획', P:'즉흥' };
+var MBTI_LONG = {
+  E:'사람들과 함께할 때 에너지가 차올라요', I:'혼자만의 시간에 에너지를 채워요',
+  N:'눈앞의 사실보다 큰 그림과 가능성을 봐요', S:'경험과 사실을 꼼꼼히 챙겨요',
+  T:'논리와 원칙으로 결정해요', F:'마음과 관계를 먼저 살펴 결정해요',
+  J:'계획을 세우고 미리 정리해 둘 때 편해요', P:'즉흥적으로 상황에 맞춰 움직일 때 살아나요'
+};
+var ENNE_EASY = {
+  1:'바르고 흠 없는 완벽주의자', 2:'누군가에게 꼭 필요한 조력자', 3:'이뤄서 인정받는 성취자',
+  4:'깊이 있는 개성파(독창·분석)', 5:'파고들어 이해하는 탐구자', 6:'믿을 곳을 지키는 수호자',
+  7:'재미와 가능성을 좇는 열정가', 8:'판을 지키는 도전자', 9:'갈등을 잠재우는 평화주의자'
+};
+var DISC_EASY = {
+  D:'결론부터 밀어붙이는 주도형', I:'사람과 분위기로 움직이는 사교형',
+  S:'차분하고 꾸준한 안정형', C:'근거와 정확함을 따지는 신중형'
+};
+var HOLLAND_EASY_SHORT = { R:'현장실전', I:'탐구', A:'예술', S:'사람돌봄', E:'추진설득', C:'정리기준' };
+var HD_EASY = {
+  '제너레이터':'좋아할 때 지치지 않는 실행가',
+  '매니페스팅 제너레이터':'좋아하면 바로 달려드는 실행가',
+  '매니페스터':'생각나면 밀어붙이는 추진가',
+  '프로젝터':'사람과 흐름을 읽는 안내자',
+  '리플렉터':'분위기를 비추는 관찰자'
+};
+var HD_AUTH_SHORT = {
+  '감정 권위':'감정이 가라앉은 뒤 결정', '성사(천골) 권위':'배의 느낌으로 결정', '비장 권위':'직감으로 결정',
+  '자아(심장) 권위':'마음 가는 방향으로 결정', '자아 투영(G) 권위':'말로 꺼내며 확인', '정신(환경) 권위':'환경·사람 곁에서 결정'
+};
+var HD_AUTH_EASY = {
+  '감정 권위':'감정의 파고가 지나간 뒤에 결정하는', '성사(천골) 권위':'배에서 올라오는 ‘좋아/싫어’ 느낌으로 결정하는',
+  '비장 권위':'순간의 직감으로 결정하는', '자아(심장) 권위':'마음이 가는 방향으로 결정하는',
+  '자아 투영(G) 권위':'말로 꺼내 보며 방향을 확인하는', '정신(환경) 권위':'좋은 환경과 사람 곁에서 결정하는'
+};
+var ATT_CARD = {
+  secure:'편안하게 가까워지는 사람', anxious:'답이 늦으면 마음이 조마조마한 사람', avoidant:'가까워지면 혼자만의 공간이 필요한 사람'
+};
+var ATT_EASY_SHORT = { secure:'연락이 없어도 나를 의심하지 않아요', anxious:'답장이 늦으면 혼자 시나리오를 써요', avoidant:'힘든 건 말하지 않고 혼자 삭여요' };
+
 /* ==================== 계산 ==================== */
 function computeResult(birth, answers){
   // --- 사주
@@ -906,18 +980,93 @@ function computeResult(birth, answers){
   var pillarsArr = pillarNames.map(function(name, i){ return { name:name, items:ITEM_POOLS[i] }; });
   var mandala = { onePiece:onePiece, noun:oneNoun, prefix:ONE_PREFIX[ds], pillars:pillarsArr };
 
-  // --- 10축 chips
+  // --- 10축 chips (v9 — 쉬운 한국어 번역 e1·e2 + ‘?’ 설명 모달 what·mine)
+  var mbArr = mbti.split('');
+  var bigMap = { O:big5.O, C:big5.C, E:big5.E, A:big5.A, N:big5.N };
+  var bigTopK = 'O', bigLowK = 'O';
+  ['O','C','E','A','N'].forEach(function(k){ if(bigMap[k] > bigMap[bigTopK]) bigTopK = k; if(bigMap[k] < bigMap[bigLowK]) bigLowK = k; });
+  var bigName = { O:'호기심', C:'성실', E:'외향성', A:'친화성', N:'예민함' };
+  var bigHi = { O:'새로운 것에 크게 끌리는', C:'한번 시작한 건 끝까지 해내는', E:'사람과 어울릴 때 기운이 나는', A:'남의 마음을 잘 맞춰 주는', N:'걱정과 감정의 파고가 큰' };
+  var bigLo = { O:'익숙한 것을 편안해하는', C:'상황에 따라 유연하게 바꾸는', E:'혼자만의 시간이 필요한', A:'할 말은 솔직하게 하는', N:'마음이 비교적 평온한' };
+  var enneEasy = ENNE_EASY[eType];
+  if(eType === 4) enneEasy = '깊이 있는 개성파(독창·' + (wing === 5 ? '분석' : '표현') + ')';
+  var hEasy = hKeys.slice(0,3).map(function(k){ return HOLLAND_EASY_SHORT[k]; }).join('·') + '형';
+  var hNameStr = hKeys.slice(0,3).map(function(k){ return k + ' ' + HOLLAND[k].name; }).join(' · ');
+  var hVerbStr = hKeys.slice(0,3).map(function(k){ return HOLLAND[k].verb; }).join(' → ');
+  var hdEasy = HD_EASY[hd.type] || '타고난 에너지로 움직이는 사람';
+  var hdAuthShort = HD_AUTH_SHORT[hd.authority] || hd.authority;
+  var hdAuthLong = HD_AUTH_EASY[hd.authority] || hd.authority;
   var chips = [
-    { k:'① 사주·오행', v:stemHan+' · '+(saju.yang?'양':'음'), s:'일간 '+stemKo+' · '+saju.maxEl+' '+ec[maxElI]+' · 2027 '+sipsin2027 },
-    { k:'② 별자리', v:zod.n+' · '+zod.el, s:zod.mod+' · '+zod.k },
-    { k:'③ 수비학', v:'생명수 '+num.life, s:NUM[num.life].t+' · 2027 개인년 '+num.pyear },
-    { k:'④ MBTI', v:mbti, s:MBTI[mbti].nick },
-    { k:'⑤ 에니어그램', v:enne.code, s:enne.name+' · '+enne.motive },
-    { k:'⑥ Big5', v:'O'+big5.O+' C'+big5.C, s:'E'+big5.E+' A'+big5.A+' N'+big5.N },
-    { k:'⑦ DiSC', v:discCode, s:DISC[discPrimary].name + (discCode.length>1 ? ' · '+DISC[discSecondary].name : '') },
-    { k:'⑧ Holland', v:hCode, s:hKeys.slice(0,3).map(function(k){ return HOLLAND[k].short; }).join(' · ') },
-    { k:'⑨ 휴먼디자인', v:hd.type, s:hd.profile+' · '+hd.authority+' · 간이' },
-    { k:'⑩ 애착유형', v:ATTACH[att].name, s:ATTACH[att].short }
+    { k:'① 사주·오행', v:stemHan+' · '+(saju.yang?'양':'음'),
+      e1:'타고난 기질 · '+STEM_IMG[ds]+' 같은 사람',
+      e2:'가장 많은 기운 '+saju.maxEl+' '+ec[maxElI]+'개 · 2027 '+sipsin2027,
+      t:'① 사주·오행 — 태어난 날의 기운',
+      what:'태어난 연·월·일·시를 음양오행(목·화·토·금·수)으로 풀어 타고난 기질과 기운의 흐름을 보는 동양의 전통 상담법이에요.',
+      mine:'내 일간은 '+stemHan+'('+stemKo+EL_KO[elIdx]+') — '+STEM_EASY[ds]+' 기질이에요. 가장 많은 기운은 '+saju.maxEl+' '+ec[maxElI]+'개, 2027년(정미년)은 '+sipsin2027+' — '+SIPSIN_EASY[sipsin2027]+'예요.'
+    },
+    { k:'② 별자리', v:zod.n+' · '+zod.el,
+      e1:'별자리 성향 · '+zod.line,
+      e2:ZOD_MOD_EASY[zod.mod]+' · '+zod.k,
+      t:'② 별자리 — 태어난 계절의 성향',
+      what:'태어난 월·일에 해가 놓인 별자리(12개)로 기본 성향을 보는 서양의 고전 점성술이에요.',
+      mine:zod.n+'('+zod.el+') — '+zod.line+'. '+ZOD_MOD_EASY[zod.mod]+', 키워드는 '+zod.k+'.'
+    },
+    { k:'③ 수비학', v:'생명수 '+num.life,
+      e1:'숫자 성향 · '+NUM_EASY[num.life],
+      e2:'2027 개인년 '+num.pyear+' · '+PYE_EASY[num.pyear],
+      t:'③ 수비학 — 생년월일 숫자의 성향',
+      what:'생년월일의 숫자를 한 자리가 될 때까지 더해 1~9의 생명수로 타고난 성향을 보는 서양의 수비학이에요.',
+      mine:'내 생명수는 '+num.life+' — '+NUM_EASY[num.life]+'예요. 2027년은 개인년 '+num.pyear+' — '+PYE_EASY[num.pyear]+'예요.'
+    },
+    { k:'④ MBTI', v:mbti,
+      e1:'성격 유형 · '+MBTI[mbti].nick,
+      e2:mbArr.map(function(k){ return MBTI_TOKEN[k]; }).join(' · '),
+      t:'④ MBTI — 16가지 성격 유형',
+      what:'에너지가 차오르는 방식(E·I), 보는 눈(N·S), 결정 기준(T·F), 생활 방식(J·P) — 4가지 선호를 조합한 16가지 성격 유형이에요.',
+      mine:mbti+' — '+MBTI[mbti].nick+'. '+mbArr.map(function(k){ return MBTI_LONG[k]; }).join('. ')+'.'
+    },
+    { k:'⑤ 에니어그램', v:enne.code,
+      e1:'내면 동기 · '+enneEasy,
+      e2:'핵심 바람 · '+enne.motive,
+      t:'⑤ 에니어그램 — 내면의 동기',
+      what:'겉성격이 아니라 “무엇이 나를 움직이는가(내면 동기)”를 9가지로 나눈 성격 검사예요. '+eType+'번은 “'+enne.motive+'”을 좇는 유형이에요.',
+      mine:enne.code+' — '+enneEasy+'. 핵심 바람은 “'+enne.motive+'”, 날개 '+wing+'('+ENNE[wing].name+')이 살짝 섞여 있어요.'
+    },
+    { k:'⑥ Big5', v:'O'+big5.O+' C'+big5.C,
+      e1:'성격 5요인 · 호기심 '+big5.O+' / 성실 '+big5.C,
+      e2:'외향성 '+big5.E+' · 친화성 '+big5.A+' · 예민함 '+big5.N,
+      t:'⑥ Big5 — 성격 5요인',
+      what:'성격을 5가지 큰 축(호기심·성실·외향·친화·예민)으로 0~100점을 매기는, 세계에서 가장 많이 쓰이는 성격 검사예요. 12문항 답에서 도출한 추정치예요.',
+      mine:'호기심 '+big5.O+' · 성실 '+big5.C+' · 외향성 '+big5.E+' · 친화성 '+big5.A+' · 예민함 '+big5.N+'. 가장 높은 축은 “'+bigName[bigTopK]+' '+bigMap[bigTopK]+'” — '+bigHi[bigTopK]+' 편, 가장 낮은 축은 “'+bigName[bigLowK]+' '+bigMap[bigLowK]+'” — '+bigLo[bigLowK]+' 편이에요.'
+    },
+    { k:'⑦ DiSC', v:discCode,
+      e1:'업무 스타일 · '+DISC_EASY[discPrimary],
+      e2:discCode.length>1 ? '2순위 · '+DISC_EASY[discSecondary] : 'D 주도 · I 사교 · S 안정 · C 신중 중 1순위',
+      t:'⑦ DiSC — 일하는 스타일',
+      what:'일하거나 갈등을 다룰 때의 행동 스타일을 주도(D)·사교(I)·안정(S)·신중(C) 4가지로 나눈 검사예요.',
+      mine:discCode+' — 1순위 '+DISC[discPrimary].name+'('+DISC_EASY[discPrimary]+')'+(discCode.length>1 ? ', 2순위 '+DISC[discSecondary].name+'('+DISC_EASY[discSecondary]+')' : ', 다른 기질은 크게 드러나지 않아요')+'.'
+    },
+    { k:'⑧ Holland', v:hCode,
+      e1:'직업 흥미 검사 · '+hEasy,
+      e2:hNameStr,
+      t:'⑧ Holland — 직업 흥미',
+      what:'어떤 일에 흥미를 느끼는지를 6가지(손으로 만들기 R · 탐구 I · 예술 A · 사람 돌보기 S · 설득 E · 정리 C)로 보는 직업 흥미 검사예요.',
+      mine:hCode+' — '+hNameStr+'. '+hVerbStr+' 순서로 끌려요.'
+    },
+    { k:'⑨ 휴먼디자인', v:hd.type,
+      e1:'에너지 타입 · '+hdEasy,
+      e2:'프로파일 '+hd.profile+' · '+hdAuthShort+' · 간이',
+      t:'⑨ 휴먼디자인 — 타고난 에너지 사용법',
+      what:'태어난 순간의 행성 위치로 “내 에너지를 어떻게 쓰고, 무엇으로 결정해야 하는지”를 알려 주는 검사예요. 지금은 생년월일시만으로 계산한 간이 버전이에요.',
+      mine:hd.type+' — '+hdEasy+'. 좋은 흐름은 “'+hd.strategy+'”, 마음이 편해지는 신호는 “'+hd.sig+'”이에요. 프로파일 '+hd.profile+' · '+hdAuthLong+' 쪽이에요.'
+    },
+    { k:'⑩ 애착유형', v:ATTACH[att].name,
+      e1:'관계 스타일 · '+ATT_CARD[att],
+      e2:ATTACH[att].name+' · '+ATT_EASY_SHORT[att],
+      t:'⑩ 애착유형 — 가까운 관계의 거리 두기',
+      what:'어린 시절 부모와의 관계에서 굳어진 “가까운 사람과의 거리를 두는 방식”을 안정·불안·회피 3가지로 보는 심리학 이론이에요.',
+      mine:ATTACH[att].name+' — '+ATTACH[att].line
+    }
   ];
 
   var summary = {
@@ -1083,6 +1232,35 @@ function miniRadarSVG(vals){
   return out;
 }
 
+/* ⑧ 9×9 만다라트 목업 (샘플 ‘서연’) */
+function rpvMandalaHTML(){
+  var pillars = PILLAR_SETS.content;
+  var OPEN = [[0,0],[0,1],[1,3],[2,0],[3,4],[4,2],[5,0],[6,5],[7,7]];
+  var cells = {}, i, j, o;
+  for(i = 0; i < 8; i++){
+    var br = BLOCK_POS[i][0], bc = BLOCK_POS[i][1];
+    cells[(br+1)+','+(bc+1)] = { t:pillars[i], cls:'pv' };
+    for(j = 0; j < 8; j++){
+      var lr = REL[j][0], lc = REL[j][1];
+      var isOpen = false;
+      for(o = 0; o < OPEN.length; o++){ if(OPEN[o][0] === i && OPEN[o][1] === j){ isOpen = true; break; } }
+      cells[(br+lr)+','+(bc+lc)] = { t:ITEM_POOLS[i][j], cls:isOpen ? 'op' : 'blur' };
+    }
+    cells[(3+br/3)+','+(3+bc/3)] = { t:pillars[i], cls:'pv' };
+  }
+  var h = '<div class="rc-mnd" role="img" aria-label="예시 — 2027 9×9 만다라트 64칸 미리보기. 가운데 목표와 8개 영역, 샘플 몇 칸만 열려 있어요.">';
+  for(var r = 0; r < 9; r++){
+    for(var c = 0; c < 9; c++){
+      if(r === 4 && c === 4){ h += '<div class="c core">이야기의<br>번역가</div>'; continue; }
+      var cell = cells[r+','+c];
+      if(!cell){ h += '<div class="c"></div>'; continue; }
+      h += '<div class="c ' + cell.cls + '">' + esc(cell.t) + '</div>';
+    }
+  }
+  h += '</div>';
+  return h;
+}
+
 function reportPreviewHTML(){
   var months = ['1','2','3','4','5','6','7','8','9','10','11','12'];
   var mHtml = months.map(function(m, i){
@@ -1143,9 +1321,273 @@ function reportPreviewHTML(){
     + '</ol>'
     + '<p class="rc-cap">+ OPEN p.01–04 (표지·목차·결론부터) · 별첨 A 9×9 만다라트</p>'
     + '</article>'
+    + '<article class="rpv-card">'
+    + '<div class="rc-top"><span>PART 02 · 북극성</span><span class="rc-pg">p.24–27 <em>예시</em></span></div>'
+    + '<h4 class="rc-t">내 돈 그릇 &amp; 새는 구멍 분석</h4>'
+    + '<ul class="rc-stats">'
+    + '<li><b>수입 구조 유형</b><span>한 우물형 · 문 1개</span></li>'
+    + '<li><b>돈 터지는 달</b><span>3월 · 7월 · 11월</span></li>'
+    + '<li><b>자주 새는 지출</b><span>사람·모임 · 월 18만 원</span></li>'
+    + '<li><b>연간 저축 여력</b><span>월 42만 원</span></li>'
+    + '</ul>'
+    + '<ul class="rc-blurlist">'
+    + '<li><b>수입 구조 유형 — 왜 ‘한 우물’이 답인가</b><span>몸으로 버는 돈보다 이름값·제안으로 들어오는 문 하나가 더 크게 열려요</span></li>'
+    + '<li><b>돈 터지는 달 — 2027 상·하반기</b><span>3월·7월·11월 계약과 정산이 겹치는 달에 목돈이 들어와요</span></li>'
+    + '<li><b>자주 새는 지출 패턴</b><span>기분이 가라앉을 때 사람·모임에 씀 — 월 18만 원이 조용히 새요</span></li>'
+    + '</ul>'
+    + '<p class="rc-cap">예시 · 흐린 부분은 풀 리포트에서 열려요</p>'
+    + '</article>'
+    + '<article class="rpv-card">'
+    + '<div class="rc-top"><span>PART 03 · 롤모델</span><span class="rc-pg">p.37–39 <em>예시</em></span></div>'
+    + '<h4 class="rc-t">절대 피할 빌런 유형 &amp; 환경 경고장</h4>'
+    + '<div class="rc-warn">'
+    + '<span class="rc-warn-k">⚠ 에너지 빨리는 사람 유형</span>'
+    + '<b class="rc-warn-t rc-bl">‘너밖에 없어’ 한마디로 내 하루를 가져가는 사람</b>'
+    + '</div>'
+    + '<ul class="rc-blurlist">'
+    + '<li><b>버텨야 할 때 — 이 신호가 보이면 머물러도 돼요</b><span>일이 힘들어도 성장이 보이고, 사람이 나를 살려 주고, 돈이 나를 기다려 줄 때</span></li>'
+    + '<li><b>떠나야 할 때 — 이 신호가 보이면 정리</b><span>말이 자꾸 바뀌고, 내 성과가 남의 이름으로 가고, 매일 아침이 무거울 때</span></li>'
+    + '<li><b>떠나는 기준 3줄 — 계약 전에 확인</b><span>① 결정권이 나에게 있나 ② 기록이 남나 ③ 3개월 뒤 내 이름값이 커지나</span></li>'
+    + '</ul>'
+    + '<p class="rc-cap">예시 · 흐린 부분은 풀 리포트에서 열려요</p>'
+    + '</article>'
+    + '<article class="rpv-card rpv-mnd">'
+    + '<div class="rc-top"><span>PART 04 · 만다라트</span><span class="rc-pg">별첨 A <em>예시</em></span></div>'
+    + '<h4 class="rc-t">2027 9×9 만다라트 64칸</h4>'
+    + rpvMandalaHTML()
+    + '<p class="rc-cap">예시 · 샘플 ‘서연’의 만다라트 — 회색 칸 55개는 풀 리포트에서 열려요</p>'
+    + '</article>'
+    + '<article class="rpv-card rpv-letter">'
+    + '<div class="rc-top"><span>PART 04 · 항해</span><span class="rc-pg">p.58–65 <em>예시</em></span></div>'
+    + '<h4 class="rc-t">오늘 밤 10분 · 내일 아침 첫 1시간</h4>'
+    + '<div class="rc-letter">'
+    + '<p class="rc-letter-k">오늘 밤 10분</p>'
+    + '<p class="rc-letter-t">잘한 일 한 줄만 적어 두세요. 내일의 당신이 그걸 읽고 다시 일어섭니다.</p>'
+    + '<p class="rc-letter-k">내일 아침 첫 1시간</p>'
+    + '<p class="rc-letter-t">휴대폰을 보기 전에, 어제 쓴 그 한 줄을 먼저 읽으세요. 당신은 게으른 게 아니라, 어디서부터 손대야 할지 몰랐던 거예요.</p>'
+    + '<div class="rc-letter-fade" aria-hidden="true"></div>'
+    + '</div>'
+    + '<p class="rc-letter-from">— 멘토의 진심 편지 중에서</p>'
+    + '<p class="rc-cap">예시 · 편지 전문은 풀 리포트 p.64–65</p>'
+    + '</article>'
     + '</div>'
     + '<p class="rpv-swipe">← 옆으로 넘겨 보세요 →</p>'
+    + '<div class="rpv-quote" id="reportQuote">'
+    + '<p class="rq-k">실제 리포트 본문 맛보기 (3줄)</p>'
+    + '<p class="rq-line">“당신은 남의 이야기를 듣는 데는 천재지만, 자기 이야기를 꺼내는 데는 겁이 많은 사람입니다.”</p>'
+    + '<p class="rq-line">“사주에 물이 넘치고 MBTI에 F가 붙은 이 조합은 — 남의 감정은 다 읽으면서 정작 자기 주문은 한 번도 넣지 못했습니다.”</p>'
+    + '<p class="rq-line">“2027년 3월, 당신의 가격표가 처음으로 당신을 대신해 말하게 됩니다.”</p>'
+    + '<p class="rq-src">— 65쪽 풀 리포트 본문 예시 (샘플 인물 ‘서연’)</p>'
+    + '</div>'
     + '</div>';
+}
+
+/* ==================== 인스타 스토리 카드 (1080×1920 Canvas) ==================== */
+function storyRoundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function storyWrap(ctx, text, maxW){
+  var words = String(text).split(' ');
+  var lines = [], cur = '';
+  for(var i = 0; i < words.length; i++){
+    var w = words[i];
+    var test = cur ? cur + ' ' + w : w;
+    if(ctx.measureText(test).width <= maxW || !cur){ cur = test; }
+    else { lines.push(cur); cur = w; }
+  }
+  if(cur) lines.push(cur);
+  return lines;
+}
+function drawStoryCard(R){
+  var cv = $('storyCanvas'); if(!cv || !R) return false;
+  var ctx = cv.getContext('2d'); if(!ctx) return false;
+  var W = 1080, H = 1920, PAD = 72, RX = W - PAD;
+  function font(weight, size){ return weight + ' ' + size + 'px Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif'; }
+  function ls(v){ try { ctx.letterSpacing = v; } catch(e){} }
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.textBaseline = 'alphabetic';
+  ctx.textAlign = 'left';
+  ls('0px');
+
+  // 배경 — 딥블랙 + 코발트 글로우 + 고정 시드 그레인
+  ctx.fillStyle = '#111113'; ctx.fillRect(0, 0, W, H);
+  var gl = ctx.createRadialGradient(W - 40, 120, 20, W - 40, 120, 780);
+  gl.addColorStop(0, 'rgba(37,99,235,.40)'); gl.addColorStop(.5, 'rgba(30,64,175,.16)'); gl.addColorStop(1, 'rgba(17,17,19,0)');
+  ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H);
+  var gl2 = ctx.createRadialGradient(40, H - 60, 20, 40, H - 60, 620);
+  gl2.addColorStop(0, 'rgba(37,99,235,.22)'); gl2.addColorStop(1, 'rgba(17,17,19,0)');
+  ctx.fillStyle = gl2; ctx.fillRect(0, 0, W, H);
+  var seed = 7;
+  function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  ctx.fillStyle = 'rgba(255,255,255,.035)';
+  for(var n = 0; n < 700; n++){ ctx.fillRect(Math.floor(rnd() * W), Math.floor(rnd() * H), 2, 2); }
+
+  // 상단 브랜드 바
+  ctx.fillStyle = '#2563EB'; ctx.fillRect(PAD, 84, 22, 22);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = font(900, 28); ls('4px');
+  ctx.fillText('FIND YOUR ONE PIECE', PAD + 38, 108);
+  ctx.textAlign = 'right'; ctx.font = font(700, 25); ls('0px');
+  ctx.fillStyle = '#6E96FF'; ctx.fillText('@find_youronepiece', RX, 108);
+  ctx.textAlign = 'left';
+  ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(PAD, 146); ctx.lineTo(RX, 146); ctx.stroke();
+
+  // 키커
+  ctx.fillStyle = '#6E96FF'; ctx.font = font(900, 27); ls('1.5px');
+  ctx.fillText('3분 무료 10축 진단 · 나의 인생 나침반', PAD, 210);
+
+  // 한 줄 정의
+  ls('3px'); ctx.fillStyle = 'rgba(255,255,255,.52)'; ctx.font = font(900, 23);
+  ctx.fillText('한 줄 정의', PAD, 270);
+  ls('0px');
+  var hook = '“' + R.hook + '”';
+  var fs = 80;
+  ctx.font = font(900, fs);
+  var hl = storyWrap(ctx, hook, RX - PAD);
+  while(hl.length > 3 && fs > 58){ fs -= 6; ctx.font = font(900, fs); hl = storyWrap(ctx, hook, RX - PAD); }
+  var lh = Math.round(fs * 1.18);
+  var hy = 354;
+  ctx.fillStyle = '#F6F6F2';
+  for(var hi2 = 0; hi2 < hl.length; hi2++){ ctx.fillText(hl[hi2], PAD, hy + hi2 * lh); }
+  var hBottom = hy + (hl.length - 1) * lh;
+  ctx.fillStyle = '#6E96FF'; ctx.font = font(900, 30); ls('1px');
+  ctx.fillText('원피스 「' + R.mandala.noun + '」', PAD, hBottom + 56);
+  ls('0px');
+
+  // 8각 레이더
+  ctx.font = font(900, 25); ctx.fillStyle = '#6E96FF';
+  ctx.fillText('8각 결 밸런스', PAD, 650);
+  ctx.font = font(700, 22); ctx.fillStyle = 'rgba(255,255,255,.48)'; ctx.textAlign = 'right';
+  ctx.fillText('10축 교차 확인 · 0–10', RX, 650); ctx.textAlign = 'left';
+  var cx = W / 2, cy = 950, Rr = 196, i;
+  function rpt(i2, k){ var a = (-90 + i2 * 45) * Math.PI / 180; return [cx + Rr * k * Math.cos(a), cy + Rr * k * Math.sin(a)]; }
+  [0.25, 0.5, 0.75, 1].forEach(function(k){
+    ctx.beginPath();
+    for(i = 0; i < 8; i++){ var p = rpt(i, k); if(i === 0) ctx.moveTo(p[0], p[1]); else ctx.lineTo(p[0], p[1]); }
+    ctx.closePath();
+    ctx.strokeStyle = k < 1 ? 'rgba(246,246,242,.10)' : 'rgba(246,246,242,.30)';
+    ctx.lineWidth = k < 1 ? 2 : 3; ctx.stroke();
+  });
+  for(i = 0; i < 8; i++){ var q = rpt(i, 1); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(q[0], q[1]); ctx.strokeStyle = 'rgba(246,246,242,.14)'; ctx.lineWidth = 2; ctx.stroke(); }
+  ctx.beginPath();
+  for(i = 0; i < 8; i++){ var dp = rpt(i, R.radar[i] / 10); if(i === 0) ctx.moveTo(dp[0], dp[1]); else ctx.lineTo(dp[0], dp[1]); }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(37,99,235,.30)'; ctx.fill();
+  ctx.strokeStyle = '#6E96FF'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.stroke();
+  var mx = -1, mn = 99;
+  R.radar.forEach(function(v){ if(v > mx) mx = v; if(v < mn) mn = v; });
+  for(i = 0; i < 8; i++){
+    var dv = R.radar[i], hot = (dv === mx), cold = (dv === mn);
+    var pp = rpt(i, dv / 10);
+    ctx.beginPath(); ctx.arc(pp[0], pp[1], hot ? 12 : (cold ? 10 : 7), 0, Math.PI * 2);
+    ctx.fillStyle = cold ? '#F6F6F2' : '#6E96FF'; ctx.fill();
+    ctx.strokeStyle = '#111113'; ctx.lineWidth = 3; ctx.stroke();
+    var lp = rpt(i, (Rr + 46) / Rr);
+    var a2 = (-90 + i * 45) * Math.PI / 180, cs = Math.cos(a2), sn = Math.sin(a2);
+    ctx.font = font(900, 25);
+    ctx.fillStyle = hot ? '#6E96FF' : (cold ? '#F6F6F2' : 'rgba(246,246,242,.74)');
+    ctx.textAlign = Math.abs(cs) < 0.25 ? 'center' : (cs > 0 ? 'left' : 'right');
+    var dy2 = sn < -0.5 ? -6 : (sn > 0.5 ? 16 : 8);
+    ctx.fillText(RADAR_LABELS[i], lp[0], lp[1] + dy2);
+  }
+  ctx.textAlign = 'left';
+
+  // 3줄 키워드 — 가장 또렷한 결 TOP 3
+  var order = R.radar.map(function(v, idx){ return { i:idx, v:v }; }).sort(function(a, b){ return b.v - a.v; });
+  ctx.fillStyle = '#6E96FF'; ctx.font = font(900, 23); ls('2px');
+  ctx.fillText('3줄 키워드', PAD, 1258);
+  ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.font = font(700, 21); ls('0px');
+  ctx.fillText('가장 또렷한 결 TOP 3', RX, 1258); ctx.textAlign = 'left';
+  for(var k3 = 0; k3 < 3; k3++){
+    var it = order[k3];
+    var by = 1298 + k3 * 72;
+    ctx.fillStyle = '#6E96FF'; ctx.font = font(900, 26);
+    ctx.fillText('0' + (k3 + 1), PAD, by + 44);
+    ctx.fillStyle = '#F6F6F2'; ctx.font = font(900, 40);
+    ctx.fillText(RADAR_LABELS[it.i], PAD + 72, by + 46);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#6E96FF'; ctx.font = font(900, 40);
+    ctx.fillText(it.v.toFixed(1), RX, by + 46); ctx.textAlign = 'left';
+    ctx.strokeStyle = 'rgba(255,255,255,.10)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(PAD, by + 64); ctx.lineTo(RX, by + 64); ctx.stroke();
+  }
+
+  // 10축 요약 한 줄
+  var sumTxt = '사주 ' + R.stemHan + ' · ' + R.zod.n + ' · 생명수 ' + R.num.life + ' · ' + R.mbti + ' · 에니어 ' + R.enne.code + ' · Holland ' + R.holland.code + ' · ' + R.hd.type + ' · ' + R.attName;
+  ctx.font = font(700, 23);
+  var sl = storyWrap(ctx, sumTxt, RX - PAD);
+  if(sl.length > 2) sl = sl.slice(0, 2);
+  ctx.fillStyle = 'rgba(255,255,255,.55)';
+  for(var si = 0; si < sl.length; si++) ctx.fillText(sl[si], PAD, 1556 + si * 30);
+
+  // 하단 CTA 밴드
+  var by0 = 1650, bh = 172;
+  storyRoundRect(ctx, PAD, by0, RX - PAD, bh, 26);
+  var cg = ctx.createLinearGradient(PAD, by0, RX, by0 + bh);
+  cg.addColorStop(0, '#1E40AF'); cg.addColorStop(1, '#2563EB');
+  ctx.fillStyle = cg; ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = font(900, 34);
+  ctx.fillText('3분 무료 10축 진단 → 너도 해봐!', PAD + 34, by0 + 56);
+  ctx.fillStyle = 'rgba(255,255,255,.86)'; ctx.font = font(700, 25);
+  ctx.fillText('handongheon-debug.github.io/onepiece/quiz', PAD + 34, by0 + 100);
+  ctx.fillStyle = 'rgba(255,255,255,.86)'; ctx.font = font(800, 23);
+  ctx.fillText('스토리에 올리고 @find_youronepiece 태그하면 친구도 무료 진단', PAD + 34, by0 + 140);
+
+  // 맨 아래
+  ctx.fillStyle = 'rgba(255,255,255,.34)'; ctx.font = font(700, 20);
+  ctx.fillText('FIND YOUR ONE PIECE — 내 인생의 나침반', PAD, 1874);
+  ctx.textAlign = 'right';
+  ctx.fillText('3분 무료 10축 진단', RX, 1874);
+  ctx.textAlign = 'left';
+  return true;
+}
+function saveStoryCard(){
+  var cv = $('storyCanvas'); if(!cv) return;
+  try {
+    var url = cv.toDataURL('image/png');
+    var a = document.createElement('a');
+    a.href = url; a.download = 'FYOP_story_card_1080x1920.png'; a.rel = 'noopener'; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ if(a.parentNode) a.parentNode.removeChild(a); }, 800);
+    toast('스토리 카드를 저장했어요 — 인스타 스토리에 올려 보세요');
+  } catch(e){
+    toast('저장에 실패했어요 — 미리보기를 길게 눌러 “사진 저장”해 주세요');
+  }
+}
+function shareStoryCard(){
+  var cv = $('storyCanvas'); if(!cv) return;
+  function fallbackSave(msg){
+    saveStoryCard();
+    toast(msg);
+  }
+  function withBlob(cb){
+    if(cv.toBlob){ cv.toBlob(function(b){ cb(b); }, 'image/png'); }
+    else cb(null);
+  }
+  withBlob(function(blob){
+    if(!blob){ fallbackSave('이 브라우저는 이미지 공유가 어려워요 — 미리보기를 길게 눌러 저장해 주세요'); return; }
+    try {
+      var file = new File([blob], 'FYOP_story_card_1080x1920.png', { type:'image/png' });
+      if(navigator.share && navigator.canShare && navigator.canShare({ files:[file] })){
+        navigator.share({
+          files:[file],
+          title:'Find Your One Piece — 내 인생의 나침반',
+          text:'내 3분 무료 10축 진단 결과 · 스토리에 올리고 @find_youronepiece 태그하면 친구도 무료 진단!'
+        }).then(function(){}).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          fallbackSave('공유가 안 돼 이미지를 저장했어요 — 스토리에 올려 주세요');
+        });
+      } else {
+        fallbackSave('이 브라우저는 바로 공유가 어려워요 — 이미지를 저장했으니 스토리에 올려 주세요');
+      }
+    } catch(e){ fallbackSave('이 브라우저는 바로 공유가 어려워요 — 이미지를 저장했으니 스토리에 올려 주세요'); }
+  });
 }
 
 function renderResult(R){
@@ -1162,7 +1604,8 @@ function renderResult(R){
   html += '<section class="rsec paper"><div class="wrap">'
     + '<div class="shead"><span class="no">01</span><h2>10축 요약 — <em>열 개의 렌즈</em></h2></div>'
     + '<p class="rnote">생년월일시 하나로 4축(사주·별자리·수비학·휴먼디자인), 12문항으로 5축(MBTI·Holland·에니어그램·DiSC·애착)을 계산했어요. Big5는 답에서 도출한 추정치예요.</p>'
-    + '<ul class="axchips">' + R.chips.map(function(c){ return '<li><b>'+esc(c.k)+'</b><strong>'+esc(c.v)+'</strong><span>'+esc(c.s)+'</span></li>'; }).join('') + '</ul>'
+    + '<ul class="axchips">' + R.chips.map(function(c, i){ return '<li class="axc" data-axis="'+i+'"><button class="ax-q" type="button" data-axis="'+i+'" aria-label="'+esc(c.k)+' 쉬운 설명 보기">?</button><b>'+esc(c.k)+'</b><strong>'+esc(c.v)+'</strong><span class="e1">'+esc(c.e1)+'</span><span class="e2">'+esc(c.e2)+'</span></li>'; }).join('') + '</ul>'
+    + '<p class="axhint"><span>?</span> 카드를 누르면 검사 설명을 쉽게 풀어드려요</p>'
     + '<div class="radar-card"><div class="rc-k">8각 결 밸런스 <span>10축 교차 확인 · 0–10</span></div>'
     + radarSVG(R.radar, RADAR_LABELS)
     + '<ul class="rlegend">' + RADAR_LABELS.map(function(lb, i){
@@ -1171,6 +1614,20 @@ function renderResult(R){
       }).join('') + '</ul></div>'
     + '<p class="fine">가장 또렷한 결은 <b>'+esc(RADAR_LABELS[R.maxI])+'</b>, 가장 비는 결은 <b>'+esc(RADAR_LABELS[R.minI])+'</b>이에요.</p>'
     + '</div></section>';
+
+  // ①-2. 인스타 스토리 카드 (1080×1920 · Canvas PNG)
+  html += '<section class="rsec dark storysec" id="storySec"><div class="wrap">'
+    + '<div class="storybox">'
+    + '<p class="kick lime">SHARE · 인스타 스토리 카드 1080×1920</p>'
+    + '<h2 class="h2">📸 인스타 스토리 카드 저장<br><em>1080×1920 · 스토리 공유</em></h2>'
+    + '<p class="story-lead">방금 나온 내 진단 결과를 <b>매거진 포스터 한 장</b>으로 담았어요. 저장해서 스토리에 올리면 끝!</p>'
+    + '<div class="story-frame"><canvas id="storyCanvas" width="1080" height="1920" role="img" aria-label="내 인생의 나침반 인스타 스토리 카드 미리보기"></canvas></div>'
+    + '<div class="story-btns">'
+    + '<button class="btn btn-lime btn-big btn-block" type="button" id="btnStorySave">📥 이미지 저장 (PNG 1080×1920)</button>'
+    + '<button class="btn btn-ghost btn-block" type="button" id="btnStoryShare">📤 스토리 공유하기</button>'
+    + '</div>'
+    + '<p class="story-guide">이거 스토리 올리고 <b>@find_youronepiece</b> 태그하면 친구들도 3분 무료 진단 가능!</p>'
+    + '</div></div></section>';
 
   // ②
   html += '<section class="rsec dark"><div class="wrap">'
@@ -1416,10 +1873,31 @@ function resultLink(){
 }
 
 /* ==================== 결과 화면 이벤트 ==================== */
+/* ==================== 10축 ‘?’ 설명 모달 ==================== */
+function openAxisModal(i){
+  if(!R || !R.chips || !R.chips[i]) return;
+  var c = R.chips[i];
+  $('axKick').textContent = '10축 쉬운 설명 · ' + pad2(i + 1) + ' / 10';
+  $('axTitle').textContent = c.t;
+  $('axVal').textContent = c.v;
+  $('axWhat').textContent = c.what;
+  $('axMine').textContent = c.mine;
+  $('axisModal').hidden = false;
+  document.body.classList.add('modal-open');
+  try { $('axClose').focus(); } catch(e){}
+}
+function closeAxisModal(){
+  var m = $('axisModal'); if(!m) return;
+  m.hidden = true;
+  if(!$('reserveModal') || $('reserveModal').hidden) document.body.classList.remove('modal-open');
+}
+
 function bindResult(){
-  // 공유 해금 버튼(data-share-unlock)·잠금 안내(data-goto)는 resultBody 위임으로 처리
+  // 공유 해금 버튼(data-share-unlock)·잠금 안내(data-goto)·10축 카드(data-axis)는 resultBody 위임으로 처리
   var bodyEl = $('resultBody');
   bodyEl.onclick = function(e){
+    var axb = e.target.closest && e.target.closest('[data-axis]');
+    if(axb){ e.preventDefault(); openAxisModal(+axb.getAttribute('data-axis')); return; }
     var sb = e.target.closest && e.target.closest('[data-share-unlock]');
     if(sb){ e.preventDefault(); handleShareUnlock(sb.getAttribute('data-share-unlock')); return; }
     var gb = e.target.closest && e.target.closest('[data-goto]');
@@ -1429,6 +1907,33 @@ function bindResult(){
       try { if(window.fbq) fbq('track','InitiateCheckout',{ content_name:'quiz_unlock_scroll' }); } catch(e){}
     }
   };
+  // 10축 설명 모달 닫기
+  var axm = $('axisModal');
+  if(axm && !axm._bound){
+    axm._bound = true;
+    axm.addEventListener('click', function(e){
+      if(e.target === axm || e.target.id === 'axClose' || e.target.id === 'axOk') closeAxisModal();
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !axm.hidden) closeAxisModal(); });
+  }
+  // 인스타 스토리 카드 (Canvas 1080×1920) — 저장·공유
+  var svBtn = $('btnStorySave'); if(svBtn) svBtn.addEventListener('click', saveStoryCard);
+  var shBtn = $('btnStoryShare'); if(shBtn) shBtn.addEventListener('click', shareStoryCard);
+  if($('storyCanvas')){
+    drawStoryCard(R);
+    try {
+      if(document.fonts && document.fonts.load){
+        Promise.all([
+          document.fonts.load('900 86px Pretendard'),
+          document.fonts.load('800 25px Pretendard'),
+          document.fonts.load('700 25px Pretendard')
+        ]).then(function(){ drawStoryCard(R); }).catch(function(){});
+        if(document.fonts.ready && document.fonts.ready.then){
+          document.fonts.ready.then(function(){ drawStoryCard(R); });
+        }
+      }
+    } catch(e){}
+  }
   // AI 프롬프트 복사 · 펼치기/접기
   var cpBtn = $('btnCopyPrompt');
   if(cpBtn) cpBtn.addEventListener('click', function(){
