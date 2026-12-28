@@ -1261,15 +1261,65 @@ function rpvMandalaHTML(){
   return h;
 }
 
+/* ==================== v10 — 실제 65쪽 PDF 원본 컷 + 봉인된 2027 핵심 메모 3줄 ==================== */
+var REAL_PREVIEW = [
+  { src:'assets/preview_real_p04_core.webp', pg:'p.04', t:'결론부터 — 65쪽을 한 장으로' },
+  { src:'assets/preview_real_p31_money.webp', pg:'p.31', t:'돈 패턴 — 들어오는 문 하나, 새는 구멍 하나' },
+  { src:'assets/preview_real_p65_mandala.webp', pg:'p.65', t:'2027 9×9 만다라트 — 별첨 A' }
+];
+function realPreviewHTML(){
+  var cards = REAL_PREVIEW.map(function(p, i){
+    return '<button class="rpdf-card" type="button" data-zoom="'+i+'" aria-label="실제 리포트 '+esc(p.pg)+' '+esc(p.t)+' — 크게 보기">'
+      + '<span class="rpdf-shot"><img src="'+p.src+'" alt="65쪽 풀 리포트 '+esc(p.pg)+' 실제 페이지 — '+esc(p.t)+'" width="900" height="1274" loading="lazy" decoding="async"></span>'
+      + '<span class="rpdf-meta"><b>'+esc(p.pg)+'</b><span>'+esc(p.t)+'</span></span>'
+      + '</button>';
+  }).join('');
+  return '<div class="rpdf" id="realPreview">'
+    + '<p class="rpv-k">REAL · 실제 65쪽 리포트 원본 페이지</p>'
+    + '<h3>9,900원 리포트는<br>진짜 이렇게 생겼습니다</h3>'
+    + '<p class="rpv-sub">샘플 인물 ‘서연’으로 완성된 <b>65쪽 PDF 원본</b>에서 그대로 뽑은 3장이에요. 사진을 누르면 크게 볼 수 있어요.</p>'
+    + '<div class="rpdf-track">'+cards+'</div>'
+    + '<p class="rpdf-swipe">← 옆으로 넘기기 · 사진을 누르면 크게 보여요 →</p>'
+    + '</div>';
+}
+function memoTeaserHTML(R){
+  var who = '일간 ' + R.stemHan + '(' + R.stemKo + R.saju.elName + ') · ' + R.mbti + ' ' + R.mbtiName + ' · ' + R.zod.n + ' · 생명수 ' + R.num.life;
+  var lines = [
+    { n:'①', q:'2027년 돈·에너지가 가장 크게 새는 구멍', b:'계속되는 패턴 분석 · 리포트 본문 수록' },
+    { n:'②', q:'지금 당장 멈춰야 할 일 1순위 (STOP)', b:'STOP 3 · 리포트 p.20 수록' },
+    { n:'③', q:'판이 뒤집히는 달 & 꼭 만날 귀인 유형', b:'██월 · ████████' }
+  ];
+  var li = lines.map(function(l){
+    return '<li class="mt-line">'
+      + '<span class="mt-q"><b>'+l.n+'</b><span>'+esc(l.q)+'</span></span>'
+      + '<span class="mt-red" aria-label="잠긴 내용 — 65쪽 리포트 본문에서 확인"><span class="mt-blur" aria-hidden="true">'+esc(l.b)+'</span><i aria-hidden="true">🔒</i></span>'
+      + '</li>';
+  }).join('');
+  return '<div class="memo" id="memoTeaser">'
+    + '<p class="memo-k">SEALED · 봉인된 2027 핵심 메모 3줄</p>'
+    + '<h3>내 10축 결과로 뽑은<br><em>2027 핵심 메모 3줄</em></h3>'
+    + '<p class="memo-who"><b>나의 10축 좌표</b><span>'+esc(who)+'</span></p>'
+    + '<ul class="memo-lines">'+li+'</ul>'
+    + '<div class="memo-do">'
+    + '<p class="memo-do-k">이 리포트로 2027년에 실제로 하게 될 3가지</p>'
+    + '<ol>'
+    + '<li><b>01</b><span>돈·시간 새는 루틴 3개 즉시 컷</span></li>'
+    + '<li><b>02</b><span>내 성향에 맞는 1인 승부 전략 확정</span></li>'
+    + '<li><b>03</b><span>9×9 만다라트 + 오늘 밤 10분 실행표 완성</span></li>'
+    + '</ol>'
+    + '</div>'
+    + '</div>';
+}
+
 function reportPreviewHTML(){
   var months = ['1','2','3','4','5','6','7','8','9','10','11','12'];
   var mHtml = months.map(function(m, i){
     return '<div class="rc-m ' + RPV_MONTHS[i] + '"><b>' + m + '</b><i></i></div>';
   }).join('');
   return '<div class="rpv" id="reportPreview">'
-    + '<p class="rpv-k">PREVIEW · 65쪽 풀 리포트</p>'
-    + '<h3>9,900원 풀 리포트(65쪽) 안에는<br>이런 게 나옵니다</h3>'
-    + '<p class="rpv-sub">실제 65쪽 리포트를 샘플 인물 ‘서연’으로 렌더한 예시예요. 내 리포트는 방금 본 내 10축 결과로 이렇게 채워집니다.</p>'
+    + '<p class="rpv-k">SAMPLE · 65쪽 구성 미리보기</p>'
+    + '<h3>65쪽 안에는<br>이런 페이지가 이어집니다</h3>'
+    + '<p class="rpv-sub">각 파트의 구성을 샘플 인물 ‘서연’ 기준으로 카드에 옮긴 예시예요. 실제 오리지널 리포트는 위 <b>원본 3장</b>처럼 나옵니다.</p>'
     + '<div class="rpv-track">'
     + '<article class="rpv-card">'
     + '<div class="rc-top"><span>PART 01 · 원피스</span><span class="rc-pg">p.07 <em>예시</em></span></div>'
@@ -1296,7 +1346,7 @@ function reportPreviewHTML(){
     + '<p class="rc-cap">예시 · 샘플 ‘서연’ 기준 (원국 월건 코드 계산)</p>'
     + '</article>'
     + '<article class="rpv-card">'
-    + '<div class="rc-top"><span>PART 02 · 북극성</span><span class="rc-pg">p.16·17·30 <em>예시</em></span></div>'
+    + '<div class="rc-top"><span>PART 02 · 북극성</span><span class="rc-pg">p.16·17·31 <em>예시</em></span></div>'
     + '<h4 class="rc-t">내 원피스(천직) &amp; 인연·재물</h4>'
     + '<div class="rc-def">'
     + '<span class="rc-def-k">나의 한 줄 정의</span>'
@@ -1322,7 +1372,7 @@ function reportPreviewHTML(){
     + '<p class="rc-cap">+ OPEN p.01–04 (표지·목차·결론부터) · 별첨 A 9×9 만다라트</p>'
     + '</article>'
     + '<article class="rpv-card">'
-    + '<div class="rc-top"><span>PART 02 · 북극성</span><span class="rc-pg">p.24–27 <em>예시</em></span></div>'
+    + '<div class="rc-top"><span>PART 02 · 북극성</span><span class="rc-pg">p.31 <em>예시</em></span></div>'
     + '<h4 class="rc-t">내 돈 그릇 &amp; 새는 구멍 분석</h4>'
     + '<ul class="rc-stats">'
     + '<li><b>수입 구조 유형</b><span>한 우물형 · 문 1개</span></li>'
@@ -1338,7 +1388,7 @@ function reportPreviewHTML(){
     + '<p class="rc-cap">예시 · 흐린 부분은 풀 리포트에서 열려요</p>'
     + '</article>'
     + '<article class="rpv-card">'
-    + '<div class="rc-top"><span>PART 03 · 롤모델</span><span class="rc-pg">p.37–39 <em>예시</em></span></div>'
+    + '<div class="rc-top"><span>PART 03 · 롤모델</span><span class="rc-pg">p.13·36 <em>예시</em></span></div>'
     + '<h4 class="rc-t">절대 피할 빌런 유형 &amp; 환경 경고장</h4>'
     + '<div class="rc-warn">'
     + '<span class="rc-warn-k">⚠ 에너지 빨리는 사람 유형</span>'
@@ -1352,13 +1402,13 @@ function reportPreviewHTML(){
     + '<p class="rc-cap">예시 · 흐린 부분은 풀 리포트에서 열려요</p>'
     + '</article>'
     + '<article class="rpv-card rpv-mnd">'
-    + '<div class="rc-top"><span>PART 04 · 만다라트</span><span class="rc-pg">별첨 A <em>예시</em></span></div>'
+    + '<div class="rc-top"><span>PART 04 · 만다라트</span><span class="rc-pg">p.65 <em>예시</em></span></div>'
     + '<h4 class="rc-t">2027 9×9 만다라트 64칸</h4>'
     + rpvMandalaHTML()
     + '<p class="rc-cap">예시 · 샘플 ‘서연’의 만다라트 — 회색 칸 55개는 풀 리포트에서 열려요</p>'
     + '</article>'
     + '<article class="rpv-card rpv-letter">'
-    + '<div class="rc-top"><span>PART 04 · 항해</span><span class="rc-pg">p.58–65 <em>예시</em></span></div>'
+    + '<div class="rc-top"><span>PART 04 · 항해</span><span class="rc-pg">p.57–58·64 <em>예시</em></span></div>'
     + '<h4 class="rc-t">오늘 밤 10분 · 내일 아침 첫 1시간</h4>'
     + '<div class="rc-letter">'
     + '<p class="rc-letter-k">오늘 밤 10분</p>'
@@ -1746,8 +1796,11 @@ function renderResult(R){
     + '<li><b>✓</b><span><strong>2027 만다라트 9×9</strong> — 64칸 실천 항목 + 첫 주 미션 3개 + 스토리 판(1080×1920)</span></li>'
     + '<li><b>✓</b><span>12개월 캘린더 · 11주 트래커 · 오늘 밤 10분 · 내일 아침 첫 1시간 · 멘토의 진심 편지</span></li>'
     + '</ul>'
+    + realPreviewHTML()
     + reportPreviewHTML()
-    + '<button class="btn btn-lime btn-big btn-block" type="button" data-cta data-tier="full">9,900원으로 65쪽 풀 리포트 + 64칸 만다라트 잠금 해제</button>'
+    + memoTeaserHTML(R)
+    + '<a class="btn btn-lime btn-big btn-block memo-cta" href="' + esc(CHECKOUT_URL) + '" data-cta data-tier="full">내 봉인 메모 3줄 + 65쪽 리포트 열기 · 9,900원 →</a>'
+    + '<p class="memo-note">선착순 100명 · 정가 29,000원</p>'
     + '<p class="step2"><b>Step 2 (선택)</b> 풀 리포트 수령 후, 내 상황에 맞춘 추가 AI 심층 질문 5회 — 추후 오픈</p>'
     + '<p class="fine dark">선착순 100명 한정 · 이후 19,900원 → 정가 29,000원 · 결제는 라이브클래스 결제 페이지로 이동합니다.</p>'
     + '</div>'
@@ -1892,10 +1945,29 @@ function closeAxisModal(){
   if(!$('reserveModal') || $('reserveModal').hidden) document.body.classList.remove('modal-open');
 }
 
+/* ==================== 실제 PDF 페이지 줌 모달 (v10) ==================== */
+function openPdfZoom(i){
+  var p = REAL_PREVIEW[i]; if(!p) return;
+  $('pzImg').src = p.src;
+  $('pzImg').alt = '65쪽 풀 리포트 ' + p.pg + ' 실제 페이지 — ' + p.t;
+  $('pzTitle').innerHTML = '<b>' + esc(p.pg) + '</b> ' + esc(p.t);
+  $('pdfZoomModal').hidden = false;
+  document.body.classList.add('modal-open');
+  try { $('pzClose').focus(); } catch(e){}
+}
+function closePdfZoom(){
+  var m = $('pdfZoomModal'); if(!m || m.hidden) return;
+  m.hidden = true;
+  var am = $('axisModal'), rm = $('reserveModal');
+  if((!am || am.hidden) && (!rm || rm.hidden)) document.body.classList.remove('modal-open');
+}
+
 function bindResult(){
   // 공유 해금 버튼(data-share-unlock)·잠금 안내(data-goto)·10축 카드(data-axis)는 resultBody 위임으로 처리
   var bodyEl = $('resultBody');
   bodyEl.onclick = function(e){
+    var zb = e.target.closest && e.target.closest('[data-zoom]');
+    if(zb){ e.preventDefault(); openPdfZoom(+zb.getAttribute('data-zoom')); return; }
     var axb = e.target.closest && e.target.closest('[data-axis]');
     if(axb){ e.preventDefault(); openAxisModal(+axb.getAttribute('data-axis')); return; }
     var sb = e.target.closest && e.target.closest('[data-share-unlock]');
@@ -1915,6 +1987,15 @@ function bindResult(){
       if(e.target === axm || e.target.id === 'axClose' || e.target.id === 'axOk') closeAxisModal();
     });
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !axm.hidden) closeAxisModal(); });
+  }
+  // 실제 PDF 페이지 줌 모달 닫기
+  var pzm = $('pdfZoomModal');
+  if(pzm && !pzm._bound){
+    pzm._bound = true;
+    pzm.addEventListener('click', function(e){
+      if(e.target === pzm || e.target.id === 'pzClose') closePdfZoom();
+    });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !pzm.hidden) closePdfZoom(); });
   }
   // 인스타 스토리 카드 (Canvas 1080×1920) — 저장·공유
   var svBtn = $('btnStorySave'); if(svBtn) svBtn.addEventListener('click', saveStoryCard);
