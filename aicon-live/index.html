@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AICON — 이제 세상은, AI를 쓰는 사람과 쓰지 못하는 사람으로 나뉩니다 · 2027 대한민국 AI 아이콘 1기 Sunday Live</title>
-<meta name="description" content="매주 일요일 밤 20:00–22:00, 2027 대한민국 AI 아이콘 1기의 실전 AI 라이브. 이제 세상은, AI를 쓰는 사람과 쓰지 못하는 사람으로 나뉩니다. AI로 120분 만에 내 것으로 만드는 결과물 하나. 무료 라이브 사전 신청 0원 · 다시보기·프롬프트 멤버십 월 9,900원.">
+<meta name="description" content="매주 일요일 밤 20:00–22:00, 2027 대한민국 AI 아이콘 1기의 실전 AI 라이브. 이제 세상은, AI를 쓰는 사람과 쓰지 못하는 사람으로 나뉩니다. AI로 120분 만에 내 것으로 만드는 결과물 하나. 듣고 싶은 세션만 골라 세션별 무료 신청 0원 · 다시보기·프롬프트 멤버십 월 9,900원.">
 <meta name="theme-color" content="#06070A">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AICON — 이제 세상은, AI를 쓰는 사람과 쓰지 못하는 사람으로 나뉩니다">
@@ -403,9 +403,103 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
 @media (max-width:899px){
   .btn{min-height:56px}
 }
+
+/* ════════════════════ v5 — 3D STAR · SCROLL PROGRESS · REVEAL STAGGER · SESSION CTA ════════════════════ */
+
+/* ── scroll progress bar (1.5px electric cobalt → white) ── */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:1.5px;z-index:110;background:rgba(147,180,255,.10);pointer-events:none}
+.scroll-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1D4ED8 0%,#2563EB 28%,#3D6BFF 56%,#93B4FF 82%,#FFFFFF 100%);box-shadow:0 0 10px rgba(93,140,255,.95),0 0 2px rgba(255,255,255,.9);will-change:width}
+
+/* ── reveal stagger (IntersectionObserver, JS가 --rd 부여) ── */
+html.js [data-reveal]{transition-delay:var(--rd,0ms)}
+.hero-top,.hero-hud,.hero-eyebrow,.hero-title,.hero-manifesto,.hero-spec,.hero-actions,.hero-visual{transition-duration:.8s}
+
+/* ── ORBIT v5 — 3D faceted chrome star + 3 tilted orbit rings ── */
+.orbit{perspective:900px;perspective-origin:50% 48%;overflow:visible}
+.orbit .orbit-bloom{inset:14%}
+.orbit .scene{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.orbit .scene-tilt{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;animation:sceneTilt 12s ease-in-out infinite alternate;will-change:transform}
+@keyframes sceneTilt{0%{transform:rotateX(9deg) rotateY(-14deg)}100%{transform:rotateX(-7deg) rotateY(15deg)}}
+.orbit .ring3d{position:absolute;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;border-radius:50%}
+.orbit .ring3d--a{inset:3%;transform:rotateX(66deg) rotateY(10deg) rotateZ(-8deg)}
+.orbit .ring3d--b{inset:14%;transform:rotateX(62deg) rotateY(-26deg) rotateZ(38deg)}
+.orbit .ring3d--c{inset:27%;transform:rotateX(70deg) rotateY(24deg) rotateZ(-26deg)}
+.orbit .ring3d .orbit-ring,.orbit .ring3d .orbit-sweep{inset:0}
+.orbit .orbit-ring--a{border:1px solid rgba(147,180,255,.42);box-shadow:0 0 14px rgba(61,107,255,.35),inset 0 0 16px rgba(61,107,255,.22);animation:orbitSpin 36s linear infinite}
+.orbit .orbit-ring--b{border:1px dashed rgba(147,180,255,.5);box-shadow:0 0 12px rgba(61,107,255,.25);animation:orbitSpin 24s linear infinite reverse}
+.orbit .orbit-ring--c{border:1px solid rgba(200,220,255,.55);box-shadow:0 0 10px rgba(93,140,255,.45);animation:orbitSpin 16s linear infinite}
+.orbit .orbit-node{top:-2.5px;left:50%;width:5px;height:5px;margin-left:-2.5px;background:#fff;box-shadow:0 0 10px 2px rgba(147,180,255,.95),0 0 3px 1px #fff}
+.orbit .orbit-node--sm{width:3.5px;height:3.5px;top:-1.75px;margin-left:-1.75px}
+.orbit .orbit-sweep--a{animation:orbitSpin 13s linear infinite}
+.orbit .orbit-sweep--b{animation:orbitSpin 19s linear infinite reverse}
+.orbit .orbit-sweep--c{animation:orbitSpin 10s linear infinite}
+.orbit .star3d{position:absolute;left:50%;top:50%;width:44%;height:44%;transform:translate(-50%,-50%);transform-style:preserve-3d;-webkit-transform-style:preserve-3d;animation:starFloat 6.6s ease-in-out infinite;will-change:transform}
+@keyframes starFloat{0%,100%{transform:translate(-50%,-50%) translateZ(0) scale(.975)}50%{transform:translate(-50%,-50%) translateZ(12px) scale(1.045)}}
+.orbit .star3d svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit .star-depth{pointer-events:none}
+.orbit .star-depth--2{transform:translateZ(-15px)}
+.orbit .star-depth--1{transform:translateZ(-7.5px)}
+.orbit .orbit-star{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;transform:translateZ(0);animation:none;filter:drop-shadow(0 0 16px rgba(61,107,255,.55)) drop-shadow(0 0 3px rgba(147,180,255,.5))}
+.orbit .star-shimmer{position:absolute;inset:0;pointer-events:none;clip-path:polygon(50% 11%,60.6% 39.4%,89% 50%,60.6% 60.6%,50% 89%,39.4% 60.6%,11% 50%,39.4% 39.4%);-webkit-clip-path:polygon(50% 11%,60.6% 39.4%,89% 50%,60.6% 60.6%,50% 89%,39.4% 60.6%,11% 50%,39.4% 39.4%);background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,0) 40%,rgba(255,255,255,.88) 48%,rgba(160,196,255,.55) 53%,transparent 64%);background-size:290% 100%;background-repeat:no-repeat;background-position:140% 0;mix-blend-mode:screen;animation:starShimmer 5.2s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes starShimmer{0%{background-position:140% 0}55%{background-position:-70% 0}100%{background-position:-70% 0}}
+.orbit .orbit-sparks{pointer-events:none}
+
+/* ── EP 카드: 글래스 쉬머 + 터치 리프트 + 세션별 CTA 버튼 ── */
+.slot{transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),border-color .4s,box-shadow .45s}
+#lineup-grid .slot--live.is-in{transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .45s,opacity .6s;transition-delay:0ms}
+@media (hover:hover) and (pointer:fine){
+  #lineup-grid .slot--live.is-in:hover{transform:translateY(-5px);border-color:rgba(147,180,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 34px 70px -30px rgba(0,0,0,.95),0 0 60px -18px rgba(37,99,235,.75)}
+}
+#lineup-grid .slot--live.is-in:active{transform:translateY(-2px) scale(.995)}
+.slot-glass{position:absolute;inset:-1px;z-index:0;pointer-events:none;border-radius:2px;background:linear-gradient(112deg,transparent 32%,rgba(255,255,255,.09) 44%,rgba(190,214,255,.22) 50%,rgba(255,255,255,.07) 56%,transparent 68%);background-size:260% 100%;background-repeat:no-repeat;background-position:130% 0;mix-blend-mode:screen;animation:slotSheen 8s ease-in-out infinite}
+#lineup-grid .slot:nth-child(2) .slot-glass{animation-delay:-2.6s}
+#lineup-grid .slot:nth-child(3) .slot-glass{animation-delay:-5.2s}
+@keyframes slotSheen{0%{background-position:130% 0}50%{background-position:-70% 0}100%{background-position:-70% 0}}
+#lineup-grid .slot>.slot-top,#lineup-grid .slot>.slot-topic,#lineup-grid .slot>.slot-pos,#lineup-grid .slot>.slot-foot,#lineup-grid .slot>.slot-cta,#lineup-grid .slot>.soon-word,#lineup-grid .slot>.slot-desc,#lineup-grid .slot>.soon-link{position:relative;z-index:1}
+.slot-cta{position:relative;z-index:1;margin-top:16px}
+.btn--session{min-height:52px;padding:0 14px 0 20px;font-size:14.5px;letter-spacing:-.02em;color:#fff;border:1px solid rgba(147,180,255,.55);border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(61,107,255,.36) 0%,rgba(37,99,235,.16) 52%,rgba(11,17,34,.55) 100%);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 12px 34px -14px rgba(37,99,235,.85),0 0 0 1px rgba(37,99,235,.22)}
+.btn--session::before{content:"";position:absolute;top:-20%;bottom:-20%;left:-70%;width:46%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.5) 50%,transparent 100%);transform:skewX(-18deg);transition:left .75s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.btn--session:hover::before,.btn--session:focus-visible::before{left:135%}
+.btn--session:hover,.btn--session:focus-visible{border-color:rgba(223,235,255,.95);background:linear-gradient(180deg,rgba(61,107,255,.78) 0%,rgba(37,99,235,.55) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 16px 46px -12px rgba(61,107,255,1),0 0 30px rgba(61,107,255,.6)}
+.btn--session:active{transform:translateY(0) scale(.985)}
+.btn--session .btn-label{font-weight:800}
+.btn--session .btn-tag{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.24)}
+.btn--session .btn-arr{font-size:18px;font-weight:600}
+.btn--session:hover .btn-arr{transform:translateX(4px)}
+.soon-link{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:12px;padding:7px 13px;border:1px solid rgba(147,180,255,.34);border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:-.005em;color:var(--sky);background:rgba(61,107,255,.08);transition:border-color .25s,background .25s,color .25s,transform .35s cubic-bezier(.16,1,.3,1)}
+.soon-link span{font-family:var(--latin);font-size:12px;line-height:1}
+.soon-link:hover,.soon-link:focus-visible{border-color:rgba(147,180,255,.8);background:rgba(61,107,255,.22);color:#fff;transform:translateY(-1px)}
+
+/* ── hero CTA note · plan note ── */
+.hero-cta-note{margin-top:0;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:-.005em;color:rgba(242,240,234,.56)}
+.hero-cta-note b{color:var(--sky);font-weight:700}
+.plan-note--ink{color:var(--muteL);font-weight:600}
+.plan-note--ink b{color:var(--cobalt);font-weight:800}
+
+/* ── stardust (미세 부유 입자) ── */
+.stardust{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.stardust i{position:absolute;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle,#fff 0%,rgba(147,180,255,.9) 34%,rgba(61,107,255,0) 72%);filter:drop-shadow(0 0 7px rgba(147,180,255,.9));opacity:.4;animation:stardustDrift 17s ease-in-out infinite;will-change:transform,opacity}
+.stardust i:nth-child(1){left:9%;top:64%;animation-duration:16s}
+.stardust i:nth-child(2){left:80%;top:20%;width:3.5px;height:3.5px;animation-duration:21s;animation-delay:-7s}
+.stardust i:nth-child(3){left:66%;top:80%;width:4px;height:4px;animation-duration:24s;animation-delay:-13s}
+@keyframes stardustDrift{0%,100%{transform:translate3d(0,0,0) scale(.8);opacity:.22}50%{transform:translate3d(16px,-26px,0) scale(1.12);opacity:.72}}
+
+/* ── v5 reduced-motion (v4 블록 이후 우선 적용) ── */
+@media (prefers-reduced-motion:reduce){
+  .scene-tilt,.star3d,.star-shimmer,.slot-glass,.stardust i,.ring3d .orbit-ring,.ring3d .orbit-sweep,.btn--session::before{animation:none !important;transition:none !important}
+  .scene-tilt{transform:rotateX(6deg) rotateY(-10deg)}
+  .btn,.btn--session,.soon-link,#lineup-grid .slot--live{transition:none !important}
+}
+
 </style>
 </head>
 <body>
+
+<!-- ═══════════════ SCROLL PROGRESS (v5) ═══════════════ -->
+<div class="scroll-progress" aria-hidden="true"><i id="scroll-bar"></i></div>
 
 <!-- ═══════════════ NAV ═══════════════ -->
 <header class="nav">
@@ -413,13 +507,14 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
     <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 7.2 4.8 11.2 12 12-7.2.8-11.2 4.8-12 12-.8-7.2-4.8-11.2-12-12 7.2-.8 11.2-4.8 12-12z"/></svg>
     AICON<span class="reg">®</span><small>Sunday Live · 2027</small>
   </a>
-  <a class="nav-cta" href="https://aiconlive.liveklass.com/classes/328763" target="_blank" rel="noopener"><span>무료 신청</span><i aria-hidden="true">↗</i></a>
+  <a class="nav-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform" target="_blank" rel="noopener"><span>무료 신청</span><i aria-hidden="true">↗</i></a>
 </header>
 
 <!-- ═══════════════ HERO ═══════════════ -->
 <section class="hero" id="top">
+  <div class="stardust" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
-    <div class="hero-top">
+    <div class="hero-top" data-reveal>
       <span>[ VOL. 01 — SEOUL ]</span>
       <span class="mid">EVERY SUNDAY · 20:00 KST</span>
       <span>2027.01.24 — 02.28</span>
@@ -431,62 +526,43 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
     </div>
 
     <div class="hero-grid">
-      <p class="eyebrow hero-a-eyebrow">2027 대한민국 AI 아이콘 1기 · Sunday Live</p>
+      <p class="eyebrow hero-a-eyebrow" data-reveal>2027 대한민국 AI 아이콘 1기 · Sunday Live</p>
 
-      <h1 class="hero-title hero-a-title">
+      <h1 class="hero-title hero-a-title" data-reveal>
         이제 세상은,<br>
         <span class="t-use">AI를 쓰는 사람</span>과<br>
         <span class="t-nouse">쓰지 못하는 사람으로</span><br>
         <em>나뉩니다</em><span class="dot">.</span>
       </h1>
 
-      <p class="hero-manifesto hero-a-mani"><b class="b-en">AI + ICON</b> — 단순히 도구를 배우는 곳이 아닙니다. 시대의 파도 위에서 직접 결과물을 만들고, 다음 시대의 <b>‘AI 아이콘’</b>으로 나아가는 곳.</p>
+      <p class="hero-manifesto hero-a-mani" data-reveal><b class="b-en">AI + ICON</b> — 단순히 도구를 배우는 곳이 아닙니다. 시대의 파도 위에서 직접 결과물을 만들고, 다음 시대의 <b>‘AI 아이콘’</b>으로 나아가는 곳.</p>
 
-      <div class="hero-visual hero-a-vis">
-        <div class="orbit" aria-hidden="true">
+      <div class="hero-visual hero-a-vis" data-reveal>
+        <div class="orbit orbit--3d" aria-hidden="true">
   <div class="orbit-bloom"></div>
-  <div class="orbit-ring orbit-ring--a"><i class="orbit-node"></i></div>
-  <div class="orbit-ring orbit-ring--b"><i class="orbit-node orbit-node--sm"></i></div>
-  <div class="orbit-ring orbit-ring--c"><i class="orbit-node"></i></div>
-  <div class="orbit-sweep orbit-sweep--a"></div>
-  <div class="orbit-sweep orbit-sweep--b"></div>
-  <div class="orbit-sweep orbit-sweep--c"></div>
-  <svg class="orbit-star" viewBox="0 0 200 200" focusable="false">
-    <defs>
-      <linearGradient id="ho-star" x1="16%" y1="0%" x2="84%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF"/>
-        <stop offset="24%" stop-color="#E4EDFF"/>
-        <stop offset="43%" stop-color="#93B4FF"/>
-        <stop offset="52%" stop-color="#2563EB"/>
-        <stop offset="61%" stop-color="#0A1840"/>
-        <stop offset="79%" stop-color="#7FA3FF"/>
-        <stop offset="100%" stop-color="#FFFFFF"/>
-      </linearGradient>
-      <radialGradient id="ho-core" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
-        <stop offset="42%" stop-color="#BFD3FF" stop-opacity=".68"/>
-        <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
-      </radialGradient>
-      <filter id="ho-blur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter>
-    </defs>
-    <circle cx="100" cy="100" r="50" fill="url(#ho-core)" opacity=".62" filter="url(#ho-blur)"/>
-    <path d="M100 24 C105.07 69.6 130.4 94.93 176 100 C130.4 105.07 105.07 130.4 100 176 C94.93 130.4 69.6 105.07 24 100 C69.6 94.93 94.93 69.6 100 24 Z" fill="#5B8BFF" opacity=".85" filter="url(#ho-blur)"/>
-    <path d="M100 24 C105.07 69.6 130.4 94.93 176 100 C130.4 105.07 105.07 130.4 100 176 C94.93 130.4 69.6 105.07 24 100 C69.6 94.93 94.93 69.6 100 24 Z" fill="url(#ho-star)" stroke="rgba(255,255,255,.62)" stroke-width=".7"/>
-    <path d="M100 66 C102.27 86.4 113.6 97.73 134 100 C113.6 102.27 102.27 113.6 100 134 C97.73 113.6 86.4 102.27 66 100 C86.4 97.73 97.73 86.4 100 66 Z" fill="#FFFFFF" opacity=".9"/>
-    <circle cx="100" cy="100" r="2.8" fill="#FFFFFF"/>
-  </svg>
+  <div class="scene">
+    <div class="scene-tilt">
+      <div class="ring3d ring3d--a"><div class="orbit-ring orbit-ring--a"><i class="orbit-node"></i></div><div class="orbit-sweep orbit-sweep--a"></div></div><div class="ring3d ring3d--b"><div class="orbit-ring orbit-ring--b"><i class="orbit-node orbit-node--sm"></i></div><div class="orbit-sweep orbit-sweep--b"></div></div><div class="ring3d ring3d--c"><div class="orbit-ring orbit-ring--c"><i class="orbit-node"></i></div><div class="orbit-sweep orbit-sweep--c"></div></div>
+      <div class="star3d">
+        <svg class="star-depth star-depth--2" viewBox="0 0 200 200" focusable="false"><polygon points="100.0,22.0 121.2,78.8 178.0,100.0 121.2,121.2 100.0,178.0 78.8,121.2 22.0,100.0 78.8,78.8" fill="#04091C" stroke="rgba(61,107,255,.45)" stroke-width=".8"/></svg>
+        <svg class="star-depth star-depth--1" viewBox="0 0 200 200" focusable="false"><polygon points="100.0,22.0 121.2,78.8 178.0,100.0 121.2,121.2 100.0,178.0 78.8,121.2 22.0,100.0 78.8,78.8" fill="#12286B" stroke="rgba(147,180,255,.55)" stroke-width=".8"/><path d="M100 100 L100 22 M100 100 L178 100 M100 100 L100 178 M100 100 L22 100" stroke="rgba(147,180,255,.35)" stroke-width=".7" fill="none"/></svg>
+        <svg class="orbit-star" viewBox="0 0 200 200" focusable="false"><defs><linearGradient id="ho-f1" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="110.6" y2="50.4"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DCFF"/></linearGradient><linearGradient id="ho-f2" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="149.6" y2="89.4"><stop offset="0" stop-color="#EAF2FF"/><stop offset="1" stop-color="#7FA3FF"/></linearGradient><linearGradient id="ho-f3" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="149.6" y2="110.6"><stop offset="0" stop-color="#8FB3FF"/><stop offset="1" stop-color="#2B57DC"/></linearGradient><linearGradient id="ho-f4" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="110.6" y2="149.6"><stop offset="0" stop-color="#2E5BE0"/><stop offset="1" stop-color="#081436"/></linearGradient><linearGradient id="ho-f5" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="89.4" y2="149.6"><stop offset="0" stop-color="#0B1B4A"/><stop offset="1" stop-color="#5F8CFF"/></linearGradient><linearGradient id="ho-f6" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="50.4" y2="110.6"><stop offset="0" stop-color="#3E6CFF"/><stop offset="1" stop-color="#11286A"/></linearGradient><linearGradient id="ho-f7" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="50.4" y2="89.4"><stop offset="0" stop-color="#7EA4FF"/><stop offset="1" stop-color="#DCE8FF"/></linearGradient><linearGradient id="ho-f8" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="89.4" y2="50.4"><stop offset="0" stop-color="#E6F0FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="ho-spec" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><radialGradient id="ho-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#93B4FF" stop-opacity=".55"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#ho-halo)" opacity=".55"/><polygon points="100,100 100,22 121.2,78.8" fill="url(#ho-f1)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 121.2,78.8 178,100" fill="url(#ho-f2)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 178,100 121.2,121.2" fill="url(#ho-f3)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 121.2,121.2 100,178" fill="url(#ho-f4)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 100,178 78.8,121.2" fill="url(#ho-f5)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 78.8,121.2 22,100" fill="url(#ho-f6)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 22,100 78.8,78.8" fill="url(#ho-f7)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 78.8,78.8 100,22" fill="url(#ho-f8)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><g fill="none" stroke-linecap="round"><path d="M100 100 L100 22 M100 100 L178 100 M100 100 L100 178 M100 100 L22 100" stroke="rgba(255,255,255,.66)" stroke-width=".8"/><path d="M100 100 L121.2 78.8 M100 100 L121.2 121.2 M100 100 L78.8 121.2 M100 100 L78.8 78.8" stroke="rgba(147,180,255,.42)" stroke-width=".6"/></g><polygon points="100.0,22.0 121.2,78.8 178.0,100.0 121.2,121.2 100.0,178.0 78.8,121.2 22.0,100.0 78.8,78.8" fill="none" stroke="rgba(235,244,255,.72)" stroke-width="1"/><ellipse cx="86" cy="68" rx="17" ry="9" fill="url(#ho-spec)" opacity=".9"/><circle cx="100" cy="100" r="2.6" fill="#FFFFFF"/></svg>
+        <i class="star-shimmer"></i>
+      </div>
+    </div>
+  </div>
   <svg class="orbit-sparks" viewBox="0 0 400 400" focusable="false"><path class="spk spk--1" d="M72 82 C72.53 86.8 75.2 89.47 80 90 C75.2 90.53 72.53 93.2 72 98 C71.47 93.2 68.8 90.53 64 90 C68.8 89.47 71.47 86.8 72 82 Z"/><path class="spk spk--2" d="M324 121 C324.33 124 326 125.67 329 126 C326 126.33 324.33 128 324 131 C323.67 128 322 126.33 319 126 C322 125.67 323.67 124 324 121 Z"/><path class="spk spk--3" d="M300 299.5 C300.43 303.4 302.6 305.57 306.5 306 C302.6 306.43 300.43 308.6 300 312.5 C299.57 308.6 297.4 306.43 293.5 306 C297.4 305.57 299.57 303.4 300 299.5 Z"/></svg>
 </div>
         <p class="orbit-cap"><span>Signature — Orbit</span><span>AI Icon · Vol.01</span></p>
       </div>
 
-      <div class="hero-spec hero-a-spec">
+      <div class="hero-spec hero-a-spec" data-reveal>
         <p class="hero-journey"><span class="hj-star" aria-hidden="true">✦</span><span class="hj-k">AI 아이콘이 되는 여정</span><span class="hj-dot"> · </span><span class="hj-s">매주 일요일 밤 20:00—22:00 (120분 실전 라이브)</span></p>
         <p class="hero-sub"><b>AI로 120분 만에, 내 것으로 만드는 결과물 하나.</b><span><i class="sep"></i>2027.01.24 — 02.28 · 6주 릴레이</span></p>
       </div>
 
-      <div class="hero-actions hero-a-cta">
-        <a class="btn btn--electric" href="https://aiconlive.liveklass.com/classes/328763" target="_blank" rel="noopener">
+      <div class="hero-actions hero-a-cta" data-reveal>
+        <a class="btn btn--electric" href="https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform" target="_blank" rel="noopener">
           <span class="btn-label">무료 라이브 사전 신청</span>
           <span class="btn-tag">0원</span>
           <span class="btn-arr" aria-hidden="true">↗</span>
@@ -496,6 +572,7 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
           <span class="btn-tag">월 9,900원</span>
           <span class="btn-arr" aria-hidden="true">↗</span>
         </a>
+        <p class="hero-cta-note"><b>듣고 싶은 세션만 골라 신청</b> — 일자·주제별 선택, 복수 선택 가능</p>
       </div>
     </div>
   </div>
@@ -526,43 +603,25 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
 
 <!-- ═══════════════ 01 MANIFESTO ═══════════════ -->
 <section class="sec sec--dark manifesto" id="manifesto">
+  <div class="stardust" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="sec-head"><span class="num">[01]</span><span class="tag">Manifesto</span><span class="rule"></span><span class="en">Why AI Icon · 2027</span></div>
     <p class="kicker" data-reveal>01 / MANIFESTO — 왜 지금, AI 아이콘인가</p>
     <div class="mani-stage">
       <h2 class="display" data-reveal>모두가 AI를 보는 시대, 먼저 쓰고 먼저 만드는 사람이<br><em>아이콘이 됩니다.</em></h2>
-      <div class="mani-orbit" aria-hidden="true"><div class="orbit" aria-hidden="true">
+      <div class="mani-orbit" aria-hidden="true"><div class="orbit orbit--3d" aria-hidden="true">
   <div class="orbit-bloom"></div>
-  <div class="orbit-ring orbit-ring--a"><i class="orbit-node"></i></div>
-  <div class="orbit-ring orbit-ring--b"><i class="orbit-node orbit-node--sm"></i></div>
-  <div class="orbit-ring orbit-ring--c"><i class="orbit-node"></i></div>
-  <div class="orbit-sweep orbit-sweep--a"></div>
-  <div class="orbit-sweep orbit-sweep--b"></div>
-  <div class="orbit-sweep orbit-sweep--c"></div>
-  <svg class="orbit-star" viewBox="0 0 200 200" focusable="false">
-    <defs>
-      <linearGradient id="mo-star" x1="16%" y1="0%" x2="84%" y2="100%">
-        <stop offset="0%" stop-color="#FFFFFF"/>
-        <stop offset="24%" stop-color="#E4EDFF"/>
-        <stop offset="43%" stop-color="#93B4FF"/>
-        <stop offset="52%" stop-color="#2563EB"/>
-        <stop offset="61%" stop-color="#0A1840"/>
-        <stop offset="79%" stop-color="#7FA3FF"/>
-        <stop offset="100%" stop-color="#FFFFFF"/>
-      </linearGradient>
-      <radialGradient id="mo-core" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
-        <stop offset="42%" stop-color="#BFD3FF" stop-opacity=".68"/>
-        <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
-      </radialGradient>
-      <filter id="mo-blur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="6"/></filter>
-    </defs>
-    <circle cx="100" cy="100" r="50" fill="url(#mo-core)" opacity=".62" filter="url(#mo-blur)"/>
-    <path d="M100 24 C105.07 69.6 130.4 94.93 176 100 C130.4 105.07 105.07 130.4 100 176 C94.93 130.4 69.6 105.07 24 100 C69.6 94.93 94.93 69.6 100 24 Z" fill="#5B8BFF" opacity=".85" filter="url(#mo-blur)"/>
-    <path d="M100 24 C105.07 69.6 130.4 94.93 176 100 C130.4 105.07 105.07 130.4 100 176 C94.93 130.4 69.6 105.07 24 100 C69.6 94.93 94.93 69.6 100 24 Z" fill="url(#mo-star)" stroke="rgba(255,255,255,.62)" stroke-width=".7"/>
-    <path d="M100 66 C102.27 86.4 113.6 97.73 134 100 C113.6 102.27 102.27 113.6 100 134 C97.73 113.6 86.4 102.27 66 100 C86.4 97.73 97.73 86.4 100 66 Z" fill="#FFFFFF" opacity=".9"/>
-    <circle cx="100" cy="100" r="2.8" fill="#FFFFFF"/>
-  </svg>
+  <div class="scene">
+    <div class="scene-tilt">
+      <div class="ring3d ring3d--a"><div class="orbit-ring orbit-ring--a"><i class="orbit-node"></i></div><div class="orbit-sweep orbit-sweep--a"></div></div><div class="ring3d ring3d--b"><div class="orbit-ring orbit-ring--b"><i class="orbit-node orbit-node--sm"></i></div><div class="orbit-sweep orbit-sweep--b"></div></div><div class="ring3d ring3d--c"><div class="orbit-ring orbit-ring--c"><i class="orbit-node"></i></div><div class="orbit-sweep orbit-sweep--c"></div></div>
+      <div class="star3d">
+        <svg class="star-depth star-depth--2" viewBox="0 0 200 200" focusable="false"><polygon points="100.0,22.0 121.2,78.8 178.0,100.0 121.2,121.2 100.0,178.0 78.8,121.2 22.0,100.0 78.8,78.8" fill="#04091C" stroke="rgba(61,107,255,.45)" stroke-width=".8"/></svg>
+        <svg class="star-depth star-depth--1" viewBox="0 0 200 200" focusable="false"><polygon points="100.0,22.0 121.2,78.8 178.0,100.0 121.2,121.2 100.0,178.0 78.8,121.2 22.0,100.0 78.8,78.8" fill="#12286B" stroke="rgba(147,180,255,.55)" stroke-width=".8"/><path d="M100 100 L100 22 M100 100 L178 100 M100 100 L100 178 M100 100 L22 100" stroke="rgba(147,180,255,.35)" stroke-width=".7" fill="none"/></svg>
+        <svg class="orbit-star" viewBox="0 0 200 200" focusable="false"><defs><linearGradient id="mo-f1" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="110.6" y2="50.4"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9DCFF"/></linearGradient><linearGradient id="mo-f2" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="149.6" y2="89.4"><stop offset="0" stop-color="#EAF2FF"/><stop offset="1" stop-color="#7FA3FF"/></linearGradient><linearGradient id="mo-f3" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="149.6" y2="110.6"><stop offset="0" stop-color="#8FB3FF"/><stop offset="1" stop-color="#2B57DC"/></linearGradient><linearGradient id="mo-f4" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="110.6" y2="149.6"><stop offset="0" stop-color="#2E5BE0"/><stop offset="1" stop-color="#081436"/></linearGradient><linearGradient id="mo-f5" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="89.4" y2="149.6"><stop offset="0" stop-color="#0B1B4A"/><stop offset="1" stop-color="#5F8CFF"/></linearGradient><linearGradient id="mo-f6" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="50.4" y2="110.6"><stop offset="0" stop-color="#3E6CFF"/><stop offset="1" stop-color="#11286A"/></linearGradient><linearGradient id="mo-f7" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="50.4" y2="89.4"><stop offset="0" stop-color="#7EA4FF"/><stop offset="1" stop-color="#DCE8FF"/></linearGradient><linearGradient id="mo-f8" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="89.4" y2="50.4"><stop offset="0" stop-color="#E6F0FF"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="mo-spec" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><radialGradient id="mo-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#93B4FF" stop-opacity=".55"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#mo-halo)" opacity=".55"/><polygon points="100,100 100,22 121.2,78.8" fill="url(#mo-f1)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 121.2,78.8 178,100" fill="url(#mo-f2)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 178,100 121.2,121.2" fill="url(#mo-f3)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 121.2,121.2 100,178" fill="url(#mo-f4)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 100,178 78.8,121.2" fill="url(#mo-f5)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 78.8,121.2 22,100" fill="url(#mo-f6)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 22,100 78.8,78.8" fill="url(#mo-f7)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><polygon points="100,100 78.8,78.8 100,22" fill="url(#mo-f8)" stroke="rgba(255,255,255,.16)" stroke-width=".35"/><g fill="none" stroke-linecap="round"><path d="M100 100 L100 22 M100 100 L178 100 M100 100 L100 178 M100 100 L22 100" stroke="rgba(255,255,255,.66)" stroke-width=".8"/><path d="M100 100 L121.2 78.8 M100 100 L121.2 121.2 M100 100 L78.8 121.2 M100 100 L78.8 78.8" stroke="rgba(147,180,255,.42)" stroke-width=".6"/></g><polygon points="100.0,22.0 121.2,78.8 178.0,100.0 121.2,121.2 100.0,178.0 78.8,121.2 22.0,100.0 78.8,78.8" fill="none" stroke="rgba(235,244,255,.72)" stroke-width="1"/><ellipse cx="86" cy="68" rx="17" ry="9" fill="url(#mo-spec)" opacity=".9"/><circle cx="100" cy="100" r="2.6" fill="#FFFFFF"/></svg>
+        <i class="star-shimmer"></i>
+      </div>
+    </div>
+  </div>
   <svg class="orbit-sparks" viewBox="0 0 400 400" focusable="false"><path class="spk spk--1" d="M72 82 C72.53 86.8 75.2 89.47 80 90 C75.2 90.53 72.53 93.2 72 98 C71.47 93.2 68.8 90.53 64 90 C68.8 89.47 71.47 86.8 72 82 Z"/><path class="spk spk--2" d="M324 121 C324.33 124 326 125.67 329 126 C326 126.33 324.33 128 324 131 C323.67 128 322 126.33 319 126 C322 125.67 323.67 124 324 121 Z"/><path class="spk spk--3" d="M300 299.5 C300.43 303.4 302.6 305.57 306.5 306 C302.6 306.43 300.43 308.6 300 312.5 C299.57 308.6 297.4 306.43 293.5 306 C297.4 305.57 299.57 303.4 300 299.5 Z"/></svg>
 </div></div>
     </div>
@@ -666,10 +725,12 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
           <li>매주 일요일 20:00 — 22:00 생방송 입장</li>
           <li>실전 AI 워크플로우 시연 + 실시간 질의응답</li>
           <li>2027.01.24 — 02.28 · 6주 릴레이</li>
+          <li>듣고 싶은 세션만 골라 신청 — 일자·주제별 선택</li>
           <li>라이브 참여 링크는 신청 후 안내</li>
         </ul>
         <div class="plan-foot">
-          <a class="btn btn--ink" href="https://aiconlive.liveklass.com/classes/328763" target="_blank" rel="noopener">
+          <p class="plan-note plan-note--ink"><b>세션별 선택 신청</b> · 듣고 싶은 세션만 골라서, 복수 선택 가능</p>
+          <a class="btn btn--ink" href="https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform" target="_blank" rel="noopener">
             <span class="btn-label">무료 라이브 사전 신청</span>
             <span class="btn-tag">0원</span>
             <span class="btn-arr" aria-hidden="true">↗</span>
@@ -726,6 +787,10 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
         <summary><span class="q">Q.</span><span class="txt">멤버십은 언제든 해지할 수 있나요?</span><span class="pm" aria-hidden="true"></span></summary>
         <div class="a">네. 월 9,900원 정기 구독(매월 자동결제)이며 언제든지 해지할 수 있습니다. 해지하시면 다음 결제일까지 이용하실 수 있습니다.</div>
       </details>
+      <details class="faq-item">
+        <summary><span class="q">Q.</span><span class="txt">세션을 하나만 신청해도 되나요?</span><span class="pm" aria-hidden="true"></span></summary>
+        <div class="a">네. 신청 폼에서 듣고 싶은 세션만 골라 체크하시면 됩니다. 여러 세션을 선택하셔도 모두 무료이며, 신청하신 세션의 라이브 참여 링크를 보내드립니다. 아직 공개되지 않은 다음 세션의 오픈 알림만 받고 싶다면 ‘전체 6주 릴레이’를 선택해 주세요.</div>
+      </details>
     </div>
   </div>
 </section>
@@ -737,7 +802,7 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
     <h2 class="foot-title" data-reveal>Sunday,<br><em>20:00.</em></h2>
     <p class="foot-sub" data-reveal>이제 세상은, AI를 쓰는 사람과 쓰지 못하는 사람으로 나뉩니다.</p>
     <div class="foot-cta" data-reveal>
-      <a class="btn btn--electric" href="https://aiconlive.liveklass.com/classes/328763" target="_blank" rel="noopener">
+      <a class="btn btn--electric" href="https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform" target="_blank" rel="noopener">
         <span class="btn-label">무료 라이브 사전 신청</span>
         <span class="btn-tag">0원</span>
         <span class="btn-arr" aria-hidden="true">↗</span>
@@ -756,7 +821,7 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
       </div>
       <p>2027 대한민국 AI 아이콘 1기 · Sunday Live</p>
       <div class="foot-links">
-        <a href="https://aiconlive.liveklass.com/classes/328763" target="_blank" rel="noopener">무료 라이브 사전 신청</a>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform" target="_blank" rel="noopener">무료 라이브 사전 신청</a>
         <a href="https://aiconlive.liveklass.com/classes/328765" target="_blank" rel="noopener">멤버십</a>
         <a href="#lineup">라인업</a>
         <a href="#faq">FAQ</a>
@@ -781,6 +846,7 @@ html.js [data-reveal].is-in{opacity:1;transform:none}
 const LINEUP = [
   {
     "ep": "01",
+    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.255365514=1/24%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EA%B6%8C%EC%88%9C%EA%B8%B0%20%C2%B7%20%EB%AA%A8%EB%91%90%EC%9D%98%20%EC%B0%BD%EC%97%85%2C%20AI%EA%B0%80%20%EB%8F%88%20%EB%B2%8C%EC%96%B4%EC%98%A4%EB%8A%94%20%EC%84%A4%EA%B3%84%EB%8F%84",
     "name": "권순기",
     "role": "프로 권프로TV",
     "topic": "모두의 창업, AI가 돈 벌어오는 설계도",
@@ -793,6 +859,7 @@ const LINEUP = [
   },
   {
     "ep": "02",
+    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.255365514=1/31%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EC%9D%B4%EC%88%98%EC%84%9D%20%C2%B7%20%EC%82%AC%EC%9E%A5%EB%8B%98%20%EC%97%85%EB%AC%B4%2C%20AI%EB%A1%9C%20%EC%9E%90%EB%8F%99%ED%99%94%ED%95%B4%EC%84%9C%20%ED%98%BC%EC%9E%90%2010%EB%AA%85%20%EB%AA%AB%20%ED%95%98%EA%B8%B0",
     "name": "이수석",
     "role": "바이브석 (@aisuseklee)",
     "topic": "사장님 업무, AI로 자동화해서 혼자 10명 몫 하기",
@@ -805,6 +872,7 @@ const LINEUP = [
   },
   {
     "ep": "03",
+    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.255365514=2/21%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EC%B5%9C%EC%9C%A4%EC%8B%9D%20%C2%B7%20AI%C2%B7%EB%A1%9C%EB%B4%87%EC%9D%B4%20%EB%B0%94%EA%BE%B8%EB%8A%94%20%EC%95%9E%EC%9C%BC%EB%A1%9C%205%EB%85%84%20%EB%AF%B8%EB%9E%98%20%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4",
     "name": "최윤식",
     "role": "박사 · cysinsight.com",
     "topic": "AI·로봇이 바꾸는 앞으로 5년 — 개인과 기업의 미래 시나리오",
@@ -816,6 +884,7 @@ const LINEUP = [
     "alt": "EP.03 최윤식 — 딥 옵시디언 위 코발트빛 오비탈 호라이즌 코어와 리퀴드 크롬 휴머노이드 아이콘"
   }
 ];
+const FORM_ALL_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.255365514=%EC%A0%84%EC%B2%B4%206%EC%A3%BC%20%EB%A6%B4%EB%A0%88%EC%9D%B4%20%28%EC%98%A4%ED%94%88%EB%90%98%EB%8A%94%20%EB%8B%A4%EC%9D%8C%20%EC%84%B8%EC%85%98%20%EC%95%8C%EB%A6%BC%EA%B9%8C%EC%A7%80%20%EB%B0%9B%EA%B8%B0%29';
 const MIN_SLOTS = 6;
 
 (function renderLineup(){
@@ -831,6 +900,7 @@ const MIN_SLOTS = 6;
     const idx = ep + ' / ' + pad(total);
     parts.push(
       '<article class="slot slot--live" data-reveal>' +
+        '<i class="slot-glass" aria-hidden="true"></i>' +
         '<i class="hud-corner" aria-hidden="true"></i>' +
         '<div class="slot-top">' +
           '<div class="slot-head">' +
@@ -844,6 +914,13 @@ const MIN_SLOTS = 6;
         '<div class="slot-foot">' +
           '<p class="slot-who"><b>' + esc(it.name) + '</b> · ' + esc(it.role) + '</p>' +
           '<p class="slot-when"><span class="slot-date">' + esc(it.when || '') + '</span>' + (it.note ? ' <span class="slot-note">' + esc(it.note) + '</span>' : '') + '</p>' +
+        '</div>' +
+        '<div class="slot-cta">' +
+          '<a class="btn btn--session" href="' + esc(it.apply || FORM_ALL_URL) + '" target="_blank" rel="noopener" aria-label="EP.' + esc(ep) + ' ' + esc(it.name) + ' 세션 무료 신청 — 새 창에서 신청 폼 열림">' +
+            '<span class="btn-label">이 세션 무료 신청</span>' +
+            '<span class="btn-tag">0원</span>' +
+            '<span class="btn-arr" aria-hidden="true">→</span>' +
+          '</a>' +
         '</div>' +
       '</article>'
     );
@@ -864,6 +941,7 @@ const MIN_SLOTS = 6;
         '</div>' +
         '<div class="soon-word">COMING SOON</div>' +
         '<p class="slot-desc">다음 대한민국 AI 아이콘을 순차 공개합니다.</p>' +
+        '<a class="soon-link" href="' + esc(FORM_ALL_URL) + '" target="_blank" rel="noopener">오픈 알림 신청 <span aria-hidden="true">→</span></a>' +
       '</article>'
     );
   }
@@ -871,9 +949,14 @@ const MIN_SLOTS = 6;
   grid.innerHTML = parts.join('');
 })();
 
-/* ── reveal on scroll ── */
+/* ── v5: reveal on scroll — 같은 부모 안 스태거(--rd) ── */
 (function(){
   const els = document.querySelectorAll('[data-reveal]');
+  els.forEach(el => {
+    const sibs = el.parentElement ? [...el.parentElement.children].filter(c => c.hasAttribute && c.hasAttribute('data-reveal')) : [];
+    const i = Math.max(0, sibs.indexOf(el));
+    el.style.setProperty('--rd', Math.min(i, 6) * 70 + 'ms');
+  });
   if(!('IntersectionObserver' in window)){ els.forEach(el => el.classList.add('is-in')); return; }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -881,6 +964,24 @@ const MIN_SLOTS = 6;
     });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
   els.forEach(el => io.observe(el));
+})();
+
+/* ── v5: 상단 1.5px 스크롤 진행 바 ── */
+(function(){
+  const bar = document.getElementById('scroll-bar');
+  if(!bar) return;
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const de = document.documentElement;
+    const max = de.scrollHeight - de.clientHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  };
+  const onScroll = () => { if(!raf) raf = requestAnimationFrame(update); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  update();
 })();
 </script>
 
