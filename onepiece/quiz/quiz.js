@@ -1196,7 +1196,7 @@ function buildPrompt(R, birth){
   return lines.join('\n');
 }
 
-/* ==================== 65쪽 풀 리포트 미리보기 목업 (샘플 인물 ‘서연’ 기준) ==================== */
+/* ==================== 65쪽 풀 리포트 미리보기 목업 (예시 샘플 데이터 기준) ==================== */
 var RPV_RADAR = [9.2, 8.8, 7.8, 6.2, 4.6, 3.4, 4.0, 5.5];
 var RPV_MONTHS = ['opp','opp','opp','neu','warn','neu','neu','warn','warn','neu','opp','opp'];
 
@@ -1232,7 +1232,7 @@ function miniRadarSVG(vals){
   return out;
 }
 
-/* ⑧ 9×9 만다라트 목업 (샘플 ‘서연’) */
+/* ⑧ 9×9 만다라트 목업 (예시 샘플 데이터) */
 function rpvMandalaHTML(){
   var pillars = PILLAR_SETS.content;
   var OPEN = [[0,0],[0,1],[1,3],[2,0],[3,4],[4,2],[5,0],[6,5],[7,7]];
@@ -1277,7 +1277,7 @@ function realPreviewHTML(){
   return '<div class="rpdf" id="realPreview">'
     + '<p class="rpv-k">REAL · 실제 65쪽 리포트 원본 페이지</p>'
     + '<h3>9,900원 리포트는<br>진짜 이렇게 생겼습니다</h3>'
-    + '<p class="rpv-sub">샘플 인물 ‘서연’으로 완성된 <b>65쪽 PDF 원본</b>에서 그대로 뽑은 3장이에요. 사진을 누르면 크게 볼 수 있어요.</p>'
+    + '<p class="rpv-sub">예시 샘플 데이터로 완성된 <b>65쪽 리포트 원본</b>에서 그대로 뽑은 3장이에요. 사진을 누르면 크게 볼 수 있어요.</p>'
     + '<div class="rpdf-track">'+cards+'</div>'
     + '<p class="rpdf-swipe">← 옆으로 넘기기 · 사진을 누르면 크게 보여요 →</p>'
     + '</div>';
@@ -1319,7 +1319,7 @@ function reportPreviewHTML(){
   return '<div class="rpv" id="reportPreview">'
     + '<p class="rpv-k">SAMPLE · 65쪽 구성 미리보기</p>'
     + '<h3>65쪽 안에는<br>이런 페이지가 이어집니다</h3>'
-    + '<p class="rpv-sub">각 파트의 구성을 샘플 인물 ‘서연’ 기준으로 카드에 옮긴 예시예요. 실제 오리지널 리포트는 위의 <b>원본 3장</b>처럼 나옵니다.</p>'
+    + '<p class="rpv-sub">각 파트의 구성을 예시 샘플 데이터 기준으로 카드에 옮긴 예시예요. 실제 오리지널 리포트는 위의 <b>원본 3장</b>처럼 나옵니다.</p>'
     + '<div class="rpv-track">'
     + '<article class="rpv-card">'
     + '<div class="rc-top"><span>PART 01 · 원피스</span><span class="rc-pg">p.07 <em>예시</em></span></div>'
@@ -1331,7 +1331,7 @@ function reportPreviewHTML(){
     + '<li><b>돈 그릇</b><span>들어오는 문 1 · 새는 구멍 1</span></li>'
     + '<li><b>관계 패턴</b><span>애착 불안형 — 확인이 필요해지는</span></li>'
     + '</ul>'
-    + '<p class="rc-cap">예시 · 샘플 인물 ‘서연’의 10축 통합 진단 페이지</p>'
+    + '<p class="rc-cap">예시 · 샘플 데이터의 10축 통합 진단 페이지</p>'
     + '</article>'
     + '<article class="rpv-card">'
     + '<div class="rc-top"><span>PART 04 · 항해</span><span class="rc-pg">p.43 <em>예시</em></span></div>'
@@ -1343,7 +1343,7 @@ function reportPreviewHTML(){
     + '<li class="warn"><b>전환기</b><span>4–9월 · 5·8·9월은 속도를 낮추고 STOP 두 배로</span></li>'
     + '<li class="opp"><b>결실기</b><span>10–12월 · 11·12월에 숫자로 닫는다</span></li>'
     + '</ul>'
-    + '<p class="rc-cap">예시 · 샘플 ‘서연’ 기준 (원국 월건 코드 계산)</p>'
+    + '<p class="rc-cap">예시 · 샘플 데이터 기준 (원국 월건 코드 계산)</p>'
     + '</article>'
     + '<article class="rpv-card">'
     + '<div class="rc-top"><span>PART 02 · 북극성</span><span class="rc-pg">p.16·17·31 <em>예시</em></span></div>'
@@ -1405,7 +1405,7 @@ function reportPreviewHTML(){
     + '<div class="rc-top"><span>PART 04 · 만다라트</span><span class="rc-pg">p.65 <em>예시</em></span></div>'
     + '<h4 class="rc-t">2027 9×9 만다라트 64칸</h4>'
     + rpvMandalaHTML()
-    + '<p class="rc-cap">예시 · 샘플 ‘서연’의 만다라트 — 회색 칸 55개는 풀 리포트에서 열려요</p>'
+    + '<p class="rc-cap">예시 · 샘플 데이터의 만다라트 — 회색 칸 55개는 풀 리포트에서 열려요</p>'
     + '</article>'
     + '<article class="rpv-card rpv-letter">'
     + '<div class="rc-top"><span>PART 04 · 항해</span><span class="rc-pg">p.57–58·64 <em>예시</em></span></div>'
@@ -1427,7 +1427,7 @@ function reportPreviewHTML(){
     + '<p class="rq-line">“당신은 남의 이야기를 듣는 데는 천재지만, 자기 이야기를 꺼내는 데는 겁이 많은 사람입니다.”</p>'
     + '<p class="rq-line">“사주에 물이 넘치고 MBTI에 F가 붙은 이 조합은 — 남의 감정은 다 읽으면서 정작 자기 주문은 한 번도 넣지 못했습니다.”</p>'
     + '<p class="rq-line">“2027년 3월, 당신의 가격표가 처음으로 당신을 대신해 말하게 됩니다.”</p>'
-    + '<p class="rq-src">— 65쪽 풀 리포트 본문 예시 (샘플 인물 ‘서연’)</p>'
+    + '<p class="rq-src">— 65쪽 풀 리포트 본문 예시 (샘플 데이터)</p>'
     + '</div>'
     + '</div>';
 }
