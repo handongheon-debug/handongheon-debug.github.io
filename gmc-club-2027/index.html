@@ -181,6 +181,7 @@ html{scroll-behavior:smooth}
 .apply .lbl-row{margin-top:26px;font-family:var(--ui);font-weight:600;font-size:14px;color:#cfcac0}
 .apply .lbl-row em{font-style:normal;color:#d9b66c;margin-left:4px}
 .apply .lbl-row span{font-weight:400;color:#8c887f}
+.apply label.f small{font-weight:400;color:#8c887f;font-size:12.5px;margin-left:6px}
 .ses label{transition:border-color .18s,background .18s}
 .ses label:has(input:checked){border-color:#d6ae5c;background:rgba(214,174,92,.12)}
 .ses label:has(input:checked) b{color:#f3dc9f}
@@ -583,9 +584,10 @@ body{font-synthesis:none}
   </div>
   <form class="apply" id="apply" novalidate>
     <h3>Apply</h3>
-    <p class="sub"><b>성함 · 전화번호 · 회차 선택</b> — 딱 3가지만 고르면 5초 만에 접수됩니다.<br>접수 내용은 운영진 확인 후 입력하신 연락처로 안내드립니다. 당일 1층 카페 1인 1메뉴(5,000원 이상) 구매는 필요합니다.</p>
+    <p class="sub"><b>성함 · 전화번호 · 회차 선택</b> — 딱 3가지만 고르면 5초 만에 접수됩니다.<br>이메일(선택)을 남기면 라이브 링크와 안내를 메일로도 받아요. 당일 1층 카페 1인 1메뉴(5,000원 이상) 구매는 필요합니다.</p>
     <label class="f">성함<em>*</em><input type="text" name="name" autocomplete="name" placeholder="홍길동" required></label>
     <label class="f">전화번호<em>*</em><input type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
+    <label class="f">이메일 (선택)<small>· 라이브 링크를 메일로도 받아요</small><input type="email" name="email" inputmode="email" autocomplete="email" placeholder="name@example.com"></label>
     <div class="f lbl-row">회차 선택<em>*</em><span> · 여러 회차 선택 가능</span></div>
     <div class="ses">
       <label><input type="checkbox" name="ses" value="1/20 최광현 · 가장 가까운 가족이, 왜 가장 아프게 할까?"><b>1/20</b><span class="sq"><em>가장 가까운 가족이, 왜 가장 아프게 할까?</em><small>최광현 교수</small></span></label>
@@ -606,8 +608,7 @@ body{font-synthesis:none}
       <label><input type="checkbox" name="ses" value="6/23 박종성 · 왜 우리는 같은 실패를, 기술만 바꾼 채 반복할까?"><b>6/23</b><span class="sq"><em>왜 우리는 같은 실패를, 기술만 바꾼 채 반복할까?</em><small>박종성 작가</small></span></label>
     </div>
     <details class="opt">
-      <summary>선택 입력 · 이메일 · 동반인 (안 써도 됩니다)</summary>
-      <label class="f">이메일 (선택)<input type="email" name="email" autocomplete="email" placeholder="name@example.com"></label>
+      <summary>선택 입력 · 동반인 (안 써도 됩니다)</summary>
       <div class="f lbl-row">동반인 (선택)</div>
       <div class="cmp"><label><input type="radio" name="guest" value="0" checked>0명</label><label><input type="radio" name="guest" value="1">1명</label><label><input type="radio" name="guest" value="2">2명</label></div>
     </details>
