@@ -176,6 +176,27 @@ html{scroll-behavior:smooth}
 .agree small{display:block;font-size:13px;color:#8c887f;margin-top:4px}
 .apply button{margin-top:32px;width:100%;height:64px;border:0;border-radius:999px;background:var(--gold);color:#0f1013;font-family:var(--ui);font-weight:800;font-size:18px;cursor:pointer}
 .apply .msg{font-family:var(--ui);font-size:14px;color:#e9a98f;margin-top:14px;min-height:20px;text-align:center}
+/* 20270102 — 3칸 초간편 신청폼 */
+.apply .sub b{color:#d9b66c;font-weight:700}
+.apply .lbl-row{margin-top:26px;font-family:var(--ui);font-weight:600;font-size:14px;color:#cfcac0}
+.apply .lbl-row em{font-style:normal;color:#d9b66c;margin-left:4px}
+.apply .lbl-row span{font-weight:400;color:#8c887f}
+.ses label{transition:border-color .18s,background .18s}
+.ses label:has(input:checked){border-color:#d6ae5c;background:rgba(214,174,92,.12)}
+.ses label:has(input:checked) b{color:#f3dc9f}
+.apply details{margin-top:22px;border-top:1px solid rgba(242,238,230,.14);padding-top:16px}
+.apply details summary{font-family:var(--ui);font-size:14px;font-weight:600;color:#a9a397;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.apply details summary::-webkit-details-marker{display:none}
+.apply details summary::before{content:'＋';color:#d9b66c;font-weight:700;flex:none}
+.apply details[open] summary::before{content:'－'}
+.apply details .f{margin-top:16px}
+.apply details p{font-family:var(--ui);font-size:13.5px;line-height:1.7;color:#8c887f;margin-top:10px}
+.apply details p b{color:#cfcac0;font-weight:600}
+.apply .consent{font-family:var(--ui);font-size:13px;line-height:1.6;color:#8c887f;margin-top:16px;text-align:center}
+.apply .consent b{color:#a9a397;font-weight:600}
+.apply details.privacy{margin-top:10px;border-top:0;padding-top:0;text-align:center}
+.apply details.privacy summary{justify-content:center;font-size:12.5px;font-weight:500;color:#77736b}
+.apply details.privacy p{text-align:left}
 .done{display:none;margin:64px auto 0;max-width:640px;padding:48px;border:1px solid rgba(214,174,92,.5);border-radius:18px}
 .done h3{font-family:var(--en);font-style:italic;font-weight:400;font-size:40px;color:#d9b66c}
 .done p{font-family:var(--ui);font-size:17px;line-height:1.7;color:#dcd7cd;margin-top:14px}
@@ -561,19 +582,41 @@ body{font-synthesis:none}
     <div><i>04</i><b>그랜드마스터클래스 2027 클럽 할인</b><p>3월 5–7일, 28인의 마스터가 모이는 그랜드마스터클래스 2027 티켓을 클럽 전용가로 10% 할인해 드립니다. 온라인 라이브 62,100원부터.</p><a class="gmc" href="https://marpple.shop/kr/grand_master_class/products/26205073" target="_blank" rel="noopener">클럽 할인가로 티켓 보기 →</a></div>
   </div>
   <form class="apply" id="apply" novalidate>
-    <h3>Apply</h3><p class="sub">접수 내용은 운영진이 확인한 뒤 입력하신 연락처로 안내드립니다.<br>당일 1층 카페에서 1인 1메뉴(5,000원 이상) 구매가 필요합니다.</p>
-    <label class="f">이름<em>*</em><input type="text" name="name" autocomplete="name" placeholder="홍길동" required></label>
-    <label class="f">전화번호<em>*</em><input type="tel" name="phone" autocomplete="tel" placeholder="010-0000-0000" required></label>
-    <label class="f">이메일<em>*</em><input type="email" name="email" autocomplete="email" placeholder="name@example.com" required></label>
-    <div class="f" style="margin-top:26px;font-family:var(--ui);font-weight:600;font-size:14px;color:#cfcac0">참가 신청 회차<em style="font-style:normal;color:#d9b66c;margin-left:4px">*</em> <span style="font-weight:400;color:#8c887f">· 여러 회차 선택 가능</span></div>
-    <div class="ses"><label><input type="checkbox" name="ses" value="1/20 최광현 · 가장 가까운 가족이, 왜 가장 아프게 할까?"><b>1/20</b><span class="sq"><em>가장 가까운 가족이, 왜 가장 아프게 할까?</em><small>최광현 교수</small></span></label><label><input type="checkbox" name="ses" value="1/27 박은미 · 불안이 밀려올 때, 철학은 무엇을 해 줄 수 있을까?"><b>1/27</b><span class="sq"><em>불안이 밀려올 때, 철학은 무엇을 해 줄 수 있을까?</em><small>박은미 교수</small></span></label><label><input type="checkbox" name="ses" value="2/3 김형철 · 후회 없는 선택, 정말 가능할까?"><b>2/3</b><span class="sq"><em>후회 없는 선택, 정말 가능할까?</em><small>김형철 교수</small></span></label><label><input type="checkbox" name="ses" value="2/17 정재영 · 교회를 떠난 사람들은, 무엇을 찾고 있을까?"><b>2/17</b><span class="sq"><em>교회를 떠난 사람들은, 무엇을 찾고 있을까?</em><small>정재영 교수</small></span></label><label><input type="checkbox" name="ses" value="2/24 이충현 · 붓다는 불안을 어떻게 사라지게 할까?"><b>2/24</b><span class="sq"><em>붓다는 불안을 어떻게 사라지게 할까?</em><small>이충현 작가</small></span></label><label><input type="checkbox" name="ses" value="3/3 조성준 · AI가 내 일을 가져가면, 나에게는 무엇이 남을까?"><b>3/3</b><span class="sq"><em>AI가 내 일을 가져가면, 나에게는 무엇이 남을까?</em><small>조성준 교수</small></span></label><label><input type="checkbox" name="ses" value="3/10 김대수 · 빼앗긴 집중력에도, 다시 봄은 올까?"><b>3/10</b><span class="sq"><em>빼앗긴 집중력에도, 다시 봄은 올까?</em><small>김대수 교수</small></span></label><label><input type="checkbox" name="ses" value="3/17 장준호 · AI 시대, 내 아이는 무엇을 배워야 할까?"><b>3/17</b><span class="sq"><em>AI 시대, 내 아이는 무엇을 배워야 할까?</em><small>장준호 교수</small></span></label><label><input type="checkbox" name="ses" value="3/24 최윤식 · 10년 뒤를 먼저 본 사람들은, 지금 무엇을 보고 있을까?"><b>3/24</b><span class="sq"><em>10년 뒤를 먼저 본 사람들은, 지금 무엇을 보고 있을까?</em><small>최윤식 박사</small></span></label><label><input type="checkbox" name="ses" value="3/31 박태영 · 가족의 갈등은, 어디서부터 어긋나기 시작할까?"><b>3/31</b><span class="sq"><em>가족의 갈등은, 어디서부터 어긋나기 시작할까?</em><small>박태영 교수</small></span></label><label><input type="checkbox" name="ses" value="4/7 구본권 · AI가 답을 알려 주는 시대, 우리는 왜 더 고민하게 될까?"><b>4/7</b><span class="sq"><em>AI가 답을 알려 주는 시대, 우리는 왜 더 고민하게 될까?</em><small>구본권 작가</small></span></label><label><input type="checkbox" name="ses" value="4/14 이인아 · AI가 뭐든 알려 주는 시대, 우리는 왜 공부해야 할까?"><b>4/14</b><span class="sq"><em>AI가 뭐든 알려 주는 시대, 우리는 왜 공부해야 할까?</em><small>이인아 교수</small></span></label><label><input type="checkbox" name="ses" value="4/28 한치환 · 우리는 정말 늙지 않고 살 수 있을까?"><b>4/28</b><span class="sq"><em>우리는 정말 늙지 않고 살 수 있을까?</em><small>한치환 박사</small></span></label><label><input type="checkbox" name="ses" value="5/12 김창민 · 착각 속에 사는 우리는, 어떻게 내 삶의 주인이 될 수 있을까?"><b>5/12</b><span class="sq"><em>착각 속에 사는 우리는, 어떻게 내 삶의 주인이 될 수 있을까?</em><small>김창민 교수</small></span></label><label><input type="checkbox" name="ses" value="5/26 최성락 · 돈이 흐르는 구조를 알면, 투자는 얼마나 쉬워질까?"><label><input type="checkbox" name="ses" value="6/23 박종성 · 왜 우리는 같은 실패를, 기술만 바꾼 채 반복할까?"><b>6/23</b><span class="sq"><em>왜 우리는 같은 실패를, 기술만 바꾼 채 반복할까?</em><small>박종성 작가</small></span></label><b>5/26</b><span class="sq"><em>돈이 흐르는 구조를 알면, 투자는 얼마나 쉬워질까?</em><small>최성락 작가</small></span></label></div>
-    <div class="f" style="margin-top:26px;font-family:var(--ui);font-weight:600;font-size:14px;color:#cfcac0">동반인<em style="font-style:normal;color:#d9b66c;margin-left:4px">*</em></div>
-    <div class="cmp"><label><input type="radio" name="guest" value="0" checked>0명</label><label><input type="radio" name="guest" value="1">1명</label><label><input type="radio" name="guest" value="2">2명</label></div>
-    <div class="agree">
-      <label><input type="checkbox" name="noshow" required><span><b>[필수]</b> 신청 후 연락 없이 불참하시면 다음 행사 참여가 불가능합니다. 동의하십니까?</span></label>
-      <label><input type="checkbox" name="privacy" required><span><b>[필수]</b> 개인정보 수집·이용에 동의합니다.<small>수집 항목: 이름, 전화번호, 이메일 · 목적: 참가 접수와 안내 · 보유 기간: 시즌 종료 후 3개월</small></span></label>
+    <h3>Apply</h3>
+    <p class="sub"><b>성함 · 전화번호 · 회차 선택</b> — 딱 3가지만 고르면 5초 만에 접수됩니다.<br>접수 내용은 운영진 확인 후 입력하신 연락처로 안내드립니다. 당일 1층 카페 1인 1메뉴(5,000원 이상) 구매는 필요합니다.</p>
+    <label class="f">성함<em>*</em><input type="text" name="name" autocomplete="name" placeholder="홍길동" required></label>
+    <label class="f">전화번호<em>*</em><input type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
+    <div class="f lbl-row">회차 선택<em>*</em><span> · 여러 회차 선택 가능</span></div>
+    <div class="ses">
+      <label><input type="checkbox" name="ses" value="1/20 최광현 · 가장 가까운 가족이, 왜 가장 아프게 할까?"><b>1/20</b><span class="sq"><em>가장 가까운 가족이, 왜 가장 아프게 할까?</em><small>최광현 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="1/27 박은미 · 불안이 밀려올 때, 철학은 무엇을 해 줄 수 있을까?"><b>1/27</b><span class="sq"><em>불안이 밀려올 때, 철학은 무엇을 해 줄 수 있을까?</em><small>박은미 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="2/3 김형철 · 후회 없는 선택, 정말 가능할까?"><b>2/3</b><span class="sq"><em>후회 없는 선택, 정말 가능할까?</em><small>김형철 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="2/17 정재영 · 교회를 떠난 사람들은, 무엇을 찾고 있을까?"><b>2/17</b><span class="sq"><em>교회를 떠난 사람들은, 무엇을 찾고 있을까?</em><small>정재영 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="2/24 이충현 · 붓다는 불안을 어떻게 사라지게 할까?"><b>2/24</b><span class="sq"><em>붓다는 불안을 어떻게 사라지게 할까?</em><small>이충현 작가</small></span></label>
+      <label><input type="checkbox" name="ses" value="3/3 조성준 · AI가 내 일을 가져가면, 나에게는 무엇이 남을까?"><b>3/3</b><span class="sq"><em>AI가 내 일을 가져가면, 나에게는 무엇이 남을까?</em><small>조성준 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="3/10 김대수 · 빼앗긴 집중력에도, 다시 봄은 올까?"><b>3/10</b><span class="sq"><em>빼앗긴 집중력에도, 다시 봄은 올까?</em><small>김대수 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="3/17 장준호 · AI 시대, 내 아이는 무엇을 배워야 할까?"><b>3/17</b><span class="sq"><em>AI 시대, 내 아이는 무엇을 배워야 할까?</em><small>장준호 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="3/24 최윤식 · 10년 뒤를 먼저 본 사람들은, 지금 무엇을 보고 있을까?"><b>3/24</b><span class="sq"><em>10년 뒤를 먼저 본 사람들은, 지금 무엇을 보고 있을까?</em><small>최윤식 박사</small></span></label>
+      <label><input type="checkbox" name="ses" value="3/31 박태영 · 가족의 갈등은, 어디서부터 어긋나기 시작할까?"><b>3/31</b><span class="sq"><em>가족의 갈등은, 어디서부터 어긋나기 시작할까?</em><small>박태영 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="4/7 구본권 · AI가 답을 알려 주는 시대, 우리는 왜 더 고민하게 될까?"><b>4/7</b><span class="sq"><em>AI가 답을 알려 주는 시대, 우리는 왜 더 고민하게 될까?</em><small>구본권 작가</small></span></label>
+      <label><input type="checkbox" name="ses" value="4/14 이인아 · AI가 뭐든 알려 주는 시대, 우리는 왜 공부해야 할까?"><b>4/14</b><span class="sq"><em>AI가 뭐든 알려 주는 시대, 우리는 왜 공부해야 할까?</em><small>이인아 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="4/28 한치환 · 우리는 정말 늙지 않고 살 수 있을까?"><b>4/28</b><span class="sq"><em>우리는 정말 늙지 않고 살 수 있을까?</em><small>한치환 박사</small></span></label>
+      <label><input type="checkbox" name="ses" value="5/12 김창민 · 착각 속에 사는 우리는, 어떻게 내 삶의 주인이 될 수 있을까?"><b>5/12</b><span class="sq"><em>착각 속에 사는 우리는, 어떻게 내 삶의 주인이 될 수 있을까?</em><small>김창민 교수</small></span></label>
+      <label><input type="checkbox" name="ses" value="5/26 최성락 · 돈이 흐르는 구조를 알면, 투자는 얼마나 쉬워질까?"><b>5/26</b><span class="sq"><em>돈이 흐르는 구조를 알면, 투자는 얼마나 쉬워질까?</em><small>최성락 작가</small></span></label>
+      <label><input type="checkbox" name="ses" value="6/23 박종성 · 왜 우리는 같은 실패를, 기술만 바꾼 채 반복할까?"><b>6/23</b><span class="sq"><em>왜 우리는 같은 실패를, 기술만 바꾼 채 반복할까?</em><small>박종성 작가</small></span></label>
     </div>
+    <details class="opt">
+      <summary>선택 입력 · 이메일 · 동반인 (안 써도 됩니다)</summary>
+      <label class="f">이메일 (선택)<input type="email" name="email" autocomplete="email" placeholder="name@example.com"></label>
+      <div class="f lbl-row">동반인 (선택)</div>
+      <div class="cmp"><label><input type="radio" name="guest" value="0" checked>0명</label><label><input type="radio" name="guest" value="1">1명</label><label><input type="radio" name="guest" value="2">2명</label></div>
+    </details>
     <button type="submit">신청 완료하기</button>
+    <p class="consent">신청 버튼을 누르면 <b>개인정보 수집·이용</b> 및 <b>노쇼 안내</b>에 동의하는 것으로 봅니다.</p>
+    <details class="privacy">
+      <summary>개인정보 수집·이용 및 노쇼 안내 보기</summary>
+      <p><b>· 개인정보 수집·이용</b> — 수집 항목: 성함, 전화번호, (선택 입력 시) 이메일 · 수집 목적: 클럽 참가 접수 및 일정 안내 · 보유 기간: 시즌 종료 후 3개월<br><b>· 노쇼 안내</b> — 신청 후 연락 없이 불참하시면 다음 행사 참여가 불가능합니다. 신청 즉시 클럽 공지방에서 일정과 입장 안내를 받아보세요.</p>
+    </details>
     <p class="msg" aria-live="polite"></p>
   </form>
   <div class="done" id="done"><h3>Welcome to the Club.</h3><p>신청이 접수되었습니다.<br>수요일 밤, 지성의 테이블에서 뵙겠습니다.</p><p class="kk-note">일정 리마인드, 입장 안내, 정성 후기 사인본 이벤트 공지가 모두 이 공지방에서 나갑니다.</p><a class="kk" href="https://open.kakao.com/o/g4OkSo2i" target="_blank" rel="noopener">💬 클럽 공식 공지방 입장하기 (필수)</a><a class="gmc" href="https://marpple.shop/kr/grand_master_class/products/26205073" target="_blank" rel="noopener">클럽 회원 10% 할인 · 그랜드마스터클래스 2027 티켓 보기 →</a></div>
@@ -587,15 +630,20 @@ if(!('IntersectionObserver' in window)){a.classList.add('on');return}
 new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===h)s.h=e.isIntersecting;else s.j=e.isIntersecting});u()},{threshold:.05}).observe(h);
 new IntersectionObserver(function(es){es.forEach(function(e){s.j=e.isIntersecting});u()},{threshold:.05}).observe(j);})();</script>
 <script>(function(){var f=document.getElementById('apply'),m=f.querySelector('.msg');var URL_=window.GMC_URL||"https://script.google.com/macros/s/AKfycbyb4IDRk7N0gtGOFybIOC4xZJNhBJBvTggWsMXM25HAjNDRb2OVuV3HNR8YR5_0hceU/exec";
+var btn=f.querySelector('button[type=submit]');
+function digits(v){return String(v||'').replace(/[^0-9]/g,'')}
 f.addEventListener('submit',function(e){e.preventDefault();m.textContent='';
-var d=new FormData(f),s=[...f.querySelectorAll('input[name=ses]:checked')].map(x=>x.value);
-if(!d.get('name').trim()||!d.get('phone').trim()||!/^\S+@\S+\.\S+$/.test(d.get('email'))){m.textContent='이름, 전화번호, 이메일을 정확히 입력해 주세요.';return}
-if(!s.length){m.textContent='참가하실 회차를 하나 이상 선택해 주세요.';return}
-if(!f.noshow.checked||!f.privacy.checked){m.textContent='필수 동의 항목에 체크해 주세요.';return}
-if(!URL_){m.textContent='온라인 접수 연결을 준비 중입니다. 잠시 후 다시 시도해 주세요.';return}
-var b=f.querySelector('button');b.disabled=true;b.textContent='접수 중…';
-var p=new URLSearchParams({name:d.get('name').trim(),phone:d.get('phone').trim(),email:d.get('email').trim(),sessions:s.join(', '),guest:d.get('guest'),noshow:'동의',privacy:'동의'});
-var go=URL_+'?'+p.toString();
-fetch(go,{method:'GET',mode:'no-cors'}).catch(function(){var img=new Image();img.src=go;});
-setTimeout(function(){f.style.display='none';var dn=document.getElementById('done');dn.style.display='block';dn.scrollIntoView({block:'center'});},350);});})();</script>
+var d=new FormData(f),s=[...f.querySelectorAll('input[name=ses]:checked')].map(function(x){return x.value;});
+var name=String(d.get('name')||'').trim(),phone=String(d.get('phone')||'').trim(),email=String(d.get('email')||'').trim(),guest=d.get('guest')||'0';
+if(!name||!phone){m.textContent='성함과 전화번호를 입력해 주세요.';return;}
+if(digits(phone).length<9){m.textContent='전화번호를 정확히 입력해 주세요. (예: 010-0000-0000)';return;}
+if(!s.length){m.textContent='참가하실 회차를 하나 이상 선택해 주세요.';return;}
+if(email&&!/^\S+@\S+\.\S+$/.test(email)){m.textContent='이메일을 정확히 입력해 주세요.';return;}
+if(!URL_){m.textContent='온라인 접수 연결을 준비 중입니다. 잠시 후 다시 시도해 주세요.';return;}
+btn.disabled=true;btn.textContent='접수 중…';
+var p=new URLSearchParams({name:name,phone:phone,email:email,sessions:s.join(', '),guest:guest,noshow:'동의',privacy:'동의'});
+var go=URL_+'?'+p.toString();var done=false;
+function finish(){if(done)return;done=true;f.style.display='none';var dn=document.getElementById('done');dn.style.display='block';dn.scrollIntoView({block:'center'});}
+fetch(go,{method:'GET',mode:'no-cors'}).then(finish).catch(function(){var img=new Image();img.src=go;setTimeout(finish,900);});
+setTimeout(finish,2500);});})();</script>
 <script>{const f=()=>{document.body.style.zoom=Math.min(1,innerWidth/860)};f();addEventListener("resize",f)}</script></body></html>
