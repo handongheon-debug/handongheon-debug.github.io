@@ -534,6 +534,76 @@ html.js [data-reveal]{transition-delay:var(--rd,0ms)}
   .numcard:hover{transform:none !important}
 }
 
+/* ══════════════ v8: 3칸 초간편 신청 모달 ══════════════ */
+body.am-lock{overflow:hidden}
+.apply-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:clamp(12px,3vw,28px);visibility:hidden;opacity:0;transition:opacity .28s ease,visibility .28s}
+.apply-modal.is-open{visibility:visible;opacity:1}
+.am-dim{position:absolute;inset:0;background:rgba(3,4,8,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.am-panel{position:relative;width:min(100%,520px);max-height:94vh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#10131C 0%,#07080D 62%);border:1px solid rgba(147,180,255,.32);border-radius:24px;padding:clamp(20px,3.4vw,30px);box-shadow:0 40px 120px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.04),0 0 90px -30px rgba(37,99,235,.55);transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.apply-modal.is-open .am-panel{transform:none}
+.am-panel::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--chrome);opacity:.7;border-radius:24px 24px 0 0;pointer-events:none}
+.am-x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(147,180,255,.26);border-radius:50%;background:rgba(255,255,255,.04);color:var(--paper);cursor:pointer;transition:border-color .2s,background .2s}
+.am-x:hover,.am-x:focus-visible{border-color:rgba(147,180,255,.8);background:rgba(61,107,255,.2)}
+.am-x svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.am-kicker{display:flex;align-items:center;gap:8px;font-family:var(--latin);font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--sky)}
+.am-title{margin-top:9px;font-family:var(--brand);font-weight:800;font-size:clamp(28px,5.6vw,34px);line-height:1.06;letter-spacing:-.03em}
+.am-title em{font-family:var(--latin);font-style:italic;font-weight:500;color:var(--sky);letter-spacing:-.02em}
+.am-sub{margin-top:7px;font-size:13px;line-height:1.5;color:var(--muteD);letter-spacing:-.01em}
+.am-form{margin-top:14px}
+.am-field{display:block;margin-top:10px}
+.am-label{display:flex;align-items:baseline;gap:5px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:rgba(242,240,234,.86)}
+.am-label i{font-style:normal;color:var(--sky)}
+.am-label small{margin-left:6px;font-size:11px;font-weight:500;color:var(--muteD)}
+.am-field input{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;border-radius:13px;border:1px solid rgba(147,180,255,.24);background:rgba(255,255,255,.045);color:var(--paper);font-family:var(--sans);font-size:15.5px;font-weight:600;letter-spacing:-.01em;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+.am-field input::placeholder{color:rgba(242,240,234,.3);font-weight:500}
+.am-field input:focus{border-color:rgba(147,180,255,.9);background:rgba(61,107,255,.09);box-shadow:0 0 0 3px rgba(61,107,255,.22)}
+.am-ses{margin:14px 0 0;border:0;min-width:0}
+.am-ses legend{padding:0}
+.am-opts{display:grid;gap:6px;margin-top:8px}
+.am-opt{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid rgba(147,180,255,.2);border-radius:12px;background:rgba(255,255,255,.025);cursor:pointer;transition:border-color .18s,background .18s,box-shadow .18s}
+.am-opt:hover{border-color:rgba(147,180,255,.5)}
+.am-opt input{flex:none;width:17px;height:17px;margin-top:1px;accent-color:var(--signal);cursor:pointer}
+.am-opt:has(input:checked){border-color:rgba(147,180,255,.85);background:linear-gradient(180deg,rgba(61,107,255,.26),rgba(37,99,235,.12));box-shadow:0 0 28px -12px rgba(61,107,255,.9)}
+.am-opt-body{display:flex;flex-direction:column;gap:1px;min-width:0}
+.am-opt-top{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.am-opt-d{font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:-.005em;color:var(--sky)}
+.am-opt-n{font-size:14px;font-weight:800;letter-spacing:-.01em;color:var(--paper)}
+.am-opt-t{font-size:12px;line-height:1.42;color:rgba(242,240,234,.62);letter-spacing:-.01em}
+.am-opt input:checked ~ .am-opt-body .am-opt-d{color:#fff}
+.am-msg{min-height:16px;margin-top:8px;font-size:12.5px;font-weight:600;line-height:1.4;color:#FFB4A2;letter-spacing:-.01em}
+.am-msg a{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
+.am-submit{margin-top:4px;min-height:52px}
+.am-submit[disabled]{opacity:.7;cursor:progress}
+.am-fine{margin-top:8px;font-size:11px;line-height:1.5;color:rgba(242,240,234,.46);text-align:center}
+.am-fine a{color:var(--sky);text-decoration:underline;text-underline-offset:2px}
+#am-form[hidden],#am-done[hidden]{display:none}
+.am-done{text-align:center;padding:12px 0 4px}
+.am-done-star{font-size:38px;line-height:1;color:var(--sky);filter:drop-shadow(0 0 18px rgba(61,107,255,.9))}
+.am-done h3{margin-top:12px;font-family:var(--brand);font-weight:800;font-size:clamp(26px,5.6vw,32px);letter-spacing:-.03em}
+.am-done p{margin-top:10px;font-size:14px;line-height:1.6;color:var(--muteD)}
+.am-done p b{color:var(--paper);font-weight:800}
+.am-done-btn{margin-top:18px;min-height:50px;justify-content:center}
+.am-done-btn .btn-label{flex:none;text-align:center}
+@media (max-width:560px){
+  .apply-modal{align-items:flex-end;padding:0}
+  .am-panel{width:100%;max-height:92dvh;border-radius:22px 22px 0 0;border-bottom:0;padding:20px 16px calc(16px + env(safe-area-inset-bottom))}
+  .am-panel::before{border-radius:22px 22px 0 0}
+  .am-title{font-size:27px}
+  .am-sub{font-size:12.5px}
+  .am-form{margin-top:12px}
+  .am-field{margin-top:8px}
+  .am-field input{height:46px;font-size:16px}
+  .am-ses{margin-top:12px}
+  .am-opt{padding:8px 10px;gap:9px}
+  .am-opt-n{font-size:13.5px}
+  .am-opt-t{font-size:11.5px}
+  .am-submit{min-height:50px}
+}
+@media (prefers-reduced-motion:reduce){
+  .apply-modal,.am-panel{transition:none !important}
+  .am-panel{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -921,6 +991,55 @@ html.js [data-reveal]{transition-delay:var(--rd,0ms)}
   </div>
 </footer>
 
+
+<!-- ═══════════════ v8 · 3칸 초간편 신청 모달 ═══════════════ -->
+<div class="apply-modal" id="apply-modal" aria-hidden="true" data-post="https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/formResponse" data-view="https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform" data-entry-name="entry.1388978905" data-entry-phone="entry.322396135" data-entry-session="entry.570785033">
+  <div class="am-dim" data-am-close></div>
+  <div class="am-panel" role="dialog" aria-modal="true" aria-labelledby="am-title">
+    <button type="button" class="am-x" data-am-close aria-label="신청 창 닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <div class="am-head">
+      <p class="am-kicker"><span class="live-dot live-dot--sm" aria-hidden="true"></span>AICON SUNDAY LIVE · 무료 신청 · 0원</p>
+      <h2 class="am-title" id="am-title">3칸이면, <em>신청 끝.</em></h2>
+      <p class="am-sub">성함 · 전화번호 · 듣고 싶은 회차 — 딱 3가지만 고르면 5초면 끝나요.</p>
+    </div>
+    <form class="am-form" id="am-form" novalidate>
+      <label class="am-field" for="am-name">
+        <span class="am-label">성함 <i>*</i></span>
+        <input type="text" id="am-name" name="am-name" autocomplete="name" placeholder="홍길동" enterkeyhint="next">
+      </label>
+      <label class="am-field" for="am-phone">
+        <span class="am-label">전화번호 <i>*</i></span>
+        <input type="tel" id="am-phone" name="am-phone" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" enterkeyhint="done">
+      </label>
+      <fieldset class="am-ses">
+        <legend class="am-label">듣고 싶은 회차 <i>*</i><small>여러 개 선택 가능</small></legend>
+        <div class="am-opts">
+          <label class="am-opt"><input type="checkbox" name="am-ses" value="1/24(일) 20:00 — 권순기 · 모두의 창업, AI가 돈 벌어오는 설계도"><span class="am-opt-body"><span class="am-opt-top"><b class="am-opt-d">1/24 (일) 20:00</b><b class="am-opt-n">권순기</b></span><span class="am-opt-t">모두의 창업, AI가 돈 벌어오는 설계도</span></span></label>
+          <label class="am-opt"><input type="checkbox" name="am-ses" value="1/31(일) 20:00 — 이수석 · 사장님 업무, AI로 자동화해서 혼자 10명 몫 하기"><span class="am-opt-body"><span class="am-opt-top"><b class="am-opt-d">1/31 (일) 20:00</b><b class="am-opt-n">이수석</b></span><span class="am-opt-t">사장님 업무, AI로 자동화해서 혼자 10명 몫 하기</span></span></label>
+          <label class="am-opt"><input type="checkbox" name="am-ses" value="2/14(일) 20:00 — 이주호 · 비개발자를 위한 바이브코딩 — 내 앱 만들기부터 AI에게 업무 맡기기까지"><span class="am-opt-body"><span class="am-opt-top"><b class="am-opt-d">2/14 (일) 20:00</b><b class="am-opt-n">이주호</b></span><span class="am-opt-t">비개발자를 위한 바이브코딩 — 내 앱 만들기부터 AI에게 업무 맡기기까지</span></span></label>
+          <label class="am-opt"><input type="checkbox" name="am-ses" value="2/21(일) 20:00 — 최윤식 · AI·로봇이 바꾸는 앞으로 5년 미래 시나리오"><span class="am-opt-body"><span class="am-opt-top"><b class="am-opt-d">2/21 (일) 20:00</b><b class="am-opt-n">최윤식</b></span><span class="am-opt-t">AI·로봇이 바꾸는 앞으로 5년 미래 시나리오</span></span></label>
+          <label class="am-opt"><input type="checkbox" name="am-ses" value="전체 6주 릴레이 (오픈되는 다음 세션 알림까지 받기)"><span class="am-opt-body"><span class="am-opt-top"><b class="am-opt-d">ALL</b><b class="am-opt-n">전체 6주 릴레이</b></span><span class="am-opt-t">오픈되는 다음 세션 알림까지 받기</span></span></label>
+        </div>
+      </fieldset>
+      <p class="am-msg" id="am-msg" role="alert" aria-live="polite"></p>
+      <button type="submit" class="btn btn--electric am-submit" id="am-submit">
+        <span class="btn-label">무료 신청 완료하기</span>
+        <span class="btn-tag">0원</span>
+        <span class="btn-arr" aria-hidden="true">→</span>
+      </button>
+      <p class="am-fine">신청 내용은 라이브 안내에만 사용돼요. · <a href="https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform" target="_blank" rel="noopener" id="am-raw-link">구글 폼으로 직접 열기</a></p>
+    </form>
+    <div class="am-done" id="am-done" hidden>
+      <div class="am-done-star" aria-hidden="true">✦</div>
+      <h3>신청 완료!</h3>
+      <p id="am-done-text"></p>
+      <button type="button" class="btn btn--ghost am-done-btn" data-am-close><span class="btn-label">닫기</span><span class="btn-arr" aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ════════════════════════════════════════════════════════════════════
    AICON LINEUP v4 — 라인업 추가 방법
@@ -935,7 +1054,7 @@ html.js [data-reveal]{transition-delay:var(--rd,0ms)}
 const LINEUP = [
   {
     "ep": "01",
-    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.255365514=1/24%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EA%B6%8C%EC%88%9C%EA%B8%B0%20%C2%B7%20%EB%AA%A8%EB%91%90%EC%9D%98%20%EC%B0%BD%EC%97%85%2C%20AI%EA%B0%80%20%EB%8F%88%20%EB%B2%8C%EC%96%B4%EC%98%A4%EB%8A%94%20%EC%84%A4%EA%B3%84%EB%8F%84",
+    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.570785033=1/24%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EA%B6%8C%EC%88%9C%EA%B8%B0%20%C2%B7%20%EB%AA%A8%EB%91%90%EC%9D%98%20%EC%B0%BD%EC%97%85%2C%20AI%EA%B0%80%20%EB%8F%88%20%EB%B2%8C%EC%96%B4%EC%98%A4%EB%8A%94%20%EC%84%A4%EA%B3%84%EB%8F%84",
     "name": "권순기",
     "role": "프로 권프로TV",
     "topic": "모두의 창업, AI가 돈 벌어오는 설계도",
@@ -948,7 +1067,7 @@ const LINEUP = [
   },
   {
     "ep": "02",
-    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.255365514=1/31%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EC%9D%B4%EC%88%98%EC%84%9D%20%C2%B7%20%EC%82%AC%EC%9E%A5%EB%8B%98%20%EC%97%85%EB%AC%B4%2C%20AI%EB%A1%9C%20%EC%9E%90%EB%8F%99%ED%99%94%ED%95%B4%EC%84%9C%20%ED%98%BC%EC%9E%90%2010%EB%AA%85%20%EB%AA%AB%20%ED%95%98%EA%B8%B0",
+    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.570785033=1/31%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EC%9D%B4%EC%88%98%EC%84%9D%20%C2%B7%20%EC%82%AC%EC%9E%A5%EB%8B%98%20%EC%97%85%EB%AC%B4%2C%20AI%EB%A1%9C%20%EC%9E%90%EB%8F%99%ED%99%94%ED%95%B4%EC%84%9C%20%ED%98%BC%EC%9E%90%2010%EB%AA%85%20%EB%AA%AB%20%ED%95%98%EA%B8%B0",
     "name": "이수석",
     "role": "바이브석 (@aisuseklee)",
     "topic": "사장님 업무, AI로 자동화해서 혼자 10명 몫 하기",
@@ -961,7 +1080,7 @@ const LINEUP = [
   },
   {
     "ep": "03",
-    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.255365514=%EC%A0%84%EC%B2%B4%206%EC%A3%BC%20%EB%A6%B4%EB%A0%88%EC%9D%B4%20%28%EC%98%A4%ED%94%88%EB%90%98%EB%8A%94%20%EB%8B%A4%EC%9D%8C%20%EC%84%B8%EC%85%98%20%EC%95%8C%EB%A6%BC%EA%B9%8C%EC%A7%80%20%EB%B0%9B%EA%B8%B0%29",
+    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.570785033=2/14%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EC%9D%B4%EC%A3%BC%ED%98%B8%20%C2%B7%20%EB%B9%84%EA%B0%9C%EB%B0%9C%EC%9E%90%EB%A5%BC%20%EC%9C%84%ED%95%9C%20%EB%B0%94%EC%9D%B4%EB%B8%8C%EC%BD%94%EB%94%A9%20%E2%80%94%20%EB%82%B4%20%EC%95%B1%20%EB%A7%8C%EB%93%A4%EA%B8%B0%EB%B6%80%ED%84%B0%20AI%EC%97%90%EA%B2%8C%20%EC%97%85%EB%AC%B4%20%EB%A7%A1%EA%B8%B0%EA%B8%B0%EA%B9%8C%EC%A7%80",
     "name": "이주호",
     "role": "무닌랩스 대표 · 개발까마귀 (@munin.crow)",
     "topic": "비개발자를 위한 바이브코딩 — 내 앱 만들기부터 AI에게 업무 맡기기까지",
@@ -974,7 +1093,7 @@ const LINEUP = [
   },
   {
     "ep": "04",
-    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.255365514=2/21%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EC%B5%9C%EC%9C%A4%EC%8B%9D%20%C2%B7%20AI%C2%B7%EB%A1%9C%EB%B4%87%EC%9D%B4%20%EB%B0%94%EA%BE%B8%EB%8A%94%20%EC%95%9E%EC%9C%BC%EB%A1%9C%205%EB%85%84%20%EB%AF%B8%EB%9E%98%20%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4",
+    "apply": "https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.570785033=2/21%28%EC%9D%BC%29%2020%3A00%20%E2%80%94%20%EC%B5%9C%EC%9C%A4%EC%8B%9D%20%C2%B7%20AI%C2%B7%EB%A1%9C%EB%B4%87%EC%9D%B4%20%EB%B0%94%EA%BE%B8%EB%8A%94%20%EC%95%9E%EC%9C%BC%EB%A1%9C%205%EB%85%84%20%EB%AF%B8%EB%9E%98%20%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4",
     "name": "최윤식",
     "role": "박사 · cysinsight.com",
     "topic": "AI·로봇이 바꾸는 앞으로 5년 — 개인과 기업의 미래 시나리오",
@@ -986,7 +1105,7 @@ const LINEUP = [
     "alt": "EP.04 최윤식 — 딥 옵시디언 위 코발트빛 오비탈 호라이즌 코어와 리퀴드 크롬 휴머노이드 아이콘"
   }
 ];
-const FORM_ALL_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.255365514=%EC%A0%84%EC%B2%B4%206%EC%A3%BC%20%EB%A6%B4%EB%A0%88%EC%9D%B4%20%28%EC%98%A4%ED%94%88%EB%90%98%EB%8A%94%20%EB%8B%A4%EC%9D%8C%20%EC%84%B8%EC%85%98%20%EC%95%8C%EB%A6%BC%EA%B9%8C%EC%A7%80%20%EB%B0%9B%EA%B8%B0%29';
+const FORM_ALL_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfLwW3j3c5YTs8rzMOiUq_P_OTCIXG6FRHT-9ZnFgrxxQxwnA/viewform?usp=pp_url&entry.570785033=%EC%A0%84%EC%B2%B4%206%EC%A3%BC%20%EB%A6%B4%EB%A0%88%EC%9D%B4%20%28%EC%98%A4%ED%94%88%EB%90%98%EB%8A%94%20%EB%8B%A4%EC%9D%8C%20%EC%84%B8%EC%85%98%20%EC%95%8C%EB%A6%BC%EA%B9%8C%EC%A7%80%20%EB%B0%9B%EA%B8%B0%29';
 const MIN_SLOTS = 6;
 
 (function renderLineup(){
@@ -1084,6 +1203,107 @@ const MIN_SLOTS = 6;
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
   update();
+})();
+
+
+/* ── v8: 3칸 초간편 신청 모달 (성함 · 전화번호 · 회차) ──
+   모든 Google Form 링크(네비·히어로·플랜·푸터·세션 카드·오픈 알림)를 가로채
+   페이지 안 모달을 연다. 링크의 entry.570785033 프리필 값이 있으면 그 회차를 미리 체크.
+   제출은 같은 Google Form의 formResponse로 POST(no-cors) → 응답은 폼에 그대로 저장. */
+(function(){
+  var modal = document.getElementById('apply-modal');
+  if(!modal) return;
+  var form = document.getElementById('am-form');
+  var msg = document.getElementById('am-msg');
+  var submitBtn = document.getElementById('am-submit');
+  var submitLabel = submitBtn.querySelector('.btn-label');
+  var nameEl = document.getElementById('am-name');
+  var phoneEl = document.getElementById('am-phone');
+  var opts = Array.prototype.slice.call(modal.querySelectorAll('input[name="am-ses"]'));
+  var doneEl = document.getElementById('am-done');
+  var doneText = document.getElementById('am-done-text');
+  var lastFocus = null;
+  var busy = false;
+  var POST = modal.getAttribute('data-post');
+  var VIEW = modal.getAttribute('data-view');
+  var E_NAME = modal.getAttribute('data-entry-name');
+  var E_PHONE = modal.getAttribute('data-entry-phone');
+  var E_SES = modal.getAttribute('data-entry-session');
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function resetForm(){
+    form.reset(); msg.textContent = ''; busy = false;
+    submitBtn.disabled = false; submitLabel.textContent = '무료 신청 완료하기';
+    doneEl.hidden = true; form.hidden = false;
+  }
+  function openModal(preselect){
+    lastFocus = document.activeElement;
+    resetForm();
+    if(preselect){ opts.forEach(function(o){ if(o.value === preselect) o.checked = true; }); }
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('am-lock');
+    setTimeout(function(){ try{ nameEl.focus({preventScroll:true}); }catch(e){} }, 80);
+  }
+  function closeModal(){
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('am-lock');
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
+  }
+  function preselectFromHref(href){
+    try{
+      var u = new URL(href, location.href);
+      return u.searchParams.get(E_SES) || '';
+    }catch(e){ return ''; }
+  }
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if(!a) return;
+    if(a.closest('.am-fine')) return;   /* 모달 안 「구글 폼으로 직접 열기」는 그대로 새 창 */
+    var href = a.getAttribute('href') || '';
+    if(href.indexOf('docs.google.com/forms') === -1) return;
+    e.preventDefault();
+    openModal(preselectFromHref(a.href));
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target.closest && e.target.closest('[data-am-close]')) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(busy) return;
+    msg.textContent = '';
+    var name = (nameEl.value || '').trim();
+    var phone = (phoneEl.value || '').trim();
+    var picked = opts.filter(function(o){ return o.checked; }).map(function(o){ return o.value; });
+    if(!name){ msg.textContent = '성함을 입력해 주세요.'; nameEl.focus(); return; }
+    if(phone.replace(/[^0-9]/g, '').length < 9){ msg.textContent = '전화번호를 정확히 입력해 주세요. (예: 010-0000-0000)'; phoneEl.focus(); return; }
+    if(!picked.length){ msg.textContent = '듣고 싶은 회차를 하나 이상 선택해 주세요.'; return; }
+    busy = true; submitBtn.disabled = true; submitLabel.textContent = '신청 전송 중…';
+    var params = new URLSearchParams();
+    params.append(E_NAME, name);
+    params.append(E_PHONE, phone);
+    picked.forEach(function(v){ params.append(E_SES, v); });
+    fetch(POST, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: params.toString() })
+      .then(function(){ showDone(name, picked); })
+      .catch(function(){
+        busy = false; submitBtn.disabled = false; submitLabel.textContent = '무료 신청 완료하기';
+        msg.innerHTML = '신청 전송에 실패했어요. 잠시 후 다시 시도하거나 <a href="' + esc(VIEW) + '" target="_blank" rel="noopener">구글 폼으로</a> 신청해 주세요.';
+      });
+  });
+  function showDone(name, picked){
+    busy = false;
+    form.hidden = true;
+    var first = picked[0] || '';
+    var label = first.indexOf(' — ') > -1 ? first.split(' — ')[0].replace('(', ' (') : '전체 6주 릴레이';
+    doneText.innerHTML = '<b>' + esc(name) + '</b>님, 신청이 접수됐어요.<br>선택한 회차(' + esc(label) + ')의 라이브 링크를 문자로 보내드려요.';
+    doneEl.hidden = false;
+    var closeBtn = doneEl.querySelector('[data-am-close]');
+    if(closeBtn) closeBtn.focus({preventScroll:true});
+  }
 })();
 </script>
 
